@@ -228,7 +228,7 @@ body.claro .card:hover{box-shadow:0 14px 30px rgba(60,45,20,.14)}
 body.claro .mini{box-shadow:0 10px 20px rgba(60,45,20,.15)}
 body.claro .pontos button{background:rgba(0,0,0,.18)}
 body.claro .card .foto{border:1px solid var(--linha)}
-.tema{position:absolute;right:16px;top:10px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--linha);background:var(--card);cursor:pointer;color:var(--txt);transition:.2s}
+.tema{position:static;flex-shrink:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--linha);background:var(--card);cursor:pointer;color:var(--txt);transition:.2s}
 .tema:hover{border-color:var(--am)}
 .tema .ic{width:17px;height:17px}
 .tema .sol{display:none}body.claro .tema .sol{display:block}body.claro .tema .lua{display:none}
