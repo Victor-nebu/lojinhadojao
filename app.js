@@ -11,7 +11,7 @@ const centavos = n => { const c = Math.round((n % 1) * 100); return c ? `<sup>${
 const MUNDOS = {
   casa: {
     titulo: "Lojinha do Jão · as indicações do Jão para a sua casa",
-    marca: "Lojinha <span>do Jão</span>", avatar: "/img/jao-256.png", tarja: "Lojinha do Jão",
+    marca: "Jão <span>na sua Casa</span>", avatar: "/img/jao-256.png", tarja: "Jão · na sua Casa",
     h1: "Eu testo e comparo,<br><em>qualidade e custo-benefício.</em>",
     desc: "Geladeira, lava e seca, ar e cozinha pelo menor preço.",
     busca: "Buscar geladeira, lava e seca, air fryer…",
@@ -19,7 +19,7 @@ const MUNDOS = {
   },
   moto: {
     titulo: "Lojinha do Jão · Moto · os achados de moto do Jão",
-    marca: "Lojinha do Jão <span>Moto</span>", avatar: "/img/guidao-256.jpg", tarja: "Lojinha do Jão · Moto",
+    marca: "Guidão <span>do Jão</span>", avatar: "/img/guidao-256.jpg", tarja: "Guidão do Jão",
     h1: "Equipamento bom<br><em>sem pagar caro.</em>",
     desc: "Capacete, jaqueta, luva e acessórios com o maior desconto.",
     busca: "Buscar capacete, jaqueta, intercomunicador…",
