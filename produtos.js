@@ -57,6 +57,12 @@ const PRODUTOS = [
   { nome: "Ventilador de Coluna Ventisol Turbo 40 cm Oscilante", cat: "clima", preco: 249.99, de: 329, img: F + "795443-MLA99956962451_112025-O.webp", link: "https://meli.la/2QYmwiA", tag: "oferta", obs: "" },
 
   // Cozinha
+  // Vídeo 01: Air fryer BARATA sai CARO? (preços de 07/12/2026)
+  { nome: "Air Fryer Philips Walita Série 1000 XL NA130 6,2 L", cat: "cozinha", preco: 356, de: 0, img: F + "623708-MLA99577999648_122025-O.webp", link: "https://meli.la/2Gg1xFK", tag: "rec", obs: "A melhor pelo dinheiro · nota 4,9" },
+  { nome: "Air Fryer Mondial AFN-40 4 L 1500 W", cat: "cozinha", preco: 276, de: 0, img: F + "866262-MLA99776946004_122025-O.webp", link: "https://meli.la/15pRpY6", tag: "rec", obs: "A mais barata que presta · nota 4,9" },
+  { nome: "Air Fryer Philco 5,5 L Redstone PAF55B", cat: "cozinha", preco: 399, de: 0, img: F + "653432-MLA85652345293_062025-O.webp", link: "https://meli.la/2kM9QyM", tag: "rec", obs: "A mais fácil de limpar · nota 4,9" },
+  { nome: "Air Fryer Electrolux EAF50 6,5 L (linha Rita Lobo)", cat: "cozinha", preco: 474, de: 0, img: F + "854038-MLA99456614898_112025-O.webp", link: "https://meli.la/2FfRhCB", tag: "rec", obs: "Família pequena · nota 4,9" },
+  { nome: "Air Fryer Oven Mondial AFON-12L 2000 W", cat: "cozinha", preco: 549, de: 0, img: F + "743281-MLA98398038226_112025-O.webp", link: "https://meli.la/2o7kT3b", tag: "rec", obs: "Para família grande · espere promoção · nota 4,9" },
   { nome: "Air Fryer Mondial 4 L 1500 W AFN-40-B", cat: "cozinha", preco: 350.73, de: 716, img: F + "775407-MLA99776749612_122025-O.webp", link: "https://meli.la/26voAJN", tag: "rec", obs: "+250 mil vendidos · nota 4,9" },
   { nome: "Air Fryer Oven Mondial 12 L AFON-12L-BG", cat: "cozinha", preco: 526.21, de: 899, img: F + "900387-MLA109507200694_042026-O.webp", link: "https://meli.la/2gs1Zcw", tag: "oferta", obs: "+100 mil vendidos" },
   { nome: "Air Fryer Quad Fry 4,2 L 1400 W", cat: "cozinha", preco: 189.9, de: 299, img: F + "831652-MLA119453464213_102026-O.webp", link: "https://meli.la/1aw65Dt", tag: "oferta", obs: "A mais barata bem avaliada" },
