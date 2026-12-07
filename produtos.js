@@ -35,6 +35,11 @@ const PRODUTOS = [
   { nome: "Geladeira Midea Side by Side Inverter 442 L Inox", cat: "geladeira", preco: 4515, de: 0, img: F + "658005-MLA99970597925_112025-O.webp", link: "https://meli.la/2Cn5tCL", tag: "rec", obs: "Nota 4,8" },
 
   // Lavar e secar
+  // Vídeo 05: NÃO COMPRE máquina de lavar (preços de 07/12/2026)
+  { nome: "Máquina de Lavar Electrolux LES11 Essencial Care 11 kg", cat: "lavar", preco: 1937, de: 0, img: F + "748014-MLA94813914874_102025-O.webp", link: "https://meli.la/1WhJR3z", tag: "rec", obs: "Para casal · nota 4,8" },
+  { nome: "Máquina de Lavar Electrolux LED13 13 kg Cesto Inox Jet&Clean", cat: "lavar", preco: 1849, de: 0, img: F + "809744-MLA84561517212_052025-O.webp", link: "https://meli.la/1jvk2fn", tag: "rec", obs: "Família de 4 · cesto inox · nota 4,9" },
+  { nome: "Máquina de Lavar Brastemp 13 kg com Ciclo Tira Manchas", cat: "lavar", preco: 2049, de: 0, img: F + "663569-MLA121898932661_112026-O.webp", link: "https://meli.la/1Z1mGMm", tag: "rec", obs: "Para pele sensível · nota 4,9" },
+  { nome: "Máquina de Lavar Electrolux LED17 17 kg Cesto Inox Ultra Filter", cat: "lavar", preco: 1842, de: 0, img: F + "822374-MLA99957351319_112025-O.webp", link: "https://meli.la/275zbox", tag: "rec", obs: "Família grande · mais barata que a de 13 kg" },
   { nome: "Lava e Seca Samsung WD11M Digital Inverter 11 kg Inox Look", cat: "lavar", preco: 3599, de: 0, img: F + "687549-MLA99986849451_112025-O.webp", link: "https://meli.la/2kdi6BE", tag: "rec", obs: "+10 mil vendidos · nota 4,8" },
   { nome: "Lava e Seca Midea 11 kg Slim Conectada Branca", cat: "lavar", preco: 3344, de: 4676, img: F + "998267-MLA99503507292_112025-O.webp", link: "https://meli.la/165eQcs", tag: "oferta", obs: "Nota 4,9" },
   { nome: "Lava e Seca Midea 11 kg Titanium Slim Conectada Inverter 127 V", cat: "lavar", preco: 3606, de: 3899, img: F + "990916-MLA95355386089_102025-O.webp", link: "https://meli.la/27gh6wG", tag: "oferta", obs: "" },
@@ -57,6 +62,16 @@ const PRODUTOS = [
   { nome: "Ventilador de Coluna Ventisol Turbo 40 cm Oscilante", cat: "clima", preco: 249.99, de: 329, img: F + "795443-MLA99956962451_112025-O.webp", link: "https://meli.la/2QYmwiA", tag: "oferta", obs: "" },
 
   // Cozinha
+  // Vídeo 06: indução ou gás (preços de 07/12/2026)
+  { nome: "Cooktop de Indução Britânia Portátil 1 Boca BCTE10A 127 V", cat: "cozinha", preco: 179, de: 0, img: F + "644175-MLA100007115903_122025-O.webp", link: "https://meli.la/1cptXHo", tag: "rec", obs: "Para testar a indução · nota 4,8" },
+  { nome: "Cooktop de Indução Philco 4 Bocas PCT40A Touch", cat: "cozinha", preco: 1025, de: 0, img: F + "848829-MLA101336843225_122025-O.webp", link: "https://meli.la/1UMGhsv", tag: "rec", obs: "Precisa de eletricista · nota 4,9" },
+  { nome: "Cooktop a Gás Electrolux 4 Bocas Mesa de Vidro KE4GR Bivolt", cat: "cozinha", preco: 487, de: 0, img: F + "958953-MLA99468178484_112025-O.webp", link: "https://meli.la/1pgbifA", tag: "rec", obs: "Orçamento curto · nota 4,9" },
+  { nome: "Jogo de Panelas Tramontina Solar Inox 3 Peças (serve na indução)", cat: "cozinha", preco: 478, de: 0, img: F + "660078-MLA95500981072_102025-O.webp", link: "https://meli.la/1LgaGjs", tag: "rec", obs: "Fundo triplo · nota 4,9" },
+  // Vídeo 07: liquidificador até R$ 300 (preços de 07/12/2026)
+  { nome: "Liquidificador Philips Walita Série 5000 RI2244 1400 W", cat: "cozinha", preco: 284, de: 0, img: F + "627428-MLA99989583243_112025-O.webp", link: "https://meli.la/12oLpfG", tag: "rec", obs: "O melhor até R$ 300 · 2 anos de garantia" },
+  { nome: "Liquidificador Mondial Turbo Glass L-1400 GI Jarra de Vidro", cat: "cozinha", preco: 201, de: 0, img: F + "767648-MLA96073243997_102025-O.webp", link: "https://meli.la/33VCNSM", tag: "rec", obs: "Jarra de vidro · nota 4,8" },
+  { nome: "Liquidificador Philco PLQ2100PI 1200 W 3 L", cat: "cozinha", preco: 202, de: 0, img: F + "728453-MLA118577841666_102026-O.webp", link: "https://meli.la/1czJwGM", tag: "rec", obs: "Para família grande" },
+  { nome: "Liquidificador Philips Walita Série 3000 HR2270 1000 W", cat: "cozinha", preco: 136, de: 0, img: F + "961054-MLA120247314543_102026-O.webp", link: "https://meli.la/31LK8Rw", tag: "rec", obs: "Força sem gastar muito" },
   // Vídeo 01: Air fryer BARATA sai CARO? (preços de 07/12/2026)
   { nome: "Air Fryer Philips Walita Série 1000 XL NA130 6,2 L", cat: "cozinha", preco: 356, de: 0, img: F + "623708-MLA99577999648_122025-O.webp", link: "https://meli.la/2Gg1xFK", tag: "rec", obs: "A melhor pelo dinheiro · nota 4,9" },
   { nome: "Air Fryer Mondial AFN-40 4 L 1500 W", cat: "cozinha", preco: 276, de: 0, img: F + "866262-MLA99776946004_122025-O.webp", link: "https://meli.la/15pRpY6", tag: "rec", obs: "A mais barata que presta · nota 4,9" },
@@ -111,7 +126,7 @@ const PRODUTOS = [
   { nome: "Aquecedor Termoventilador Kookin KNA1500 1500 W", cat: "clima", preco: 81.99, de: 119, img: F + "686146-MLA113035879827_062026-O.webp", link: "https://meli.la/1Mqm9Bf", tag: "rec", obs: "Desliga sozinho se tombar" },
   { nome: "Desumidificador Komeco Antimofo KDP 250", cat: "clima", preco: 251.09, de: 395, img: F + "639891-MLA99454639540_112025-O.webp", link: "https://meli.la/1jeE7ET", tag: "rec", obs: "Acaba com o mofo do armário" },
   { nome: "Liquidificador Philco PLQ14A 1300 W 2,7 L", cat: "cozinha", preco: 141.29, de: 214, img: F + "751052-MLA110007392285_042026-O.webp", link: "https://meli.la/2eVQeUr", tag: "rec", obs: "Potente e barato" },
-  { nome: "Liquidificador Mondial Turbo Power 550 W L-99", cat: "cozinha", preco: 90.86, de: 172, img: F + "670795-MLA118280603132_102026-O.webp", link: "https://meli.la/1TkZpsV", tag: "oferta", obs: "Básico que resolve" },
+  { nome: "Liquidificador Mondial Turbo Power 550 W L-99", cat: "cozinha", preco: 92, de: 172, img: F + "670795-MLA118280603132_102026-O.webp", link: "https://meli.la/1TkZpsV", tag: "oferta", obs: "Básico que resolve" },
   { nome: "Panela Elétrica de Arroz Dako 4 L 10 Xícaras", cat: "cozinha", preco: 184.91, de: 278, img: F + "827947-MLA91559019150_092025-O.webp", link: "https://meli.la/1qWDAjz", tag: "oferta", obs: "Arroz soltinho sem vigiar" },
   { nome: "Panela Elétrica de Arroz Mondial 700 W PE-42-10X", cat: "cozinha", preco: 206.06, de: 366, img: F + "696825-MLA99507479294_112025-O.webp", link: "https://meli.la/1fd6X6T", tag: "oferta", obs: "10 xícaras" },
   { nome: "Cooktop de Indução Midea Even Pro 4 Bocas", cat: "cozinha", preco: 977.01, de: 1899, img: F + "641064-MLA99395512516_112025-O.webp", link: "https://meli.la/2rfmbFf", tag: "oferta", obs: "Quase metade do preço" },
