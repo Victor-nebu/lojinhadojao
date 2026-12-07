@@ -74,9 +74,14 @@ const PRODUTOS = [
   { nome: "Forno Elétrico Britânia 44 L Dupla Resistência BFE44P 127 V", cat: "cozinha", preco: 339, de: 399, img: F + "692583-MLA100276103564_122025-O.webp", link: "https://meli.la/2fcCwmK", tag: "oferta", obs: "" },
 
   // Limpeza
-  { nome: "Robô Aspirador Xiaomi S40C Branco", cat: "limpeza", preco: 999.63, de: 1149, img: F + "772094-MLA114806763330_082026-O.webp", link: "https://meli.la/2o52kN7", tag: "rec", obs: "+10 mil vendidos · nota 4,9" },
+  // Vídeo 04: robô aspirador até R$ 1.000 (preços de 07/12/2026)
+  { nome: "Robô Aspirador Ropo Laser Slim 7,6 cm 3000 Pa 2 em 1", cat: "limpeza", preco: 929, de: 0, img: F + "637770-MLA101293872380_122025-O.webp", link: "https://meli.la/1TYNS3u", tag: "rec", obs: "Laser até R$ 1.000 · entra embaixo do sofá" },
+  { nome: "Robô Aspirador Philco PAS26P com Mop e Antiqueda", cat: "limpeza", preco: 599, de: 0, img: F + "628863-MLA99488777070_112025-O.webp", link: "https://meli.la/2qrW44K", tag: "rec", obs: "Melhor custo-benefício · nota 4,8" },
+  { nome: "Robô Aspirador Positivo PRA90 3 em 1 Wi-Fi", cat: "limpeza", preco: 394, de: 0, img: F + "908675-MLA122564004921_112026-O.webp", link: "https://meli.la/1G4UVYd", tag: "rec", obs: "Wi-Fi e Alexa · nota 4,7" },
+  { nome: "Robô Aspirador Mondial Pratic Clean RB-12", cat: "limpeza", preco: 399, de: 0, img: F + "812925-MLA116436092723_082026-O.webp", link: "https://meli.la/11D9b59", tag: "rec", obs: "Para cômodo pequeno" },
+  { nome: "Robô Aspirador Xiaomi S40C Branco", cat: "limpeza", preco: 1328, de: 1149, img: F + "772094-MLA114806763330_082026-O.webp", link: "https://meli.la/2o52kN7", tag: "rec", obs: "+10 mil vendidos · nota 4,9" },
   { nome: "Robô Aspirador Xiaomi S40 10.000 Pa", cat: "limpeza", preco: 1242, de: 1380, img: F + "907544-MLA113626006882_072026-O.webp", link: "https://meli.la/1XjZA6r", tag: "oferta", obs: "Nota 4,9" },
-  { nome: "Robô Aspirador Philco 3 em 1 PAS23 com Mop", cat: "limpeza", preco: 352.55, de: 505, img: F + "688438-MLA99935266235_112025-O.webp", link: "https://meli.la/2zR59nf", tag: "oferta", obs: "O mais barato" },
+  { nome: "Robô Aspirador Philco 3 em 1 PAS23 com Mop", cat: "limpeza", preco: 402, de: 505, img: F + "688438-MLA99935266235_112025-O.webp", link: "https://meli.la/2zR59nf", tag: "oferta", obs: "O mais barato" },
   { nome: "Aspirador Vertical Sem Fio Electrolux Ergorapido 2 em 1", cat: "limpeza", preco: 473.44, de: 538, img: F + "642858-MLA99507570454_112025-O.webp", link: "https://meli.la/1iVn3co", tag: "rec", obs: "+10 mil vendidos" },
   { nome: "Aspirador Vertical Sem Fio Oster Duo Clean 2 em 1", cat: "limpeza", preco: 583.94, de: 950, img: F + "664786-MLA99531167688_122025-O.webp", link: "https://meli.la/1JmWNS9", tag: "oferta", obs: "" },
   { nome: "Aspirador Vertical WAP Eco Rápido com LED", cat: "limpeza", preco: 569, de: 1120, img: F + "686228-MLA99478894450_112025-O.webp", link: "https://meli.la/29kzZSR", tag: "oferta", obs: "" },
