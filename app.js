@@ -26,13 +26,40 @@ const MUNDOS = {
     canal: MOTO_CANAL, cats: MOTO_CATEGORIAS, produtos: MOTO_PRODUTOS, videos: MOTO_VIDEOS,
   },
 };
+// junta as lojas e tira repetidos: se o mesmo produto aparece em duas lojas, fica o mais barato
+const LOJAS = { ml: ["ml", "Mercado Livre"], amazon: ["amz", "Amazon"], shopee: ["shp", "Shopee"] };
+const VAZIAS = new Set("com para sem de da do das dos e em kit novo nova original oficial cor preto preta branco branca inox bivolt 110v 220v unidade ar condicionado split inverter btus btu frio quente wi fi geladeira refrigerador frost free duplex freezer lava seca maquina lavar louca loucas servicos kg air fryer oven fritadeira eletrica eletrico forno micro ondas aspirador po robo mop vertical ventilador coluna climatizador moto motociclista motoqueiro capacete aberto integral jaqueta capa chuva luva bota intercomunicador bluetooth bau bauleto suporte celular oleo lubrificante corrente relacao litros 4t".split(" "));
+const palavras = n => new Set(n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[^a-z0-9]+/).filter(w => (w.length > 1 || /[0-9]/.test(w)) && !VAZIAS.has(w)));
+const codigo = s => [...s].filter(w => /\d/.test(w) && /[a-z]/.test(w) && w.length >= 4);
+function mesmo(a, b) {
+  if (a.cat !== b.cat) return false;
+  const A = palavras(a.nome), B = palavras(b.nome);
+  const num = S => [...S].filter(w => /\d/.test(w));
+  const medida = w => /^\d+([.,]\d+)?(l|w|kg|cm|mm|btus?|v|pa|gb|ml)?$/.test(w) || /^\d+w\d+$/.test(w);
+  const cod = S => num(S).filter(w => /[a-z]/.test(w) && w.length >= 5 && !medida(w));
+  if (cod(A).some(c => B.has(c))) return true;               // mesmo modelo (ex.: brm46mb, pas23)
+  const nA = num(A), nB = num(B);
+  if (nA.length && nB.length && !nA.some(w => B.has(w))) return false;   // números diferentes = produto diferente
+  const tipo = n => n.toLowerCase().normalize("NFD").replace(/[^a-z ]/g, "").split(" ")[0];
+  if (tipo(a.nome) !== tipo(b.nome)) return false;            // jaqueta x calça
+  const comum = [...A].filter(w => B.has(w)).length;
+  return comum / Math.max(A.size, B.size) >= 0.85 && comum >= 3;
+}
+function juntar(...listas) {
+  const fica = [];
+  for (const p of listas.flat().sort((a, b) => a.preco - b.preco))
+    if (!fica.some(q => mesmo(p, q))) fica.push(p);
+  return fica;
+}
+MUNDOS.casa.produtos = juntar(PRODUTOS, typeof SHOPEE_CASA !== "undefined" ? SHOPEE_CASA : []);
+MUNDOS.moto.produtos = juntar(MOTO_PRODUTOS, typeof SHOPEE_MOTO !== "undefined" ? SHOPEE_MOTO : []);
 let M = MUNDOS.casa, PRODS = [], cats = [];
 
 function card(p) {
   const foto = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">` : `<span class="sem-foto">${ic(p.cat)}</span>`;
   return `<a class="card" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">
     ${off(p) ? `<span class="fita">${off(p)}% OFF</span>` : ""}
-    <div class="foto">${foto}<span class="loja ${p.loja === "amazon" ? "amz" : "ml"}">${p.loja === "amazon" ? "Amazon" : "Mercado Livre"}</span></div>
+    <div class="foto">${foto}<span class="loja ${LOJAS[p.loja || "ml"][0]}">${LOJAS[p.loja || "ml"][1]}</span></div>
     <span class="tag ${p.tag === "nao" ? "nao" : ""}">${TAG[p.tag] || ""}</span>
     <h3>${esc(p.nome)}</h3>
     <span class="de">${off(p) ? "R$ " + brl(p.de) : ""}</span>

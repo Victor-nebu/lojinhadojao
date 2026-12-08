@@ -180,6 +180,7 @@ a:hover .ic,button:hover .ic,h2:hover .ic,.abas a.on .ic,.abinhas button.on .ic{
 .loja{position:absolute;left:6px;bottom:6px;font:700 10px Poppins,sans-serif;padding:3px 8px;border-radius:999px;letter-spacing:.2px}
 .loja.ml{background:#ffe600;color:#2d3277}
 .loja.amz{background:#232f3e;color:#ff9900}
+.loja.shp{background:#ee4d2d;color:#fff}
 
 /* seletor Casa / Moto */
 .mundos{display:flex;justify-content:center;gap:4px;padding-top:10px}
