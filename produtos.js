@@ -97,9 +97,10 @@ const PRODUTOS = [
   { nome: "Ar-condicionado de Janela Midea 10.000 BTUs QCL108BB", cat: "clima", preco: 2422, de: 0, img: F + "675878-MLA122197229324_122026-O.webp", link: "https://meli.la/2jA2E9Q", tag: "rec", obs: "" },
   { nome: "Ar-condicionado de Janela Consul 7.500 BTUs CCB07GB", cat: "clima", preco: 2002, de: 0, img: F + "744854-MLA122301302785_112026-O.webp", link: "https://meli.la/26gAL2h", tag: "rec", obs: "" },
   { nome: "Ar-condicionado de Janela Consul 10.000 BTUs CCN10GB", cat: "clima", preco: 2199, de: 0, img: F + "996036-MLA110356285492_052026-O.webp", link: "https://meli.la/1tjtRFq", tag: "rec", obs: "" },
-  { nome: "Ar-condicionado Portátil Gallant 10.000 BTUs", cat: "clima", preco: 1999, de: 0, img: F + "647675-MLA99908701974_122025-O.webp", link: "https://meli.la/1drRZFm", tag: "rec", obs: "" },
-  { nome: "Ar-condicionado Portátil Springer Midea 12.000 BTUs", cat: "clima", preco: 3399, de: 0, img: F + "714444-MLA99508300712_112025-O.webp", link: "https://meli.la/1TGCLMa", tag: "rec", obs: "" },
-  { nome: "Ar-condicionado Portátil EOS Inverter 14.000 BTUs", cat: "clima", preco: 4000.93, de: 0, img: F + "852440-MLA96895315648_112025-O.webp", link: "https://meli.la/1Y7QBiY", tag: "rec", obs: "Inverter" },
+  { nome: "Ar-condicionado Portátil Gallant 10.000 BTUs", cat: "clima", preco: 1999, de: 0, img: F + "647675-MLA99908701974_122025-O.webp", link: "https://meli.la/1drRZFm", tag: "rec", obs: "Quarto pequeno · o mais barato" },
+  { nome: "Ar-condicionado Portátil Haier 12.000 BTUs", cat: "clima", preco: 2249, de: 0, img: F + "761893-MLA110083722078_042026-O.webp", link: "https://meli.la/19RmX2D", tag: "rec", obs: "Melhor custo-benefício" },
+  { nome: "Ar-condicionado Portátil Springer Midea 12.000 BTUs", cat: "clima", preco: 3199, de: 0, img: F + "714444-MLA99508300712_112025-O.webp", link: "https://meli.la/2n1yHeP", tag: "rec", obs: "Assistência fácil" },
+  { nome: "Ar-condicionado Portátil EOS Inverter 14.000 BTUs", cat: "clima", preco: 4000.93, de: 0, img: F + "852440-MLA96895315648_112025-O.webp", link: "https://meli.la/1Y7QBiY", tag: "rec", obs: "Inverter · quente e frio" },
   // Cozinha
   // Vídeo 06: indução ou gás (preços de 07/12/2026)
   { nome: "Cooktop de Indução Britânia Portátil 1 Boca BCTE10A 127 V", cat: "cozinha", preco: 199.9, de: 299.9, img: F + "644175-MLA100007115903_122025-O.webp", link: "https://meli.la/1cptXHo", tag: "rec", obs: "Para testar a indução · nota 4,8" },
@@ -159,7 +160,7 @@ const PRODUTOS = [
   { nome: "Adega Brastemp 12 Garrafas Painel Touch BZC12BE", cat: "geladeira", preco: 901.55, de: 949, img: F + "788229-MLA99948839567_112025-O.webp", link: "https://meli.la/2epSNUJ", tag: "oferta", obs: "Painel touch" },
   { nome: "Ar-condicionado LG Dual Inverter Compact AI 9.000 BTUs Frio", cat: "clima", preco: 2730, de: 3705, img: F + "915000-MLA99433689578_112025-O.webp", link: "https://meli.la/29nvoCC", tag: "rec", obs: "Ideal para quarto" },
   { nome: "Ar-condicionado LG Dual Inverter Voice AI 9.000 BTUs Frio", cat: "clima", preco: 2730, de: 3705, img: F + "876426-MLA99435057476_112025-O.webp", link: "https://meli.la/1wgCLM9", tag: "oferta", obs: "Comando de voz" },
-  { nome: "Ar-condicionado Portátil Hisense 12.000 BTUs Wi-Fi", cat: "clima", preco: 3599, de: 0, img: F + "711674-MLA99585997938_122025-O.webp", link: "https://meli.la/1bb3Ry8", tag: "rec", obs: "Sem obra · muda de cômodo" },
+  { nome: "Ar-condicionado Portátil Hisense 12.000 BTUs Wi-Fi", cat: "clima", preco: 2169.99, de: 3599, img: F + "711674-MLA99585997938_122025-O.webp", link: "https://meli.la/1bb3Ry8", tag: "oferta", obs: "Sem obra · muda de cômodo" },
   { nome: "Aquecedor Elétrico Kian 2 em 1 1800 W AQ100", cat: "clima", preco: 55.07, de: 135, img: F + "657629-MLA112943541875_062026-O.webp", link: "https://meli.la/12nkskQ", tag: "oferta", obs: "Aquece e ventila" },
   { nome: "Aquecedor Termoventilador Kookin KNA1500 1500 W", cat: "clima", preco: 84.32, de: 119, img: F + "686146-MLA113035879827_062026-O.webp", link: "https://meli.la/1Mqm9Bf", tag: "rec", obs: "Desliga sozinho se tombar" },
   { nome: "Desumidificador Komeco Antimofo KDP 250", cat: "clima", preco: 248.39, de: 399, img: F + "639891-MLA99454639540_112025-O.webp", link: "https://meli.la/1jeE7ET", tag: "rec", obs: "Acaba com o mofo do armário" },
