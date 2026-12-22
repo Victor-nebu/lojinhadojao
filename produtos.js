@@ -92,6 +92,12 @@ const PRODUTOS = [
   { nome: "Ventilador de Coluna Mondial Super Power 40 cm VSP40C", cat: "clima", preco: 227.9, de: 239.9, img: F + "911216-MLA114704223805_072026-O.webp", link: "https://meli.la/29dBpFJ", tag: "rec", obs: "Vento na altura da cama" },
   { nome: "Ventilador de Mesa Arno Ultra Silence Force 40 cm", cat: "clima", preco: 299, de: 589.99, img: F + "648907-MLA118752389118_102026-O.webp", link: "https://meli.la/1WLtiJ6", tag: "rec", obs: "Para quem tem sono leve" },
   { nome: "Ventilador de Mesa Ventisol Turbo 6 Pás 40 cm Bronze", cat: "clima", preco: 177.48, de: 305.7, img: F + "723808-MLA99509708642_112025-O.webp", link: "https://meli.la/2jaSEkq", tag: "oferta", obs: "+10 mil vendidos" },
+  // Vídeo 50: fuja desses 5 ventiladores (22/12/2026)
+  { nome: "Ventilador de Mesa Mallory Turbo Fresh 40 cm 6 Pás", cat: "clima", preco: 204.77, de: 0, img: F + "711989-MLA99478946818_112025-O.webp", link: "https://meli.la/23UedF3", tag: "rec", obs: "Para quem tem sono leve" },
+  { nome: "Ventilador Arno Turbo Force 2 em 1 40 cm VF42", cat: "clima", preco: 279, de: 312, img: F + "944440-MLA99477884256_112025-O.webp", link: "https://meli.la/2MLxRg9", tag: "oferta", obs: "Mesa e parede · +50 mil vendidos" },
+  { nome: "Ventilador de Teto Ventisol Fênix Inverter Bivolt", cat: "clima", preco: 307.9, de: 0, img: F + "835996-MLA89574937848_082025-O.webp", link: "https://meli.la/14BFJES", tag: "rec", obs: "Controle remoto · gasta pouca luz" },
+  { nome: "Ventilador de Teto Arno Ultimate VX13 Bivolt", cat: "clima", preco: 669, de: 1399, img: F + "988669-MLA95637478534_102025-O.webp", link: "https://meli.la/2HQoUxU", tag: "oferta", obs: "Sala e quarto grande · 6 velocidades" },
+  { nome: "Ventilador de Teto Tron Búzios Max LED 3 Pás", cat: "clima", preco: 318.4, de: 359.9, img: F + "968244-MLA80229397485_102024-O.webp", link: "https://meli.la/2UtpMS8", tag: "rec", obs: "Silencioso · com luminária" },
   // Ar de janela e portátil
   { nome: "Ar-condicionado de Janela Orion Nexy 10.000 BTUs", cat: "clima", preco: 1819.99, de: 2499.9, img: F + "904554-MLA123120284293_122026-O.webp", link: "https://meli.la/2YYzr4X", tag: "oferta", obs: "" },
   { nome: "Ar-condicionado de Janela Midea 10.000 BTUs QCL108BB", cat: "clima", preco: 2422, de: 0, img: F + "675878-MLA122197229324_122026-O.webp", link: "https://meli.la/2jA2E9Q", tag: "rec", obs: "" },
