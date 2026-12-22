@@ -5,8 +5,9 @@ CASA = {
  "geladeira": [("geladeira frost free", "geladeira", 1000), ("freezer horizontal", "freezer", 800)],
  "lavar": [("lava e seca", "lava e seca", 1500), ("maquina de lavar", "lavar", 800), ("lava loucas", "lava", 1000)],
  "clima": [("ar condicionado split inverter", "ar condicionado", 1200), ("ventilador", "ventilador", 90), ("climatizador", "climatizador", 150)],
- "cozinha": [("air fryer", "air fryer", 200), ("micro-ondas", "micro", 300), ("forno eletrico", "forno", 250)],
- "limpeza": [("aspirador robo", "rob", 300), ("aspirador vertical", "aspirador", 150)],
+ "cozinha": [("air fryer", "air fryer", 200), ("micro-ondas", "micro", 300), ("forno eletrico", "forno", 250), ("batedeira planetaria", "batedeira", 180), ("churrasqueira eletrica", "churrasqueira", 80), ("purificador de agua", "purificador", 250), ("bebedouro", "bebedouro", 200)],
+ "limpeza": [("aspirador robo", "rob", 300), ("aspirador vertical", "aspirador", 150), ("lavadora alta pressao", "lavadora", 180)],
+ "casa": [("camera seguranca wifi", "mera", 80), ("chuveiro eletrico", "chuveiro", 60), ("estacao de energia portatil", "energia", 800)],
 }
 MOTO = {
  "capacete": [("capacete moto", "capacete", 120)],
@@ -44,5 +45,5 @@ casa, moto = pega(CASA), pega(MOTO)
 js = ("// Gerado por ferramentas/gerar_shopee.py em " + time.strftime("%d/%m/%Y") + " (links de afiliado Shopee)\n"
       "const SHOPEE_CASA = " + json.dumps(casa, ensure_ascii=False, indent=0) + ";\n"
       "const SHOPEE_MOTO = " + json.dumps(moto, ensure_ascii=False, indent=0) + ";\n")
-open("../shopee.js", "w", encoding="utf-8").write(js)
+open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "shopee.js"), "w", encoding="utf-8").write(js)
 print("casa", len(casa), "moto", len(moto))
