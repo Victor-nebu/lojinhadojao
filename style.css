@@ -518,9 +518,30 @@ body.moto .carrossel .navseta{color:var(--am)}
   .f-op{padding:11px 0}
 }
 @media (max-width:800px){
-  .podio{padding:14px 0 14px 14px;margin:12px 0 20px}
-  .lugares{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding-right:14px;gap:12px}
-  .lugares::-webkit-scrollbar{display:none}
-  .lugar{flex:0 0 176px;scroll-snap-align:start}
-  .lugar>b{font-size:11.5px;padding:6px 4px}
+  /* pódio: os 3 de uma vez, em linhas, com o custo-benefício primeiro */
+  .podio{padding:14px;margin:12px 0 18px}
+  .podio h3{margin-bottom:10px}
+  .lugares{display:flex;flex-direction:column;gap:14px}
+  .lugar{gap:0;min-width:0}.lugar.custo{order:-1}
+  .lugar>b{align-self:flex-start;font-size:11.5px;padding:5px 12px;margin:0 0 -11px 12px;position:relative;z-index:2;background:var(--card)}
+  .lugar.custo>b{background:var(--grad)}
+  .lugar .card{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:12px;align-content:center;padding:18px 12px 12px}
+  .lugar .card>*{grid-column:2}
+  .lugar .card .foto{grid-column:1;grid-row:1/span 4;align-self:center;aspect-ratio:1;width:104px}
+  .lugar .card .tag,.lugar .card .obs,.lugar .card .fita,.lugar .card .de{display:none}
+  .lugar .card .preco i{display:inline-block}
+  .podio .lugar .card h3{-webkit-line-clamp:2;margin:0 0 4px}
+  .lugar .card .conferido{margin:0 0 8px}
+  .lugar .card .comprar{margin-top:0;padding:3px 3px 3px 14px}
+
+  /* página inicial curta: cada categoria é uma fila puxada de lado */
+  #destaques .card:nth-child(n+5){display:none}
+  #secoes .grade{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px;scroll-snap-type:x proximity}
+  #secoes .grade::-webkit-scrollbar{display:none}
+  #secoes .card{flex:0 0 164px;scroll-snap-align:start;scroll-margin-left:16px}
+}
+@media (max-width:359px){
+  .lugar .card{grid-template-columns:84px minmax(0,1fr);column-gap:10px}.lugar .card .foto{width:84px}
+  .lugar .card .preco{font-size:19px}.lugar .card .preco i{display:none}
+  .lugar .card .foto .loja{font-size:9px;padding:3px 6px;left:4px;bottom:4px;white-space:nowrap}
 }
