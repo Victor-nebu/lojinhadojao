@@ -1,0 +1,18 @@
+// Gerado por ferramentas/gerar_prioridade.py: vídeos do canal, do mais visto ao menos visto
+const PRIORIDADE = [
+{"id": "BKy34Io1eZI", "views": 7374, "titulo": "FUJA Desses 5 Ar-Condicionados em 2027! (e os 5 que Valem a Pena)", "tipo": "ar-condicionado", "links": ["https://meli.la/1DDsnix"]},
+{"id": "bJtPlPdCTPE", "views": 3454, "titulo": "FUJA dessas GELADEIRAS! Só 3 valem a pena em 2027", "tipo": "geladeira", "links": ["https://meli.la/1sJ61gm", "https://meli.la/1BoS49K", "https://meli.la/2fD1u3g"]},
+{"id": "YJxS4OpNRuk", "views": 664, "titulo": "Como Limpar o Ar-Condicionado em Casa (e Pagar Menos de Luz)", "tipo": "ar-condicionado", "links": ["https://meli.la/1DDsnix"]},
+{"id": "QJavDEAS16o", "views": 655, "titulo": "Robô aspirador BARATO presta? Os 5 que valem até R$ 1.000", "tipo": "robô aspirador", "links": ["https://meli.la/1TYNS3u", "https://meli.la/2qrW44K", "https://meli.la/2zR59nf", "https://meli.la/1G4UVYd", "https://meli.la/11D9b59", "https://meli.la/2sSo8t4"]},
+{"id": "5jAmmMfFiCs", "views": 606, "titulo": "NÃO COMPRE máquina de lavar antes de ver isso: 5 erros que custam caro", "tipo": "lavadora", "links": ["https://meli.la/1WhJR3z", "https://meli.la/1jvk2fn", "https://meli.la/1Z1mGMm", "https://meli.la/275zbox"]},
+{"id": "FdK8iTT1F90", "views": 499, "titulo": "NÃO troque o gás por indução antes de ver isso", "tipo": "cooktop", "links": ["https://meli.la/1cptXHo", "https://meli.la/1UMGhsv", "https://meli.la/1pgbifA", "https://meli.la/1LgaGjs"]},
+{"id": "BkKm7edmC5Q", "views": 251, "titulo": "Air fryer BARATA sai CARO? As 5 que valem até R$ 500", "tipo": "air fryer", "links": ["https://meli.la/2Gg1xFK", "https://meli.la/2o7kT3b", "https://meli.la/2FfRhCB", "https://meli.la/2kM9QyM", "https://meli.la/15pRpY6"]},
+{"id": "NmYbDJAQ_I0", "views": 181, "titulo": "Ar-Condicionado LG Dual Inverter VALE A PENA? Quanto Gasta", "tipo": "ar-condicionado", "links": []},
+{"id": "PIcDjcHY7xk", "views": 119, "titulo": "O Melhor Climatizador de 2027 NÃO é o Mais Caro!", "tipo": "climatizador", "links": ["https://meli.la/2NEyu3E", "https://meli.la/1ZFThET"]},
+{"id": "l2lD74mqZI8", "views": 95, "titulo": "Ar-Condicionado Portátil: Bom ou Furada? Os 5 que Valem em 2027", "tipo": "ar-condicionado portátil", "links": ["https://meli.la/1drRZFm", "https://meli.la/19RmX2D", "https://meli.la/2n1yHeP", "https://meli.la/1bb3Ry8", "https://meli.la/1Y7QBiY"]},
+{"id": "Lsbhhs93Ybo", "views": 84, "titulo": "Liquidificador BARATO queima? Os 5 que valem a pena até 300", "tipo": "liquidificador", "links": ["https://meli.la/12oLpfG", "https://meli.la/33VCNSM", "https://meli.la/2PkrqKx", "https://meli.la/31LK8Rw", "https://meli.la/1TkZpsV"]},
+{"id": "8MyNoWEhYnA", "views": 72, "titulo": "Climatizador ou Ventilador? Só ESTE Funciona, Pare de Ser BURRO!", "tipo": "climatizador", "links": ["https://meli.la/2NEyu3E"]},
+{"id": "LRV5A1TxyNg", "views": 56, "titulo": "Climatizador SUBSTITUI Ar-Condicionado? A Conta Real", "tipo": "climatizador", "links": ["https://meli.la/2NEyu3E"]},
+{"id": "O3kZGkodj0Q", "views": 32, "titulo": "O Ventilador MAIS VENDIDO do Brasil é Bom ou é uma BOSTA?", "tipo": "ventilador", "links": ["https://meli.la/2t4n8BC", "https://meli.la/2X2G4Dv", "https://meli.la/29dBpFJ", "https://meli.la/1WLtiJ6", "https://meli.la/2jaSEkq"]},
+{"id": "yeG7lwslpJM", "views": 23, "titulo": "FUJA Desses 5 Ventiladores em 2027! (e os 5 que Valem a Pena)", "tipo": "ventilador", "links": ["https://meli.la/2X2G4Dv", "https://meli.la/23UedF3", "https://meli.la/2MLxRg9", "https://meli.la/14BFJES", "https://meli.la/2HQoUxU", "https://meli.la/29dBpFJ", "https://meli.la/2UtpMS8"]}
+];

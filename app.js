@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 const nomeCat = c => c.nome.replace(/^\S+\s/, "");
-const TAG = { rec: ic("estrela") + "Recomendação do canal", oferta: ic("ofertas") + "Oferta", nao: ic("proibido") + "NÃO compre" };
+const TAG = { rec: ic("estrela") + `<span>Recomendação<span class="so-pc"> do canal</span></span>`, oferta: ic("ofertas") + "Oferta", nao: ic("proibido") + "NÃO compre" };
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const off = p => p.de && p.de > p.preco ? Math.round((1 - p.preco / p.de) * 100) : 0;
@@ -11,19 +11,23 @@ const centavos = n => { const c = Math.round((n % 1) * 100); return c ? `<sup>${
 const MUNDOS = {
   casa: {
     titulo: "Lojinha do Jão · as indicações do Jão para a sua casa",
-    marca: "Jão <span>na sua Casa</span>", avatar: "/img/jao-256.png", tarja: "Jão · na sua Casa",
+    marca: "Jão <span>na sua Casa</span>", avatar: "/img/jao-256.webp", tarja: "Jão · na sua Casa",
     h1: "Eu testo e comparo,<br><em>qualidade e custo-benefício.</em>",
     desc: "Geladeira, lava e seca, ar e cozinha pelo menor preço.",
     busca: "Buscar geladeira, lava e seca, air fryer…",
-    canal: CANAL, cats: CATEGORIAS, produtos: PRODUTOS, videos: VIDEOS,
+    canal: CANAL, cats: CATEGORIAS, produtos: PRODUTOS,
+    videos: typeof PRIORIDADE !== "undefined" ? PRIORIDADE : [], minimo: 150,
+    sugestoes: ["Ar-condicionado", "Geladeira", "Lava e seca", "Air fryer", "Robô aspirador", "Ventilador"],
   },
   moto: {
     titulo: "Lojinha do Jão · Moto · os achados de moto do Jão",
-    marca: "Guidão <span>do Jão</span>", avatar: "/img/guidao-256.jpg", tarja: "Guidão do Jão",
+    marca: "Guidão <span>do Jão</span>", avatar: "/img/guidao-256.webp", tarja: "Guidão do Jão",
     h1: "Equipamento bom<br><em>sem pagar caro.</em>",
     desc: "Capacete, jaqueta, luva e acessórios com o maior desconto.",
     busca: "Buscar capacete, jaqueta, intercomunicador…",
-    canal: MOTO_CANAL, cats: MOTO_CATEGORIAS, produtos: MOTO_PRODUTOS, videos: MOTO_VIDEOS,
+    canal: MOTO_CANAL, cats: MOTO_CATEGORIAS, produtos: MOTO_PRODUTOS,
+    videos: [], minimo: 60,
+    sugestoes: ["Capacete", "Jaqueta", "Intercomunicador", "Baú", "Luva", "Óleo"],
   },
 };
 // junta as lojas e tira repetidos: se o mesmo produto aparece em duas lojas, fica o mais barato
@@ -53,6 +57,16 @@ function juntar(...listas) {
 }
 MUNDOS.casa.produtos = juntar(PRODUTOS, typeof SHOPEE_CASA !== "undefined" ? SHOPEE_CASA : []);
 MUNDOS.moto.produtos = juntar(MOTO_PRODUTOS, typeof SHOPEE_MOTO !== "undefined" ? SHOPEE_MOTO : []);
+// banners do celular: frase curta de cada categoria
+const FRASE_CEL = {
+  geladeira: "Geladeira sem dor de cabeça", lavar: "Lavadora feita pra durar", clima: "Verão sem susto na luz",
+  cozinha: "Cozinha que vale a pena", limpeza: "Casa limpa sem vassoura", casa: "Casa segura e sem apagão",
+  capacete: "Capacete bom sem pagar caro", jaqueta: "Roupa que aguenta a estrada", luva: "Mão e pé protegidos",
+  acessorios: "Acessório que vale a pena", manutencao: "Moto sempre em dia",
+};
+const CURTO = { ofertas: "Ofertas", geladeira: "Geladeira", lavar: "Lavar", clima: "Clima", cozinha: "Cozinha", limpeza: "Limpeza", casa: "Segurança",
+  capacete: "Capacete", jaqueta: "Jaqueta", luva: "Luva", acessorios: "Acessório", manutencao: "Oficina" };
+const celular = matchMedia("(max-width:800px)");
 let M = MUNDOS.casa, PRODS = [], cats = [];
 
 function card(p) {
@@ -64,21 +78,56 @@ function card(p) {
     <h3>${esc(p.nome)}</h3>
     <span class="de">${off(p) ? "R$ " + brl(p.de) : ""}</span>
     <span class="preco"><small>R$</small>${brl(Math.floor(p.preco))}${centavos(p.preco)}${off(p) ? `<i>${off(p)}% OFF</i>` : ""}</span>
-    <span class="obs">${esc(p.obs || "")}</span>
+    <span class="obs">${esc((p.obs || "").replace(/^\d+% OFF(\s·\s)?/, ""))}</span>
     <span class="comprar"><span>${p.tag === "nao" ? "Ver mesmo assim" : "Comprar"}</span>${M === MUNDOS.moto ? `<span class="rastro"><i></i><i></i><i></i></span>` : ""}<span class="seta">${ic("seta")}${M === MUNDOS.moto ? ic("roda", "roda") : ""}<b class="cifrao">$</b></span></span>
   </a>`;
 }
 const grade = l => l.length ? l.map(card).join("") : `<p style="color:var(--sub)">Nenhum produto aqui ainda.</p>`;
 const doCat = id => PRODS.filter(p => p.cat === id).sort((a, b) => off(b) - off(a));
-const destaques = id => (id === "todos" ? PRODS : doCat(id)).filter(p => off(p)).sort((a, b) => off(b) - off(a)).slice(0, 12);
+// Promoções de hoje: primeiro o que apareceu nos vídeos mais vistos do canal (prioridade.js).
+// São sempre 4: 2 do vídeo campeão, 1 do segundo mais visto e 1 que reveza entre os vídeos seguintes.
+// Só entra o que está com desconto de verdade; os produtos também revezam a cada dia.
+function deHoje() {
+  const d = new Date(), dia = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  const vale = p => off(p) >= 5 && p.preco >= M.minimo && p.tag !== "nao";
+  const res = [], usados = new Set(), emVideo = new Set(M.videos.flatMap(v => v.links));
+  const pega = (l, n) => {
+    for (let i = 0; i < l.length && n > 0 && res.length < 4; i++) {
+      const p = l[(dia + i) % l.length];
+      if (!res.includes(p)) { res.push(p); n--; }
+    }
+  };
+  const doVideo = (v, n) => {
+    if (!v.tipo || usados.has(v.tipo)) return;
+    const ehTipo = p => v.tipo === "lavadora" ? p.cat === "lavar" && /^(lavadora|máquina)/i.test(p.nome) : p.nome.toLowerCase().startsWith(v.tipo);
+    let citados = v.links.map(l => PRODS.find(p => p.link === l)).filter(p => p && vale(p));
+    if (citados.some(ehTipo)) citados = citados.filter(ehTipo);   // vídeo de cooktop mostra cooktop, não a panela
+    const tipo = PRODS.filter(p => vale(p) && ehTipo(p) && !citados.includes(p)).sort((a, b) => emVideo.has(b.link) - emVideo.has(a.link) || off(b) - off(a)).slice(0, 5);
+    const antes = res.length;
+    pega(citados, n); pega(tipo, n - (res.length - antes));
+    if (res.length > antes) usados.add(v.tipo);
+  };
+  const unicos = M.videos.filter((v, i, t) => v.tipo && t.findIndex(x => x.tipo === v.tipo) === i);
+  unicos.slice(0, 2).forEach((v, i) => doVideo(v, 2 - i));
+  const resto = unicos.slice(2, 8);
+  resto.forEach((_, i) => { if (res.length < 4) doVideo(resto[(dia + i) % resto.length], 1); });
+  // completa (e, na Moto, monta tudo) com uma boa queda de preço por categoria
+  cats.forEach(c => { if (res.length < 4) pega(doCat(c.id).filter(p => vale(p) && off(p) >= 10).slice(0, 5), 1); });
+  return res;
+}
+// Destaques da semana: as maiores quedas de preço, sem repetir as de hoje
+function destaques(id) {
+  const hoje = id === "todos" ? deHoje() : [];
+  return (id === "todos" ? PRODS : doCat(id)).filter(p => off(p) && !hoje.includes(p)).sort((a, b) => off(b) - off(a)).slice(0, 12);
+}
 
 // carrossel
-let slides = [], atual = 0, timer;
+let slides = [], atual = 0, timer, arrasto = null;
 function vai(i) {
   atual = (i + slides.length) % slides.length;
   $("#slides").style.transform = `translateX(-${atual * 100}%)`;
   document.querySelectorAll("#pontos button").forEach((b, j) => b.classList.toggle("on", j === atual));
-  clearTimeout(timer); if (!$("#carrossel").matches(":hover")) timer = setTimeout(() => vai(atual + 1), 6000);
+  clearTimeout(timer); if (!arrasto && !$("#carrossel").matches(":hover")) timer = setTimeout(() => vai(atual + 1), 6000);
 }
 $("#pontos").onclick = e => e.target.dataset.i && vai(+e.target.dataset.i);
 const car = $("#carrossel");
@@ -93,14 +142,32 @@ car.onmousemove = e => {
   s.style.setProperty("--mx", e.clientX - r.left + "px"); s.style.setProperty("--my", e.clientY - r.top + "px");
 };
 
-// vídeos
-function mostraVideo(id) {
-  const v = M.videos.find(x => x.id === id);
-  document.querySelectorAll("#chips button").forEach(b => b.classList.toggle("on", b.dataset.v === id));
-  $("#video-titulo").innerHTML = v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.titulo)}</a>` : esc(v.titulo);
-  $("#grade-video").innerHTML = grade(PRODS.filter(p => p.video === id));
+// puxar o banner com o dedo (ou com o mouse)
+const trilho = $("#slides");
+let puxou = false;
+car.addEventListener("dragstart", e => e.preventDefault());
+car.addEventListener("pointerdown", e => {
+  puxou = false;
+  if (!e.isPrimary || e.button || e.target.closest("button")) return;
+  arrasto = { id: e.pointerId, x: e.clientX, t: e.timeStamp, dx: 0 }; clearTimeout(timer);
+});
+car.addEventListener("pointermove", e => {
+  if (!arrasto || e.pointerId !== arrasto.id) return;
+  arrasto.dx = e.clientX - arrasto.x;
+  if (!puxou && Math.abs(arrasto.dx) > 8) { puxou = true; car.setPointerCapture(e.pointerId); trilho.style.transition = "none"; }
+  if (puxou) trilho.style.transform = `translateX(calc(${-atual * 100}% + ${arrasto.dx}px))`;
+});
+function solta(e) {
+  if (!arrasto || e.pointerId !== arrasto.id) return;
+  const { dx, t } = arrasto, rapido = e.timeStamp - t < 300 && Math.abs(dx) > 25;
+  arrasto = null; trilho.style.transition = "";
+  const passa = puxou && e.type === "pointerup" && (rapido || Math.abs(dx) > car.offsetWidth * .2);
+  vai(atual + (passa ? (dx < 0 ? 1 : -1) : 0));
 }
-$("#chips").onclick = e => e.target.dataset.v && mostraVideo(e.target.dataset.v);
+car.addEventListener("pointerup", solta);
+car.addEventListener("pointercancel", solta);
+// quem puxou não quis clicar: não abre a categoria
+car.addEventListener("click", e => { if (puxou) { e.preventDefault(); e.stopPropagation(); puxou = false; } }, true);
 
 $("#dest-filtro").onclick = e => {
   const f = e.target.dataset.f; if (!f) return;
@@ -108,18 +175,51 @@ $("#dest-filtro").onclick = e => {
   movePilula(true);
   $("#destaques").innerHTML = grade(destaques(f));
 };
-// a pílula colorida desliza até o filtro escolhido em vez de pular
+// a seleção sai do texto, encolhe até virar uma bolinha de vidro, viaja e se abre no texto novo quando está chegando.
+// Parada ela é só laranja: o vidro (--l) existe apenas durante a viagem
+const gota = { c: 0, w: 0, l: 0, de: null, roda: 0 };
+const parado = matchMedia("(prefers-reduced-motion:reduce)");
+const entre = (a, b, x) => a + (b - a) * x;
+const trecho = (p, i, f) => Math.min(1, Math.max(0, (p - i) / (f - i)));
+const macio = x => x * x * x * (x * (6 * x - 15) + 10);
+const encaixa = x => 1 + 2.1 * (x - 1) ** 3 + 1.1 * (x - 1) ** 2;   // passa um tiquinho do tamanho e volta
+function pintaGota(largura, altura) {
+  const p = $("#dest-filtro .pilula"); if (!p) return;
+  for (const g of [p, $("#dest-filtro .tinta")]) {
+    g.style.width = largura + "px";
+    g.style.transform = `translateX(${gota.c - largura / 2}px) scaleY(${altura})`;
+    g.style.setProperty("--l", gota.l.toFixed(3));
+  }
+  $("#lente-gota feImage").setAttribute("width", largura); $("#lente-gota feImage").setAttribute("height", p.offsetHeight);
+  $("#lente-gota feDisplacementMap").setAttribute("scale", 14 * gota.l);
+}
+function andaGota(agora) {
+  const g = gota.de, p = Math.min(1, (agora - g.t) / g.dura), bola = g.h * .92, antes = gota.c;
+  gota.c = entre(g.c, g.ac, macio(trecho(p, .1, .84)));
+  const fecha = macio(trecho(p, 0, .34)), abre = trecho(p, .58, 1);
+  gota.w = abre > 0 ? entre(bola, g.aw, encaixa(abre)) : entre(g.w, bola, fecha);
+  gota.l = Math.max(g.l * (1 - trecho(p, 0, .15)), macio(trecho(p, 0, .24))) * (1 - macio(trecho(p, .72, 1)));
+  const puxa = Math.min(16, Math.abs(gota.c - antes) * 1.3) * (1 - abre);      // com velocidade, a bolinha alonga e afina
+  g.puxa = entre(g.puxa, puxa, .3);
+  pintaGota(gota.w + g.puxa, 1 + .16 * gota.l - g.puxa * .014);
+  gota.roda = p < 1 ? requestAnimationFrame(andaGota) : 0;
+}
 function movePilula(anima) {
-  const box = $("#dest-filtro"), b = box.querySelector("button.on"), p = box.querySelector(".pilula");
-  if (!b || !p) return;
-  if (!anima) p.style.transition = "none";
-  p.style.width = b.offsetWidth + "px";
-  p.style.transform = `translateX(${b.offsetLeft}px)`;
-  if (!anima) { p.offsetWidth; p.style.transition = ""; }
-  b.scrollIntoView({ block: "nearest", inline: "nearest", behavior: anima ? "smooth" : "auto" });
+  const box = $("#dest-filtro"), b = box.querySelector("button.on");
+  if (!b) return;
+  const ac = b.offsetLeft + b.offsetWidth / 2, aw = b.offsetWidth;
+  cancelAnimationFrame(gota.roda); gota.roda = 0;
+  if (anima && !parado.matches && (Math.abs(ac - gota.c) > 1 || gota.l > 0)) {
+    gota.de = { c: gota.c, w: gota.w, l: gota.l, ac, aw, h: b.offsetHeight, puxa: 0, t: performance.now(), dura: Math.min(880, 600 + Math.abs(ac - gota.c) * .45) };
+    gota.roda = requestAnimationFrame(andaGota);
+  } else { Object.assign(gota, { c: ac, w: aw, l: 0 }); pintaGota(aw, 1); }
+  box.scrollTo({ left: b.offsetLeft - 40, behavior: anima ? "smooth" : "auto" });   // só a barra: não mexe na página
 }
 addEventListener("resize", () => movePilula(false));
 document.fonts.ready.then(() => movePilula(false));
+
+// versão do banner só para o celular: texto curto à esquerda, uma foto grande à direita
+const bannerCel = (tarja, titulo, cta, foto, extra = "") => `<div class="cel ${extra}"><div class="cel-txt"><span class="tarja">${tarja}</span><h2>${titulo}</h2>${cta}</div><div class="cel-foto">${foto}</div></div>`;
 
 // monta tudo do mundo escolhido
 function monta(nome) {
@@ -132,13 +232,19 @@ function monta(nome) {
   $("#q").placeholder = M.busca; $("#q").value = "";
   $("#link-canal").href = M.canal;
 
-  $("#abas").innerHTML = `<a href="#" data-cat="inicio">${ic("inicio")}Início</a>` + M.cats.map(c => `<a href="#" data-cat="${c.id}">${ic(c.id)}${nomeCat(c)}</a>`).join("");
+  $("#abas").innerHTML = `<a href="#" data-cat="inicio">${ic("inicio")}Início</a>` + M.cats.map(c => `<a href="#${c.id}" data-cat="${c.id}">${ic(c.id)}${nomeCat(c)}</a>`).join("");
+  $("#atalhos").innerHTML = M.cats.map(c => `<a href="#${c.id}" data-cat="${c.id}"><span class="vidro">${ic(c.id)}</span>${CURTO[c.id] || nomeCat(c)}</a>`).join("");
+  const quantos = c => c.id === "ofertas" ? PRODS.filter(off).length : doCat(c.id).length;
+  $("#menu").innerHTML = `<div class="menu-topo"><img src="${M.avatar}" alt=""><b>${M.marca}</b><button class="botao-topo" type="button" data-fecha aria-label="Fechar menu">${ic("fechar")}</button></div>
+    <nav><a href="#" data-cat="inicio">${ic("inicio")}Início</a>${M.cats.map(c => `<a href="#${c.id}" data-cat="${c.id}">${ic(c.id)}${nomeCat(c)}<small>${quantos(c)}</small></a>`).join("")}</nav>
+    <a class="menu-canal" href="${M.canal}" target="_blank" rel="noopener"><b>${ic("play")}</b>Ver o canal no YouTube</a>`;
 
   slides = [
     `<div class="slide slide-marca">
        <div class="marca-txt"><span class="tarja">${M.tarja}</span><h1>${M.h1}</h1></div>
        <p class="descricao">${M.desc}</p>
        <img class="avatar" src="${M.avatar}" alt="Avatar do canal">
+       ${bannerCel(M.tarja, M.h1, "", `<img src="${M.avatar}" alt="">`, "cel-marca")}
      </div>`,
     ...cats.map(c => {
       const l = doCat(c.id), min = Math.min(...l.map(p => p.preco));
@@ -147,6 +253,8 @@ function monta(nome) {
           <p>${l.length} produtos escolhidos a dedo, do mais barato ao topo de linha.</p>
           <span class="slide-cta">A partir de <b>R$ ${brl(min)}</b> · Ver todos ${ic("seta")}</span></div>
         <div class="minis">${l.slice(0, 3).map(p => `<span class="mini"><img src="${esc(p.img)}" alt=""></span>`).join("")}</div>
+        ${bannerCel(ic(c.id) + nomeCat(c), FRASE_CEL[c.id] || esc(c.frase), `<span class="slide-cta">A partir de R$ ${brl(min)} ${ic("seta")}</span>`,
+          `<img src="${esc((l.find(p => p.tag === "rec" && (c.id !== "lavar" || /^(lava e seca|lavadora|máquina)/i.test(p.nome))) || l[0]).img)}" alt="" loading="lazy">`)}
       </a>`;
     }),
   ];
@@ -154,13 +262,12 @@ function monta(nome) {
   $("#pontos").innerHTML = slides.map((_, i) => `<button aria-label="Banner ${i + 1}" data-i="${i}"></button>`).join("");
   vai(0);
 
-  if (M.videos.length) {
-    $("#videos").hidden = false;
-    $("#chips").innerHTML = M.videos.map(v => `<button data-v="${v.id}">${esc(v.nome)}</button>`).join("");
-    mostraVideo(M.videos[0].id);
-  } else $("#videos").hidden = true;
+  const h = deHoje();
+  $("#hoje").hidden = !h.length;
+  $("#grade-hoje").innerHTML = grade(h);
+  $("#hoje-data").textContent = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
 
-  $("#dest-filtro").innerHTML = `<span class="pilula"></span><button data-f="todos" class="on">Todos</button>` + cats.map(c => `<button data-f="${c.id}">${nomeCat(c)}</button>`).join("");
+  $("#dest-filtro").innerHTML = `<span class="gota tinta"></span><span class="gota pilula"></span><button data-f="todos" class="on">Todos</button>` + cats.map(c => `<button data-f="${c.id}">${nomeCat(c)}</button>`).join("");
   $("#dest-filtro").classList.add("desliza");
   requestAnimationFrame(() => movePilula(false));
   $("#destaques").innerHTML = grade(destaques("todos"));
@@ -168,31 +275,51 @@ function monta(nome) {
   $("#secoes").innerHTML = cats.map(c => {
     const l = doCat(c.id);
     return `<section class="secao"><div class="secao-topo"><h2>${ic(c.id)}${nomeCat(c)} <small>${l.length} produtos</small></h2><a class="ver" href="#" data-cat="${c.id}">Ver todos ${ic("seta")}</a></div>
-      <div class="grade">${grade(l)}</div></section>`;
+      <div class="grade">${grade(l)}</div>${l.length > 6 ? `<a class="ver-tudo" href="#" data-cat="${c.id}">Ver os ${l.length} produtos ${ic("seta")}</a>` : ""}</section>`;
   }).join("");
-  abre("inicio");
+  mostraVistos();
+  rota();
 }
 
 // filtros da lateral
 const FAIXAS = [["Qualquer preço", () => true], ["Até R$ 500", p => p.preco <= 500],
   ["R$ 500 a R$ 1.000", p => p.preco > 500 && p.preco <= 1000], ["Acima de R$ 1.000", p => p.preco > 1000]];
-let base = [], faixa = 0;
+const ORDENS = [["Maior desconto", (a, b) => off(b) - off(a)], ["Menor preço", (a, b) => a.preco - b.preco], ["Maior preço", (a, b) => b.preco - a.preco]];
+let base = [], faixa = 0, ordem = -1, loja = "";   // ordem -1 = a que veio da busca ou da categoria
+const lojaDe = p => p.loja || "ml";
+const opcao = (attr, v, on, nome, n = "") => `<button class="f-op ${on ? "on" : ""}" data-${attr}="${v}" type="button"><i></i>${nome}<span>${n}</span></button>`;
 function filtra() {
-  const so = $("#f-desc").checked, l0 = so ? base.filter(off) : base;
+  const so = $("#f-desc").checked, l1 = so ? base.filter(off) : base, l0 = l1.filter(p => !loja || lojaDe(p) === loja);
+  const lojas = Object.keys(LOJAS).filter(k => base.some(p => lojaDe(p) === k));
+  $("#f-loja-bloco").hidden = lojas.length < 2;
+  $("#f-loja").innerHTML = opcao("loja", "", !loja, "Todas", l1.length) + lojas.map(k => opcao("loja", k, loja === k, LOJAS[k][1], l1.filter(p => lojaDe(p) === k).length)).join("");
+  $("#f-ordem").innerHTML = ORDENS.map(([n], i) => opcao("ordem", i, i === ordem, n)).join("");
   $("#f-preco").innerHTML = FAIXAS.map(([n, f], i) =>
     `<button class="f-op ${i === faixa ? "on" : ""}" data-fx="${i}" type="button"><i></i>${n}<span>${l0.filter(f).length}</span></button>`).join("");
   const nd = base.filter(off).length;
   $("#f-desc-n").textContent = `${nd} produto${nd === 1 ? "" : "s"} com preço em queda`;
-  $("#grade-resultado").innerHTML = grade(l0.filter(FAIXAS[faixa][1]));
+  $("#f-resumo").textContent = [ordem >= 0 ? ORDENS[ordem][0] : "", faixa ? FAIXAS[faixa][0] : "", loja ? LOJAS[loja][1] : "", so ? "com desconto" : ""].filter(Boolean).map(t => " · " + t).join("");
+  const l = l0.filter(FAIXAS[faixa][1]);
+  $("#grade-resultado").innerHTML = grade(ordem >= 0 ? [...l].sort(ORDENS[ordem][1]) : l);
 }
-$("#f-preco").onclick = e => { const b = e.target.closest("[data-fx]"); if (b) { faixa = +b.dataset.fx; filtra(); } };
+$("#filtros").addEventListener("click", e => {
+  const b = e.target.closest(".f-op"); if (!b) return;
+  if (b.dataset.fx) faixa = +b.dataset.fx;
+  else if (b.dataset.ordem) ordem = +b.dataset.ordem;
+  else loja = b.dataset.loja;
+  filtra(); if (celular.matches) fechaFiltros(true);
+});
 $("#f-desc").onchange = filtra;
-$("#f-limpar").onclick = () => { faixa = 0; $("#f-desc").checked = false; filtra(); };
-$("#filtros-topo").onclick = () => $("#filtros").classList.toggle("fechado");
+$("#f-limpar").onclick = () => { faixa = 0; ordem = -1; loja = ""; $("#f-desc").checked = false; filtra(); };
+function fechaFiltros(sim) {
+  $("#filtros").classList.toggle("fechado", sim);
+  $("#filtros-topo").setAttribute("aria-expanded", !sim);
+}
+$("#filtros-topo").onclick = () => fechaFiltros(!$("#filtros").classList.contains("fechado"));
 
 // navegação
 function abre(cat, termo) {
-  document.querySelectorAll("#abas a").forEach(a => a.classList.toggle("on", !termo && a.dataset.cat === cat));
+  document.querySelectorAll("#abas a,#menu nav a,#atalhos a").forEach(a => a.classList.toggle("on", !termo && a.dataset.cat === cat));
   const inicio = cat === "inicio" && !termo;
   $("#inicio").hidden = !inicio;
   $("#carrossel").hidden = !inicio;
@@ -200,27 +327,205 @@ function abre(cat, termo) {
   if (!inicio) {
     let lista, titulo;
     if (termo) {
-      const t = termo.toLowerCase();
-      lista = PRODS.filter(p => (p.nome + " " + p.cat).toLowerCase().includes(t));
-      titulo = `${ic("busca")}"${esc(termo)}" <small>${lista.length} produtos</small>`;
+      lista = procura(termo);
+      titulo = lista.length ? `${ic("busca")}"${esc(termo)}" <small>${lista.length} produto${lista.length === 1 ? "" : "s"}</small>`
+        : `${ic("busca")}Nada para "${esc(termo)}" <small>veja as promoções de hoje</small>`;
+      if (!lista.length) lista = deHoje();
     } else {
       const c = M.cats.find(x => x.id === cat);
       lista = cat === "ofertas" ? PRODS.filter(p => off(p)).sort((a, b) => off(b) - off(a)) : doCat(cat);
       titulo = `${ic(c.id)}${nomeCat(c)} <small>${lista.length} produtos</small>`;
     }
     $("#resultado-titulo").innerHTML = titulo;
-    base = lista; faixa = 0; $("#f-desc").checked = false;
+    base = lista; faixa = 0; ordem = -1; loja = ""; $("#f-desc").checked = false;
     document.querySelector(".f-desc").hidden = cat === "ofertas" && !termo;
-    filtra();
+    filtra(); fechaFiltros(celular.matches);
   }
-  scrollTo({ top: 0, behavior: "smooth" });
+  const aba = document.querySelector("#abas a.on");
+  if (aba) $("#abas").scrollTo({ left: aba.offsetLeft - 60, behavior: "smooth" });
+  document.body.classList.toggle("no-inicio", inicio);
+  scrollTo({ top: 0, behavior: "instant" });
 }
+
+// endereço de cada tela: #geladeira, #ofertas, #busca=air fryer. Dá para mandar o link direto e o "voltar" do celular funciona
+let posInicio = 0;
+function rota() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith("busca=")) { $("#q").value = h.slice(6); return abre("", h.slice(6)); }
+  $("#q").value = "";
+  abre(M.cats.some(c => c.id === h) ? h : "inicio");
+}
+function vaiPara(hash) {
+  if (document.body.classList.contains("no-inicio")) posInicio = scrollY;
+  const url = location.pathname + location.search + (hash ? "#" + hash : "");
+  // com menu ou busca abertos, a tela nova ocupa o lugar deles no histórico
+  history[history.state?.painel ? "replaceState" : "pushState"](null, "", url);
+  fechaPaineis(); rota();
+}
+addEventListener("popstate", () => {
+  if (fechaPaineis()) return;                      // o "voltar" só fechou o menu ou a busca
+  rota();
+  if (document.body.classList.contains("no-inicio")) scrollTo({ top: posInicio, behavior: "instant" });
+});
+history.scrollRestoration = "manual";
+
+// menu e busca do celular
+function abrePainel(qual) {
+  document.body.classList.add("travado", qual);
+  if (!history.state?.painel) history.pushState({ painel: qual }, "");
+}
+function fechaPaineis() {
+  const b = document.body.classList, tinha = b.contains("com-menu") || b.contains("com-busca");
+  b.remove("travado", "com-menu", "com-busca");
+  $("#menu").inert = true; $("#abre-menu").setAttribute("aria-expanded", "false");
+  $("#sugere").hidden = true;
+  return tinha;
+}
+const voltaPainel = () => history.state?.painel ? history.back() : fechaPaineis();
+$("#abre-menu").onclick = () => {
+  abrePainel("com-menu"); $("#menu").inert = false; $("#abre-menu").setAttribute("aria-expanded", "true");
+  $("#menu [data-fecha]").focus({ preventScroll: true });
+};
+$("#fundo-menu").onclick = voltaPainel;
+$("#menu").addEventListener("click", e => { if (e.target.closest("[data-fecha]")) voltaPainel(); });
+$("#abre-busca").onclick = () => { abrePainel("com-busca"); $("#q").focus(); sugere(); };
+$("#fecha-busca").onclick = voltaPainel;
+addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (document.body.classList.contains("travado")) voltaPainel(); else { $("#sugere").hidden = true; $("#q").blur(); }
+});
+celular.addEventListener("change", fechaPaineis);
+
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-cat]");
-  if (a) { e.preventDefault(); $("#q").value = ""; abre(a.dataset.cat); }
+  if (a) { e.preventDefault(); vaiPara(a.dataset.cat === "inicio" ? "" : a.dataset.cat); }
 });
-$("#busca").onsubmit = e => { e.preventDefault(); const t = $("#q").value.trim(); t ? abre("", t) : abre("inicio"); };
+
+// ---------- pesquisa: entende acento, plural, sinônimo e erro de uma letra
+const limpo = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const SINONIMOS = [[/maquinas? de lavar louca/g, "lava loucas"], [/maquinas? de lavar( roupas?)?/g, "lavadora"], [/refrigerador/g, "geladeira"], [/fritadeira( eletrica)?/g, "air fryer"],
+  [/airfryer/g, "air fryer"], [/microondas/g, "micro ondas"], [/ar condicionado/g, "ar condicionado"], [/lava louca\b/g, "lava loucas"], [/fogao de inducao/g, "cooktop inducao"]];
+const LIGA = new Set(["de", "da", "do", "das", "dos", "para", "pra", "com", "e", "o", "a", "em", "um", "uma",
+  "bom", "boa", "barato", "barata", "baratos", "baratas", "melhor", "melhores", "comprar", "preco", "oferta", "ofertas", "promocao"]);
+const pedacos = s => limpo(s).split(/[^a-z0-9]+/).filter(Boolean);
+const raiz = w => w.length > 4 ? w.replace(/(es|s)$/, "") : w;
+function quase(a, b) {   // até 1 letra trocada, faltando ou sobrando
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  const r = (x, y) => a.slice(i + x) === b.slice(i + y);
+  return r(1, 1) || r(1, 0) || r(0, 1);
+}
+const troca = s => SINONIMOS.reduce((t, [de, para]) => t.replace(de, para), limpo(s).replace(/-/g, " "));   // vale para a busca e para o nome do produto
+function procura(termo) {
+  const t = limpo(termo).replace(/-/g, " ");
+  const roupa = /maquinas? de lavar(?! louca)/.test(t);   // máquina de lavar não é lavadora de alta pressão
+  const ws = pedacos(troca(termo)).filter(w => !LIGA.has(w)).map(raiz);
+  if (!ws.length) return [];
+  const busca = igual => PRODS.filter(p => !roupa || p.cat === "lavar").map(p => {
+    const nome = pedacos(troca(p.nome)), resto = pedacos(nomeCat(M.cats.find(c => c.id === p.cat)));
+    let nota = 0;
+    for (const w of ws) {
+      if (nome.some(n => igual(n, w))) nota += 2;
+      else if (resto.some(n => igual(n, w))) nota += 1;
+      else return null;
+    }
+    return { p, nota: nota + (igual(nome[0], ws[0]) ? 2 : 0) };
+  }).filter(Boolean).sort((a, b) => b.nota - a.nota || off(b.p) - off(a.p)).map(x => x.p);
+  const l = busca((n, w) => w.length < 3 ? n === w : n.startsWith(w));
+  return l.length ? l : busca((n, w) => n.startsWith(w) || (w.length > 4 && quase(raiz(n), w)));
+}
+
+// histórico: fica só no aparelho da pessoa
+const guarda = {
+  chave: n => n + (M === MUNDOS.moto ? "-moto" : "-casa"),
+  le(n) { try { return JSON.parse(localStorage.getItem(this.chave(n))) || []; } catch { return []; } },
+  poe(n, v, max) { this.salva(n, [v, ...this.le(n).filter(x => limpo(x) !== limpo(v))].slice(0, max)); },
+  salva(n, l) { try { localStorage.setItem(this.chave(n), JSON.stringify(l)); } catch {} },
+};
+function sugere() {
+  const t = $("#q").value.trim(), cx = $("#sugere");
+  if (!t) {
+    const h = guarda.le("buscas");
+    cx.innerHTML = (h.length ? `<div class="sug-titulo">Pesquisas recentes<button type="button" data-limpa>Limpar</button></div>` +
+        h.map(x => `<div class="sug-linha"><button type="button" data-termo="${esc(x)}">${ic("relogio")}<span>${esc(x)}</span></button><button class="sug-tira" type="button" data-tira="${esc(x)}" aria-label="Apagar ${esc(x)} do histórico">${ic("fechar")}</button></div>`).join("") : "") +
+      `<div class="sug-titulo">Sugestões</div><div class="sug-chips">${M.sugestoes.map(x => `<button type="button" data-termo="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+  } else {
+    const l = procura(t), c = M.cats.filter(c => pedacos(nomeCat(c)).some(n => n.length > 2 && n.startsWith(limpo(t))));
+    cx.innerHTML = c.map(c => `<div class="sug-linha"><button type="button" data-cat="${c.id}">${ic(c.id)}<span>Ver tudo em <b>${nomeCat(c)}</b></span></button></div>`).join("") +
+      (l.length ? l.slice(0, 5).map(p => `<a class="sug-prod" href="${esc(p.link)}" target="_blank" rel="noopener sponsored"><img src="${esc(p.img)}" alt=""><span><em>${esc(p.nome)}</em><b>R$ ${brl(Math.floor(p.preco))}${off(p) ? ` <i>${off(p)}% OFF</i>` : ""}</b></span></a>`).join("") +
+        `<button class="sug-todos" type="button" data-termo="${esc(t)}">Ver ${l.length === 1 ? "o resultado" : `os ${l.length} resultados`} ${ic("seta")}</button>`
+        : `<p class="sug-nada">Nada para "${esc(t)}". Tente o nome do produto ou a marca.</p>`);
+  }
+  cx.hidden = false;
+}
+function pesquisa(t) { t = t.trim(); if (!t) return; guarda.poe("buscas", t, 6); $("#sugere").hidden = true; $("#q").blur(); vaiPara("busca=" + encodeURIComponent(t)); }
+$("#q").onfocus = sugere; $("#q").oninput = sugere;
+$("#busca").onsubmit = e => { e.preventDefault(); const t = $("#q").value.trim(); if (t) pesquisa(t); else if (!celular.matches) vaiPara(""); };
+$("#sugere").addEventListener("mousedown", e => e.preventDefault());   // não deixa o campo perder o foco antes do clique
+$("#sugere").addEventListener("click", e => {
+  const b = e.target.closest("[data-termo],[data-tira],[data-limpa],.sug-prod"); if (!b) return;
+  if (b.dataset.termo) return pesquisa(b.dataset.termo);
+  if (b.dataset.tira) guarda.salva("buscas", guarda.le("buscas").filter(x => x !== b.dataset.tira));
+  else if ("limpa" in b.dataset) guarda.salva("buscas", []);
+  else { guarda.poe("buscas", $("#q").value.trim(), 6); return; }
+  e.stopPropagation(); sugere();
+});
+document.addEventListener("pointerdown", e => { if (!celular.matches && !e.target.closest("#busca-caixa")) $("#sugere").hidden = true; });
+$("#busca-caixa").addEventListener("focusout", e => { if (!celular.matches && e.relatedTarget && !e.relatedTarget.closest("#busca-caixa")) $("#sugere").hidden = true; });
+$("#q").addEventListener("keydown", e => {
+  if (e.key !== "ArrowDown") return;
+  e.preventDefault(); $("#sugere button,#sugere a")?.focus();
+});
+$("#sugere").addEventListener("keydown", e => {
+  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  e.preventDefault();
+  const l = [...$("#sugere").querySelectorAll("button:not(.sug-tira),a")], i = l.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : -1);
+  (i < 0 ? $("#q") : l[i])?.focus();
+});
+
+// "Você viu": os produtos em que a pessoa clicou, para ela achar de novo quando voltar
+function mostraVistos() {
+  const l = guarda.le("vistos").map(k => PRODS.find(p => p.link === k)).filter(Boolean);
+  $("#vistos").hidden = !l.length; $("#grade-vistos").innerHTML = l.map(card).join("");
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest("a.card,.sug-prod"); if (!c) return;
+  guarda.salva("vistos", [c.getAttribute("href"), ...guarda.le("vistos").filter(x => x !== c.getAttribute("href"))].slice(0, 10));
+  setTimeout(mostraVistos, 400);
+});
+$("#limpa-vistos").onclick = () => { guarda.salva("vistos", []); mostraVistos(); };
+
+// voltar ao topo
+const sobe = $("#subir");
+addEventListener("scroll", () => sobe.classList.toggle("on", scrollY > 1200), { passive: true });
+sobe.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+
+// ícones: começam quando o mouse entra (ou no toque) e, quando ele sai, terminam o movimento em vez de cortar no meio
+const MEXE = "#abas a,#atalhos a,#menu nav a,.secao h2";
+function acende(el) {
+  el.dentro = true; el.classList.add("toca");
+  el.getAnimations({ subtree: true }).forEach(a => a.semFim && a.effect.updateTiming({ iterations: Infinity }));
+}
+function apaga(el) {
+  el.dentro = false;
+  const l = el.getAnimations({ subtree: true }).filter(a => a.animationName);
+  l.forEach(a => {
+    const t = a.effect.getComputedTiming();
+    if (t.iterations !== Infinity) return;
+    a.semFim = true; a.effect.updateTiming({ iterations: t.currentIteration === null ? 0 : t.currentIteration + 1 });
+  });
+  Promise.allSettled(l.map(a => a.finished)).then(() => { if (!el.dentro) el.classList.remove("toca"); });
+}
+document.addEventListener("pointerover", e => {
+  const a = e.target.closest?.(MEXE); if (!a || a.dentro || a.contains(e.relatedTarget)) return;
+  acende(a); if (e.pointerType === "touch") setTimeout(() => apaga(a), 150);
+});
+document.addEventListener("pointerout", e => {
+  const a = e.target.closest?.(MEXE); if (a?.dentro && e.pointerType !== "touch" && !a.contains(e.relatedTarget)) apaga(a);
+});
+// vidro que entorta o fundo: só o Chrome e o Edge sabem fazer; nos outros fica o vidro fosco
+if (navigator.userAgentData?.brands?.some(b => b.brand === "Chromium")) document.documentElement.classList.add("lente");
 // tema claro / escuro (escuro é o padrão; a escolha fica salva)
-if (localStorage.getItem("tema") === "claro") document.body.classList.add("claro");
+if (localStorage.getItem("tema") === "claro" && !celular.matches) document.body.classList.add("claro");
 $("#tema").onclick = () => localStorage.setItem("tema", document.body.classList.toggle("claro") ? "claro" : "escuro");
 monta(/^\/moto(\/|$)/.test(location.pathname) ? "moto" : "casa");

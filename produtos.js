@@ -20,9 +20,6 @@ const CATEGORIAS = [
   { id: "casa",      nome: "🏠 Casa e segurança",    frase: "Câmera, chuveiro e energia de reserva que valem a pena" },
 ];
 
-// Quando sair um vídeo, adicione aqui e coloque video: "id" nos produtos dele.
-// Ex.: { id: "v1", nome: "Qual geladeira comprar?", titulo: "Qual Geladeira Comprar em 2026?", url: "https://youtu.be/..." }
-const VIDEOS = [];
 
 const F = "https://http2.mlstatic.com/D_NQ_NP_";
 const AZ = id => "https://m.media-amazon.com/images/I/" + id + "._AC_SL500_.jpg";
