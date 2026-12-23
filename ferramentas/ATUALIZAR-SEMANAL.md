@@ -6,11 +6,13 @@
    - Casar cada produto do site pela foto (número antes de `-ML` no campo img). Preço = `.poly-price__current`, antigo = `s`.
    - Não achou pela foto: abrir `www.mercadolivre.com.br/p/<MLB>` e ler `.ui-pdp-price__second-line`. Anúncio morto: trocar por outro do mesmo modelo.
    - Link novo: na página do produto, botão `button.generate_link_button` e ler o campo com `meli.la`.
+   - MAIS RÁPIDO (23/12/2026): em www.mercadolivre.com.br/ajuda, abrir o próprio link meli.la de cada produto num iframe, 2 por vez, e ler o 1º `.poly-card` (preço, antigo e foto). ~30 produtos em 30 s, sem busca. Página vazia = link morto. `new Function`/eval não roda ali: ler produtos.js com regex.
    - O preço da busca às vezes é menor que o da página: na dúvida vale o da página.
 3. **Shopee:** `python -u ferramentas/gerar_shopee.py` em segundo plano (demora mais de 5 min).
-4. **Amazon:** o navegador do Claude não abre o site; conferir só se o dono mandar os preços ou liberar.
+4. **Amazon:** não adicionar produtos novos (decisão do dono, 21/12/2026). Os que já estão ficam como estão: não abrir a Amazon, não mexer no preço nem remover.
 5. **Produtos novos:** todo produto citado nos vídeos editados na semana tem que estar em `produtos.js` (casa) ou `moto.js`.
 6. Sem desconto (`de: 0`) não usar tag "oferta"; não escrever "% OFF" no obs (fica velho).
 7. Atualizar a data no topo de `produtos.js`/`moto.js`, subir o `?v=` em `index.html` e `moto/index.html`.
+   Depois rodar `node ferramentas/gerar_paginas.js`. `PRECO_EM` em produtos.js é a data que aparece nos produtos.
 8. Testar em localhost:8160 (launch.json "site-jao"), conferir se todas as fotos respondem 200.
 9. `git commit` + `git push` (main) e conferir lojinhadojao.com.br no ar.

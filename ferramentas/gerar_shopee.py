@@ -16,7 +16,7 @@ MOTO = {
  "acessorios": [("intercomunicador moto", "intercomunicador", 80), ("bau moto", "ba", 80), ("suporte celular moto", "suporte", 25)],
  "manutencao": [("oleo moto 4t", "leo", 20), ("kit relacao moto", "rela", 60), ("lubrificante corrente moto", "corrente", 15)],
 }
-FORA = re.compile(r"capa protetora|capinha|adesivo|pe[çc]a de reposi|forma de silicone|papel|filtro|resist[eê]ncia|borracha|pe[zs]inho|kit forma|tapete|organizador|refil|controle remoto|viseira|chaveiro|infantil|brinquedo|miniatura", re.I)
+FORA = re.compile(r"cabo el[eé]trico|capa protetora|capinha|adesivo|pe[çc]a de reposi|forma de silicone|papel|filtro|resist[eê]ncia|borracha|pe[zs]inho|kit forma|tapete|organizador|refil|controle remoto|viseira|chaveiro|infantil|brinquedo|miniatura", re.I)
 
 def pega(mapa, por_busca=2):
     out = []
