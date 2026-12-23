@@ -181,44 +181,12 @@ $("#dest-filtro").onclick = e => {
   movePilula(true);
   $("#destaques").innerHTML = grade(destaques(f));
 };
-// a seleção sai do texto, encolhe até virar uma bolinha de vidro, viaja e se abre no texto novo quando está chegando.
-// Parada ela é só laranja: o vidro (--l) existe apenas durante a viagem
-const gota = { c: 0, w: 0, l: 0, de: null, roda: 0 };
-const parado = matchMedia("(prefers-reduced-motion:reduce)");
-const entre = (a, b, x) => a + (b - a) * x;
-const trecho = (p, i, f) => Math.min(1, Math.max(0, (p - i) / (f - i)));
-const macio = x => x * x * x * (x * (6 * x - 15) + 10);
-const encaixa = x => 1 + 2.1 * (x - 1) ** 3 + 1.1 * (x - 1) ** 2;   // passa um tiquinho do tamanho e volta
-function pintaGota(largura, altura) {
-  const p = $("#dest-filtro .pilula"); if (!p) return;
-  for (const g of [p, $("#dest-filtro .tinta")]) {
-    g.style.width = largura + "px";
-    g.style.transform = `translateX(${gota.c - largura / 2}px) scaleY(${altura})`;
-    g.style.setProperty("--l", gota.l.toFixed(3));
-  }
-  $("#lente-gota feImage").setAttribute("width", largura); $("#lente-gota feImage").setAttribute("height", p.offsetHeight);
-  $("#lente-gota feDisplacementMap").setAttribute("scale", 14 * gota.l);
-}
-function andaGota(agora) {
-  const g = gota.de, p = Math.min(1, (agora - g.t) / g.dura), bola = g.h * .92, antes = gota.c;
-  gota.c = entre(g.c, g.ac, macio(trecho(p, .1, .84)));
-  const fecha = macio(trecho(p, 0, .34)), abre = trecho(p, .58, 1);
-  gota.w = abre > 0 ? entre(bola, g.aw, encaixa(abre)) : entre(g.w, bola, fecha);
-  gota.l = Math.max(g.l * (1 - trecho(p, 0, .15)), macio(trecho(p, 0, .24))) * (1 - macio(trecho(p, .72, 1)));
-  const puxa = Math.min(16, Math.abs(gota.c - antes) * 1.3) * (1 - abre);      // com velocidade, a bolinha alonga e afina
-  g.puxa = entre(g.puxa, puxa, .3);
-  pintaGota(gota.w + g.puxa, 1 + .16 * gota.l - g.puxa * .014);
-  gota.roda = p < 1 ? requestAnimationFrame(andaGota) : 0;
-}
+// a seleção laranja desliza até o botão escolhido (o movimento está no style.css)
 function movePilula(anima) {
-  const box = $("#dest-filtro"), b = box.querySelector("button.on");
+  const box = $("#dest-filtro"), b = box.querySelector("button.on"), t = box.querySelector(".tinta");
   if (!b) return;
-  const ac = b.offsetLeft + b.offsetWidth / 2, aw = b.offsetWidth;
-  cancelAnimationFrame(gota.roda); gota.roda = 0;
-  if (anima && !parado.matches && (Math.abs(ac - gota.c) > 1 || gota.l > 0)) {
-    gota.de = { c: gota.c, w: gota.w, l: gota.l, ac, aw, h: b.offsetHeight, puxa: 0, t: performance.now(), dura: Math.min(880, 600 + Math.abs(ac - gota.c) * .45) };
-    gota.roda = requestAnimationFrame(andaGota);
-  } else { Object.assign(gota, { c: ac, w: aw, l: 0 }); pintaGota(aw, 1); }
+  t.style.transition = anima ? "" : "none";
+  t.style.width = b.offsetWidth + "px"; t.style.transform = `translateX(${b.offsetLeft}px)`;
   box.scrollTo({ left: b.offsetLeft - 40, behavior: anima ? "smooth" : "auto" });   // só a barra: não mexe na página
 }
 addEventListener("resize", () => movePilula(false));
@@ -273,7 +241,7 @@ function monta(nome) {
   $("#grade-hoje").innerHTML = grade(h);
   $("#hoje-data").textContent = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
 
-  $("#dest-filtro").innerHTML = `<span class="gota tinta"></span><span class="gota pilula"></span><button data-f="todos" class="on">Todos</button>` + cats.map(c => `<button data-f="${c.id}">${nomeCat(c)}</button>`).join("");
+  $("#dest-filtro").innerHTML = `<span class="tinta"></span><button data-f="todos" class="on">Todos</button>` + cats.map(c => `<button data-f="${c.id}">${nomeCat(c)}</button>`).join("");
   $("#dest-filtro").classList.add("desliza");
   requestAnimationFrame(() => movePilula(false));
   $("#destaques").innerHTML = grade(destaques("todos"));
