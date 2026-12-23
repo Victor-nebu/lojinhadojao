@@ -21,6 +21,7 @@ const CATEGORIAS = [
 ];
 
 
+const PRECO_EM = "21/12";                   // dia em que os preços do Mercado Livre foram conferidos; aparece nos produtos (em: "dd/mm" muda um só)
 const F = "https://http2.mlstatic.com/D_NQ_NP_";
 const AZ = id => "https://m.media-amazon.com/images/I/" + id + "._AC_SL500_.jpg";
 const AZL = asin => "https://www.amazon.com.br/dp/" + asin + "?tag=pcnamao-20";
@@ -85,6 +86,18 @@ const PRODUTOS = [
   { nome: "Ventilador de Coluna Ventisol Turbo 6 Pás 50 cm Preto", cat: "clima", preco: 272, de: 390, img: F + "943360-MLA100001035423_112025-O.webp", link: "https://meli.la/2YXE1mt", tag: "rec", obs: "+50 mil vendidos" },
   { nome: "Ventilador de Coluna Turbo 6 Pás 50 cm Preto", cat: "clima", preco: 279, de: 0, img: F + "698391-MLA95694772172_102025-O.webp", link: "https://meli.la/2pzp9mb", tag: "rec", obs: "+50 mil vendidos" },
   { nome: "Ventilador de Coluna Ventisol Turbo 6 Pás 40 cm", cat: "clima", preco: 248.8, de: 0, img: F + "953439-MLA99450372734_112025-O.webp", link: "https://meli.la/1yXHEJB", tag: "rec", obs: "" },
+
+  // Vídeos publicados: ares-condicionados, climatizadores e Mega Turbo (23/12/2026)
+  { nome: "Ar-condicionado Elgin Eco Inverter III 12.000 BTUs Frio", cat: "clima", preco: 2069.9, de: 2730, img: F + "948261-MLA107686656584_032026-O.webp", link: "https://meli.la/11p5S5a", tag: "rec", obs: "1º lugar do vídeo · nota 4,9", em: "23/12" },
+  { nome: "Ar-condicionado Gree G-Side Auto Inverter 12.000 BTUs Frio", cat: "clima", preco: 2970, de: 0, img: F + "871721-MLA122260815624_122026-O.webp", link: "https://meli.la/23xwKtH", tag: "rec", obs: "2º lugar do vídeo · nota 4,9", em: "23/12" },
+  { nome: "Ar-condicionado Midea AI Ecomaster Inverter 12.000 BTUs Quente e Frio", cat: "clima", preco: 3049, de: 0, img: F + "909781-MLA99449098574_112025-O.webp", link: "https://meli.la/2ySU9Nf", tag: "rec", obs: "3º lugar do vídeo · nota 4,9", em: "23/12" },
+  { nome: "Ar-condicionado LG Dual Inverter AI Voice 12.000 BTUs Frio", cat: "clima", preco: 3199, de: 0, img: F + "751254-MLA111545505029_052026-O.webp", link: "https://meli.la/2m96NMF", tag: "rec", obs: "+5 mil vendidos · nota 4,9", em: "23/12" },
+  { nome: "Ar-condicionado Elgin Eco Inverter III 9.000 BTUs", cat: "clima", preco: 1985.25, de: 0, img: F + "917378-MLA115100606982_082026-O.webp", link: "https://meli.la/1Sssvvo", tag: "rec", obs: "Para quarto · nota 4,9", em: "23/12" },
+  { nome: "Climatizador Britânia BCL05A 5 L 4 em 1", cat: "clima", preco: 350, de: 0, img: F + "695471-MLA80274525928_112024-O.webp", link: "https://meli.la/1ERbDhn", tag: "rec", obs: "+5 mil vendidos · nota 4,6", em: "23/12" },
+  { nome: "Climatizador Philco PCL10QF 5 L Quente e Frio", cat: "clima", preco: 621.08, de: 799, img: F + "689459-MLU73204720786_122023-O.webp", link: "https://meli.la/158vic6", tag: "rec", obs: "Esquenta no inverno · nota 4,6", em: "23/12" },
+  { nome: "Climatizador Ventisol CLIN35 Pro 35 L", cat: "clima", preco: 879, de: 1055.45, img: F + "739266-MLA99963019293_112025-O.webp", link: "https://meli.la/2MisnsM", tag: "rec", obs: "+5 mil vendidos · nota 4,6", em: "23/12" },
+  { nome: "Climatizador Ventisol CLI45 Pro 2 45 L", cat: "clima", preco: 1344.97, de: 1781.73, img: F + "882756-MLA74805955363_022024-O.webp", link: "https://meli.la/1te8TkE", tag: "rec", obs: "1º lugar do vídeo · nota 4,7", em: "23/12" },
+  { nome: "Ventilador Britânia Mega Turbo 40 Six 40 cm", cat: "clima", preco: 222.25, de: 233.95, img: F + "833692-MLU77123423824_062024-O.webp", link: "https://meli.la/2eT86T4", tag: "rec", obs: "2 em 1 · 135 W", em: "23/12" },
 
   // Vídeo 58: ventiladores (21/12/2026)
   { nome: "Ventilador de Mesa Mondial Super Power 30 cm VSP-30", cat: "clima", preco: 139.9, de: 161.76, img: F + "991408-MLA121906699333_112026-O.webp", link: "https://meli.la/2t4n8BC", tag: "rec", obs: "O mais vendido do Brasil · uso pessoal" },

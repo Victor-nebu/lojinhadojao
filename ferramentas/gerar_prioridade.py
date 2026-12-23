@@ -10,7 +10,9 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARQ = os.path.join(RAIZ, "prioridade.js")
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "m": "http://search.yahoo.com/mrss/"}
 # link da descrição -> link do MESMO modelo que já está no site
-IGUAIS = {"1czJwGM": "2PkrqKx", "1TziX1U": "1TkZpsV", "2o52kN7": "2sSo8t4", "2gqFyL3": "1sJ61gm", "1FxTeo3": "1BoS49K"}
+IGUAIS = {"1czJwGM": "2PkrqKx", "1TziX1U": "1TkZpsV", "2o52kN7": "2sSo8t4", "2gqFyL3": "1sJ61gm", "1FxTeo3": "1BoS49K",
+         "2wg2gLa": "11p5S5a", "1YRS9Hp": "23xwKtH", "2FztCtD": "2ySU9Nf", "27ZtEsU": "2m96NMF", "1PsnMRZ": "1Sssvvo",
+         "1GBStYW": "158vic6", "2imyEfo": "2MisnsM", "2At1ZJd": "1te8TkE"}
 # palavra no título do vídeo -> começo do nome dos produtos (vale a que aparece primeiro no título)
 TIPOS = {"ar-condicionado portátil": "ar-condicionado portátil", "ar-condicionado": "ar-condicionado", "geladeira": "geladeira",
          "ventilador": "ventilador", "climatizador": "climatizador", "liquidificador": "liquidificador", "robô aspirador": "robô aspirador",

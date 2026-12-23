@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melhor air fryer, cooktop e liquidificador: preços e indicações do Jão</title>
+<meta name="description" content="Air fryer, cooktop, micro-ondas, forno, liquidificador e batedeira indicados pelo canal Jão na sua Casa.">
+<meta name="theme-color" content="#0e0f13">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lojinha do Jão">
+<meta property="og:title" content="Melhor air fryer, cooktop e liquidificador: preços e indicações do Jão">
+<meta property="og:description" content="Air fryer, cooktop, micro-ondas, forno, liquidificador e batedeira indicados pelo canal Jão na sua Casa.">
+<meta property="og:image" content="https://lojinhadojao.com.br/img/jao-256.png">
+<link rel="canonical" href="https://lojinhadojao.com.br/cozinha/">
+<link rel="icon" type="image/svg+xml" href="/img/loja.svg?v=20261205d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://http2.mlstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=20261223g">
+</head>
+<body>
+<header class="topo">
+  <nav class="box mundos" id="mundos" hidden>
+  </nav>
+  <div class="box topo-linha">
+    <button class="botao-topo abre-menu" id="abre-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    <a class="marca" href="#" data-cat="inicio"><img src="/img/jao-256.webp" alt="">Jão <span>na sua Casa</span></a>
+    <button class="botao-topo abre-busca" id="abre-busca" type="button" aria-label="Pesquisar"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <div class="busca-caixa" id="busca-caixa">
+      <form class="busca" id="busca" role="search">
+        <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar geladeira, lava e seca, air fryer…" aria-label="Buscar" aria-controls="sugere">
+        <button aria-label="Buscar"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </form>
+      <button class="fecha-busca" id="fecha-busca" type="button">Fechar</button>
+      <div class="sugere" id="sugere" hidden></div>
+    </div>
+    <a class="canal" id="link-canal" href="https://www.youtube.com/" target="_blank" rel="noopener"><b><svg class="ic play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="ic casinha" viewBox="0 0 24 24"><path d="M3 11 12 3.5 21 11"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg><svg class="ic motinho" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 10h5l4.5 6.5M14 10l-1.5-4H16M9 10l-2-3H4.5"/></svg><span class="fumaca"><i></i><i></i><i></i></span></b>Ver o canal</a>
+    <button class="tema" id="tema" type="button" aria-label="Alternar tema claro/escuro" title="Tema claro / escuro">
+      <svg class="ic lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="ic sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+  <nav class="box abas" id="abas"></nav>
+</header>
+
+<main class="box">
+  <section class="carrossel" id="carrossel" hidden>
+    <div class="trilho" id="slides"></div>
+    <div class="pontos" id="pontos"></div>
+  </section>
+  <nav class="atalhos" id="atalhos" aria-label="Categorias"></nav>
+
+  <div id="inicio" hidden>
+    <section class="secao" id="hoje">
+      <div class="secao-topo"><h2><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c.8 3.2 5 5.2 5 10a5 5 0 0 1-10 0c0-2.4 1.4-3.9 2.4-4.9.3 1.9 1.4 2.9 2.4 2.9-1-2.9 0-5.8.2-8z"/></svg>Promoções de hoje <small id="hoje-data"></small></h2></div>
+      <div class="grade fila" id="grade-hoje"></div>
+    </section>
+
+    <section class="secao">
+      <div class="secao-topo"><h2><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c.8 3.2 5 5.2 5 10a5 5 0 0 1-10 0c0-2.4 1.4-3.9 2.4-4.9.3 1.9 1.4 2.9 2.4 2.9-1-2.9 0-5.8.2-8z"/></svg>Destaques da semana</h2><div class="trilha"><div class="abinhas" id="dest-filtro"></div></div></div>
+      <div class="grade" id="destaques"></div>
+    </section>
+
+    <section class="secao" id="vistos" hidden>
+      <div class="secao-topo"><h2><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Você viu</h2><button class="limpa-vistos" id="limpa-vistos" type="button">Limpar</button></div>
+      <div class="grade fila" id="grade-vistos"></div>
+    </section>
+
+    <div id="secoes"></div>
+  </div>
+
+  <section class="secao" id="resultado">
+    <div class="secao-topo"><h2 id="resultado-titulo">Cozinha</h2></div>
+    <div class="podio" id="podio" hidden></div>
+    <div class="com-filtro">
+      <aside class="filtros" id="filtros">
+        <button class="filtros-topo" id="filtros-topo" type="button" aria-expanded="true"><b><span class="so-pc">Filtros</span><span class="so-cel">Filtrar e ordenar</span><em id="f-resumo"></em></b><span>▾</span></button>
+        <div class="filtros-corpo">
+          <div class="f-bloco"><h4>Ordenar por</h4><div id="f-ordem"></div></div>
+          <div class="f-bloco"><h4>Preço</h4><div id="f-preco"></div></div>
+          <div class="f-bloco" id="f-loja-bloco"><h4>Loja</h4><div id="f-loja"></div></div>
+          <div class="f-bloco f-desc"><div><b>Só com desconto real</b><small id="f-desc-n"></small></div>
+            <label class="chave"><input type="checkbox" id="f-desc"><span></span></label></div>
+          <button class="f-limpar" id="f-limpar" type="button">Limpar filtros</button>
+        </div>
+      </aside>
+      <div class="grade" id="grade-resultado">
+<a class="card" href="https://meli.la/1cptXHo" target="_blank" rel="noopener sponsored"><h3>Cooktop de Indução Britânia Portátil 1 Boca BCTE10A 127 V</h3></a>
+<a class="card" href="https://meli.la/1UMGhsv" target="_blank" rel="noopener sponsored"><h3>Cooktop de Indução Philco 4 Bocas PCT40A Touch</h3></a>
+<a class="card" href="https://meli.la/1pgbifA" target="_blank" rel="noopener sponsored"><h3>Cooktop a Gás Electrolux 4 Bocas Mesa de Vidro KE4GR Bivolt</h3></a>
+<a class="card" href="https://meli.la/1LgaGjs" target="_blank" rel="noopener sponsored"><h3>Jogo de Panelas Tramontina Solar Inox 3 Peças (serve na indução)</h3></a>
+<a class="card" href="https://meli.la/12oLpfG" target="_blank" rel="noopener sponsored"><h3>Liquidificador Philips Walita Série 5000 RI2244 1400 W</h3></a>
+<a class="card" href="https://meli.la/33VCNSM" target="_blank" rel="noopener sponsored"><h3>Liquidificador Mondial Turbo Glass L-1400 GI Jarra de Vidro</h3></a>
+<a class="card" href="https://meli.la/2PkrqKx" target="_blank" rel="noopener sponsored"><h3>Liquidificador Philco PLQ2100PI 1200 W 3 L</h3></a>
+<a class="card" href="https://meli.la/31LK8Rw" target="_blank" rel="noopener sponsored"><h3>Liquidificador Philips Walita Série 3000 HR2270 1000 W</h3></a>
+<a class="card" href="https://meli.la/2Gg1xFK" target="_blank" rel="noopener sponsored"><h3>Air Fryer Philips Walita Série 1000 XL NA130 6,2 L</h3></a>
+<a class="card" href="https://meli.la/15pRpY6" target="_blank" rel="noopener sponsored"><h3>Air Fryer Mondial AFN-40 4 L 1500 W</h3></a>
+<a class="card" href="https://meli.la/2kM9QyM" target="_blank" rel="noopener sponsored"><h3>Air Fryer Philco 5,5 L Redstone PAF55B</h3></a>
+<a class="card" href="https://meli.la/2FfRhCB" target="_blank" rel="noopener sponsored"><h3>Air Fryer Electrolux EAF50 6,5 L (linha Rita Lobo)</h3></a>
+<a class="card" href="https://meli.la/2o7kT3b" target="_blank" rel="noopener sponsored"><h3>Air Fryer Oven Mondial AFON-12L 2000 W</h3></a>
+<a class="card" href="https://meli.la/26voAJN" target="_blank" rel="noopener sponsored"><h3>Air Fryer Mondial 4 L 1500 W AFN-40-B</h3></a>
+<a class="card" href="https://meli.la/2gs1Zcw" target="_blank" rel="noopener sponsored"><h3>Air Fryer Oven Mondial 12 L AFON-12L-BG</h3></a>
+<a class="card" href="https://meli.la/1aw65Dt" target="_blank" rel="noopener sponsored"><h3>Air Fryer Quad Fry 4,2 L 1400 W</h3></a>
+<a class="card" href="https://meli.la/1yZ4Xn7" target="_blank" rel="noopener sponsored"><h3>Micro-ondas Electrolux 20 L Branco MTO30</h3></a>
+<a class="card" href="https://meli.la/1SqP2DB" target="_blank" rel="noopener sponsored"><h3>Micro-ondas Mondial 1200 W MO-01-21-B</h3></a>
+<a class="card" href="https://meli.la/2BDF2e4" target="_blank" rel="noopener sponsored"><h3>Micro-ondas Consul 32 L Menu Fácil Cinza Espelhado</h3></a>
+<a class="card" href="https://meli.la/2jNNdKZ" target="_blank" rel="noopener sponsored"><h3>Forno Elétrico Philco 44 L Dupla Resistência PFE44P</h3></a>
+<a class="card" href="https://meli.la/1mJPMi8" target="_blank" rel="noopener sponsored"><h3>Forno Elétrico Philco 50 L Dupla Resistência PFE52P</h3></a>
+<a class="card" href="https://meli.la/2fcCwmK" target="_blank" rel="noopener sponsored"><h3>Forno Elétrico Britânia 44 L Dupla Resistência BFE44P 127 V</h3></a>
+<a class="card" href="https://meli.la/15R1Mxa" target="_blank" rel="noopener sponsored"><h3>Cafeteira Espresso Oster Nova Primalatte Inox</h3></a>
+<a class="card" href="https://meli.la/25zpaTy" target="_blank" rel="noopener sponsored"><h3>Cafeteira Espresso Mondial Dolce Crema 20 Bar C-21-E-CNP</h3></a>
+<a class="card" href="https://meli.la/2eVQeUr" target="_blank" rel="noopener sponsored"><h3>Liquidificador Philco PLQ14A 1300 W 2,7 L</h3></a>
+<a class="card" href="https://meli.la/1TkZpsV" target="_blank" rel="noopener sponsored"><h3>Liquidificador Mondial Turbo Power 550 W L-99</h3></a>
+<a class="card" href="https://meli.la/1qWDAjz" target="_blank" rel="noopener sponsored"><h3>Panela Elétrica de Arroz Dako 4 L 10 Xícaras</h3></a>
+<a class="card" href="https://meli.la/1fd6X6T" target="_blank" rel="noopener sponsored"><h3>Panela Elétrica de Arroz Mondial 700 W PE-42-10X</h3></a>
+<a class="card" href="https://meli.la/2rfmbFf" target="_blank" rel="noopener sponsored"><h3>Cooktop de Indução Midea Even Pro 4 Bocas</h3></a>
+<a class="card" href="https://meli.la/1uZCHbo" target="_blank" rel="noopener sponsored"><h3>Fogão 4 Bocas Brastemp Mesa de Vidro BFO4VAE Preto</h3></a>
+<a class="card" href="https://meli.la/26ZMaoL" target="_blank" rel="noopener sponsored"><h3>Sanduicheira Elétrica Midea Inox</h3></a>
+<a class="card" href="https://meli.la/2wDLr8F" target="_blank" rel="noopener sponsored"><h3>Purificador de Água Consul Painel Touch 3 Temperaturas</h3></a>
+<a class="card" href="https://meli.la/1V57n6M" target="_blank" rel="noopener sponsored"><h3>Purificador de Água Consul Gelada e Natural CPB34AS</h3></a>
+<a class="card" href="https://meli.la/2iwnGPD" target="_blank" rel="noopener sponsored"><h3>Batedeira Planetária Philco PBP90A 900 W</h3></a>
+<a class="card" href="https://meli.la/18GSuEc" target="_blank" rel="noopener sponsored"><h3>Batedeira Planetária Britânia BBP900A</h3></a>
+<a class="card" href="https://meli.la/1Sjkn9P" target="_blank" rel="noopener sponsored"><h3>Batedeira Planetária Mondial BP-03-B</h3></a>
+<a class="card" href="https://meli.la/2nJR8Tn" target="_blank" rel="noopener sponsored"><h3>Batedeira Planetária Philco PHP500 Turbo 500 W</h3></a>
+<a class="card" href="https://meli.la/1mEBDma" target="_blank" rel="noopener sponsored"><h3>Batedeira Planetária Arno Bake Easy KM10</h3></a>
+<a class="card" href="https://meli.la/2mnpnyd" target="_blank" rel="noopener sponsored"><h3>Churrasqueira Elétrica INMA BBQ Prime</h3></a>
+<a class="card" href="https://meli.la/1hcakEf" target="_blank" rel="noopener sponsored"><h3>Churrasqueira Elétrica Elgin 42CHU2001000</h3></a>
+<a class="card" href="https://meli.la/21pUkxm" target="_blank" rel="noopener sponsored"><h3>Churrasqueira Elétrica Cadence Short Grill GRL805</h3></a>
+<a class="card" href="https://meli.la/2aNpWZn" target="_blank" rel="noopener sponsored"><h3>Churrasqueira Elétrica Mondial CH-08</h3></a>
+<a class="card" href="https://meli.la/1ZNNPBr" target="_blank" rel="noopener sponsored"><h3>Churrasqueira Elétrica Arno GPRA</h3></a>
+<a class="card" href="https://meli.la/14YpC1X" target="_blank" rel="noopener sponsored"><h3>Air Fryer WAP Barbecue</h3></a>
+<a class="card" href="https://meli.la/1Sc1Dns" target="_blank" rel="noopener sponsored"><h3>Bebedouro Veronna BE200</h3></a>
+<a class="card" href="https://meli.la/2XRTMHR" target="_blank" rel="noopener sponsored"><h3>Bebedouro Britânia Aquaplus BBE13B</h3></a>
+<a class="card" href="https://meli.la/2b6u4gv" target="_blank" rel="noopener sponsored"><h3>Bebedouro Philco PBE53C</h3></a>
+<a class="card" href="https://meli.la/1eD63av" target="_blank" rel="noopener sponsored"><h3>Bebedouro Esmaltec EGC35B</h3></a>
+<a class="card" href="https://meli.la/2FApmHp" target="_blank" rel="noopener sponsored"><h3>Bebedouro Colormaq Premium</h3></a>
+<a class="card" href="https://www.amazon.com.br/dp/B0B726S9S3?tag=pcnamao-20" target="_blank" rel="noopener sponsored"><h3>Air Fryer Oven Oster 3 em 1 12 L</h3></a>
+<a class="card" href="https://www.amazon.com.br/dp/B0BZJDB39Z?tag=pcnamao-20" target="_blank" rel="noopener sponsored"><h3>Air Fryer Oven Mondial 12 L 2000 W AFON-12L-BI</h3></a>
+<a class="card" href="https://www.amazon.com.br/dp/B0D98VXWXB?tag=pcnamao-20" target="_blank" rel="noopener sponsored"><h3>Air Fryer Philips Walita Série 1000 XL 6,2 L</h3></a>
+<a class="card" href="https://www.amazon.com.br/dp/B0BYP6G4VC?tag=pcnamao-20" target="_blank" rel="noopener sponsored"><h3>Micro-ondas Panasonic 30 L com Air Fryer, Grill e Convecção</h3></a>
+<a class="card" href="https://www.amazon.com.br/dp/B0DPNKJRRB?tag=pcnamao-20" target="_blank" rel="noopener sponsored"><h3>Micro-ondas Mondial 1200 W Espelhado MO-01-21-E</h3></a>
+<a class="card" href="https://www.amazon.com.br/dp/B0C7D72S7Z?tag=pcnamao-20" target="_blank" rel="noopener sponsored"><h3>Cafeteira Espresso Oster PrimaLatte Touch Red</h3></a>
+<a class="card" href="https://www.amazon.com.br/dp/B0FLZ7T6JZ?tag=pcnamao-20" target="_blank" rel="noopener sponsored"><h3>Cafeteira Elétrica Cadence VamBora 470 ml</h3></a>
+<a class="card" href="https://www.amazon.com.br/dp/B0C5YF36GN?tag=pcnamao-20" target="_blank" rel="noopener sponsored"><h3>Liquidificador Britânia Pro Maxx 6 Inox 3 L 1200 W</h3></a>
+<a class="card" href="https://www.amazon.com.br/dp/B076BL1265?tag=pcnamao-20" target="_blank" rel="noopener sponsored"><h3>Liquidificador Philco PH900 3 L</h3></a>
+<a class="card" href="https://www.amazon.com.br/dp/B0FCNTL43X?tag=pcnamao-20" target="_blank" rel="noopener sponsored"><h3>Forno Elétrico Mueller 50 L Vidro Duplo MFB50F</h3></a>
+<a class="card" href="https://www.amazon.com.br/dp/B081QK9DMY?tag=pcnamao-20" target="_blank" rel="noopener sponsored"><h3>Forno Elétrico Suggar 42 L Preto</h3></a>
+</div>
+    </div>
+    <p class="sobre" id="sobre">Aqui ficam os eletrodomésticos de cozinha indicados no canal: air fryer, cooktop, micro-ondas, forno, liquidificador e batedeira. Confira sempre a voltagem antes de fechar a compra. No cooktop de indução, veja também se as suas panelas servem: se o ímã gruda no fundo, funciona.</p>
+  </section>
+</main>
+
+<footer class="rodape box">
+  <img src="/img/jao-256.webp" alt="">
+  <p><b>Jão na sua Casa</b> · Os links são de afiliado: você paga o mesmo preço e ajuda o canal.<br>
+  Preços e estoque podem mudar a qualquer momento; confira na loja antes de comprar.</p>
+</footer>
+
+<div class="fundo-menu" id="fundo-menu"></div>
+<aside class="menu vidro" id="menu" aria-label="Menu" inert></aside>
+<button class="subir vidro" id="subir" type="button" aria-label="Voltar ao topo"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<script src="/icones.js?v=20261223g"></script>
+<script src="/produtos.js?v=20261223g"></script>
+<script src="/prioridade.js?v=20261223g"></script>
+<script src="/moto.js?v=20261221b"></script>
+<script src="/shopee.js?v=20261221b"></script>
+<script src="/paginas.js?v=20261223g"></script>
+<script src="/podio.js?v=20261223g"></script>
+<script src="/app.js?v=20261223g"></script>
+</body>
+</html>

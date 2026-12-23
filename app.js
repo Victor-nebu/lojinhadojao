@@ -68,6 +68,11 @@ const CURTO = { ofertas: "Ofertas", geladeira: "Geladeira", lavar: "Lavar", clim
   capacete: "Capacete", jaqueta: "Jaqueta", luva: "Luva", acessorios: "Acessório", manutencao: "Oficina" };
 const celular = matchMedia("(max-width:800px)");
 let M = MUNDOS.casa, PRODS = [], cats = [];
+// endereço de cada categoria: página própria na Casa (/geladeira/), # na Moto e nas ofertas
+const comeco = () => M === MUNDOS.moto ? "/moto/" : "/";
+const pagina = id => M === MUNDOS.casa && PAGINAS[id];
+const endereco = id => pagina(id) ? `/${pagina(id).slug}/` : comeco() + (id ? "#" + id : "");
+const conferido = p => p.em || ({ ml: M === MUNDOS.casa && PRECO_EM, shopee: typeof SHOPEE_EM !== "undefined" && SHOPEE_EM }[lojaDe(p)]) || "";
 
 function card(p) {
   const foto = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">` : `<span class="sem-foto">${ic(p.cat)}</span>`;
@@ -79,6 +84,7 @@ function card(p) {
     <span class="de">${off(p) ? "R$ " + brl(p.de) : ""}</span>
     <span class="preco"><small>R$</small>${brl(Math.floor(p.preco))}${centavos(p.preco)}${off(p) ? `<i>${off(p)}% OFF</i>` : ""}</span>
     <span class="obs">${esc((p.obs || "").replace(/^\d+% OFF(\s·\s)?/, ""))}</span>
+    ${conferido(p) ? `<span class="conferido">Preço conferido em ${conferido(p)}</span>` : ""}
     <span class="comprar"><span>${p.tag === "nao" ? "Ver mesmo assim" : "Comprar"}</span>${M === MUNDOS.moto ? `<span class="rastro"><i></i><i></i><i></i></span>` : ""}<span class="seta">${ic("seta")}${M === MUNDOS.moto ? ic("roda", "roda") : ""}<b class="cifrao">$</b></span></span>
   </a>`;
 }
@@ -230,13 +236,13 @@ function monta(nome) {
   $(".marca").innerHTML = `<img src="${M.avatar}" alt="">${M.marca}`;
   $(".rodape b").innerHTML = M.marca.replace(/<\/?span>/g, "");
   $("#q").placeholder = M.busca; $("#q").value = "";
-  $("#link-canal").href = M.canal;
+  $("#link-canal").href = M.canal; $(".marca").href = comeco();
 
-  $("#abas").innerHTML = `<a href="#" data-cat="inicio">${ic("inicio")}Início</a>` + M.cats.map(c => `<a href="#${c.id}" data-cat="${c.id}">${ic(c.id)}${nomeCat(c)}</a>`).join("");
-  $("#atalhos").innerHTML = M.cats.map(c => `<a href="#${c.id}" data-cat="${c.id}"><span class="vidro">${ic(c.id)}</span>${CURTO[c.id] || nomeCat(c)}</a>`).join("");
+  $("#abas").innerHTML = `<a href="${comeco()}" data-cat="inicio">${ic("inicio")}Início</a>` + M.cats.map(c => `<a href="${endereco(c.id)}" data-cat="${c.id}">${ic(c.id)}${nomeCat(c)}</a>`).join("");
+  $("#atalhos").innerHTML = M.cats.map(c => `<a href="${endereco(c.id)}" data-cat="${c.id}"><span class="vidro">${ic(c.id)}</span>${CURTO[c.id] || nomeCat(c)}</a>`).join("");
   const quantos = c => c.id === "ofertas" ? PRODS.filter(off).length : doCat(c.id).length;
   $("#menu").innerHTML = `<div class="menu-topo"><img src="${M.avatar}" alt=""><b>${M.marca}</b><button class="botao-topo" type="button" data-fecha aria-label="Fechar menu">${ic("fechar")}</button></div>
-    <nav><a href="#" data-cat="inicio">${ic("inicio")}Início</a>${M.cats.map(c => `<a href="#${c.id}" data-cat="${c.id}">${ic(c.id)}${nomeCat(c)}<small>${quantos(c)}</small></a>`).join("")}</nav>
+    <nav><a href="${comeco()}" data-cat="inicio">${ic("inicio")}Início</a>${M.cats.map(c => `<a href="${endereco(c.id)}" data-cat="${c.id}">${ic(c.id)}${nomeCat(c)}<small>${quantos(c)}</small></a>`).join("")}</nav>
     <a class="menu-canal" href="${M.canal}" target="_blank" rel="noopener"><b>${ic("play")}</b>Ver o canal no YouTube</a>`;
 
   slides = [
@@ -248,7 +254,7 @@ function monta(nome) {
      </div>`,
     ...cats.map(c => {
       const l = doCat(c.id), min = Math.min(...l.map(p => p.preco));
-      return `<a class="slide slide-cat" href="#" data-cat="${c.id}">
+      return `<a class="slide slide-cat" href="${endereco(c.id)}" data-cat="${c.id}">
         <div class="slide-txt"><span class="tarja">${ic(c.id)}${nomeCat(c)}</span><h2>${esc(c.frase)}</h2>
           <p>${l.length} produtos escolhidos a dedo, do mais barato ao topo de linha.</p>
           <span class="slide-cta">A partir de <b>R$ ${brl(min)}</b> · Ver todos ${ic("seta")}</span></div>
@@ -274,8 +280,8 @@ function monta(nome) {
 
   $("#secoes").innerHTML = cats.map(c => {
     const l = doCat(c.id);
-    return `<section class="secao"><div class="secao-topo"><h2>${ic(c.id)}${nomeCat(c)} <small>${l.length} produtos</small></h2><a class="ver" href="#" data-cat="${c.id}">Ver todos ${ic("seta")}</a></div>
-      <div class="grade">${grade(l)}</div>${l.length > 6 ? `<a class="ver-tudo" href="#" data-cat="${c.id}">Ver os ${l.length} produtos ${ic("seta")}</a>` : ""}</section>`;
+    return `<section class="secao"><div class="secao-topo"><h2>${ic(c.id)}${nomeCat(c)} <small>${l.length} produtos</small></h2><a class="ver" href="${endereco(c.id)}" data-cat="${c.id}">Ver todos ${ic("seta")}</a></div>
+      <div class="grade">${grade(l)}</div>${l.length > 6 ? `<a class="ver-tudo" href="${endereco(c.id)}" data-cat="${c.id}">Ver os ${l.length} produtos ${ic("seta")}</a>` : ""}</section>`;
   }).join("");
   mostraVistos();
   rota();
@@ -317,6 +323,18 @@ function fechaFiltros(sim) {
 }
 $("#filtros-topo").onclick = () => fechaFiltros(!$("#filtros").classList.contains("fechado"));
 
+// pódio da categoria: o mais barato que presta, o melhor custo-benefício e o melhor de todos (podio.js)
+const LUGARES = [["barato", "O mais barato que presta"], ["custo", "Melhor custo-benefício"], ["melhor", "O melhor de todos"]];
+const previa = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+function mostraPodio(cat) {
+  const d = M === MUNDOS.casa && PODIO[cat], cx = $("#podio");
+  // se a mesma peça está mais barata em outra loja, juntar() deixou só a outra: usa ela
+  const acha = k => { const o = PRODUTOS.find(p => p.link.endsWith("/" + k)); return o && (PRODS.find(p => p === o) || PRODS.find(p => mesmo(p, o))); };
+  const l = d && (d.aprovado || previa) ? LUGARES.map(([k, nome]) => [k, nome, acha(d[k])]).filter(x => x[2]) : [];
+  cx.hidden = l.length < 3; if (cx.hidden) return cx.innerHTML = "";
+  cx.innerHTML = `<h3>${ic("estrela")}Escolha do Jão <small>${d.nome}</small></h3><div class="lugares">${l.map(([k, nome, p]) => `<div class="lugar ${k}"><b>${nome}</b>${card(p)}</div>`).join("")}</div>`;
+}
+
 // navegação
 function abre(cat, termo) {
   document.querySelectorAll("#abas a,#menu nav a,#atalhos a").forEach(a => a.classList.toggle("on", !termo && a.dataset.cat === cat));
@@ -324,6 +342,9 @@ function abre(cat, termo) {
   $("#inicio").hidden = !inicio;
   $("#carrossel").hidden = !inicio;
   $("#resultado").hidden = inicio;
+  document.title = (!termo && pagina(cat)?.titulo) || M.titulo;
+  mostraPodio(termo ? "" : cat);
+  $("#sobre").textContent = (!termo && pagina(cat)?.sobre) || "";
   if (!inicio) {
     let lista, titulo;
     if (termo) {
@@ -347,17 +368,18 @@ function abre(cat, termo) {
   scrollTo({ top: 0, behavior: "instant" });
 }
 
-// endereço de cada tela: #geladeira, #ofertas, #busca=air fryer. Dá para mandar o link direto e o "voltar" do celular funciona
+// endereço de cada tela: /geladeira/ (ou #geladeira), #ofertas, #busca=air fryer. Dá para mandar o link direto e o "voltar" do celular funciona
 let posInicio = 0;
 function rota() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith("busca=")) { $("#q").value = h.slice(6); return abre("", h.slice(6)); }
   $("#q").value = "";
-  abre(M.cats.some(c => c.id === h) ? h : "inicio");
+  const pasta = location.pathname.split("/")[1];
+  abre(M.cats.some(c => c.id === h) ? h : cats.find(c => pagina(c.id)?.slug === pasta)?.id || "inicio");
 }
 function vaiPara(hash) {
   if (document.body.classList.contains("no-inicio")) posInicio = scrollY;
-  const url = location.pathname + location.search + (hash ? "#" + hash : "");
+  const url = endereco(hash);
   // com menu ou busca abertos, a tela nova ocupa o lugar deles no histórico
   history[history.state?.painel ? "replaceState" : "pushState"](null, "", url);
   fechaPaineis(); rota();

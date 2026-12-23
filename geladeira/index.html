@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melhor geladeira custo-benefício: preços e indicações do Jão</title>
+<meta name="description" content="Geladeira frost free, duplex, inverter e freezer indicados pelo canal Jão na sua Casa, com o preço de cada loja lado a lado.">
+<meta name="theme-color" content="#0e0f13">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lojinha do Jão">
+<meta property="og:title" content="Melhor geladeira custo-benefício: preços e indicações do Jão">
+<meta property="og:description" content="Geladeira frost free, duplex, inverter e freezer indicados pelo canal Jão na sua Casa, com o preço de cada loja lado a lado.">
+<meta property="og:image" content="https://lojinhadojao.com.br/img/jao-256.png">
+<link rel="canonical" href="https://lojinhadojao.com.br/geladeira/">
+<link rel="icon" type="image/svg+xml" href="/img/loja.svg?v=20261205d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://http2.mlstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=20261223g">
+</head>
+<body>
+<header class="topo">
+  <nav class="box mundos" id="mundos" hidden>
+  </nav>
+  <div class="box topo-linha">
+    <button class="botao-topo abre-menu" id="abre-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    <a class="marca" href="#" data-cat="inicio"><img src="/img/jao-256.webp" alt="">Jão <span>na sua Casa</span></a>
+    <button class="botao-topo abre-busca" id="abre-busca" type="button" aria-label="Pesquisar"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <div class="busca-caixa" id="busca-caixa">
+      <form class="busca" id="busca" role="search">
+        <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar geladeira, lava e seca, air fryer…" aria-label="Buscar" aria-controls="sugere">
+        <button aria-label="Buscar"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </form>
+      <button class="fecha-busca" id="fecha-busca" type="button">Fechar</button>
+      <div class="sugere" id="sugere" hidden></div>
+    </div>
+    <a class="canal" id="link-canal" href="https://www.youtube.com/" target="_blank" rel="noopener"><b><svg class="ic play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="ic casinha" viewBox="0 0 24 24"><path d="M3 11 12 3.5 21 11"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg><svg class="ic motinho" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 10h5l4.5 6.5M14 10l-1.5-4H16M9 10l-2-3H4.5"/></svg><span class="fumaca"><i></i><i></i><i></i></span></b>Ver o canal</a>
+    <button class="tema" id="tema" type="button" aria-label="Alternar tema claro/escuro" title="Tema claro / escuro">
+      <svg class="ic lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="ic sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+  <nav class="box abas" id="abas"></nav>
+</header>
+
+<main class="box">
+  <section class="carrossel" id="carrossel" hidden>
+    <div class="trilho" id="slides"></div>
+    <div class="pontos" id="pontos"></div>
+  </section>
+  <nav class="atalhos" id="atalhos" aria-label="Categorias"></nav>
+
+  <div id="inicio" hidden>
+    <section class="secao" id="hoje">
+      <div class="secao-topo"><h2><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c.8 3.2 5 5.2 5 10a5 5 0 0 1-10 0c0-2.4 1.4-3.9 2.4-4.9.3 1.9 1.4 2.9 2.4 2.9-1-2.9 0-5.8.2-8z"/></svg>Promoções de hoje <small id="hoje-data"></small></h2></div>
+      <div class="grade fila" id="grade-hoje"></div>
+    </section>
+
+    <section class="secao">
+      <div class="secao-topo"><h2><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c.8 3.2 5 5.2 5 10a5 5 0 0 1-10 0c0-2.4 1.4-3.9 2.4-4.9.3 1.9 1.4 2.9 2.4 2.9-1-2.9 0-5.8.2-8z"/></svg>Destaques da semana</h2><div class="trilha"><div class="abinhas" id="dest-filtro"></div></div></div>
+      <div class="grade" id="destaques"></div>
+    </section>
+
+    <section class="secao" id="vistos" hidden>
+      <div class="secao-topo"><h2><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Você viu</h2><button class="limpa-vistos" id="limpa-vistos" type="button">Limpar</button></div>
+      <div class="grade fila" id="grade-vistos"></div>
+    </section>
+
+    <div id="secoes"></div>
+  </div>
+
+  <section class="secao" id="resultado">
+    <div class="secao-topo"><h2 id="resultado-titulo">Geladeira e freezer</h2></div>
+    <div class="podio" id="podio" hidden></div>
+    <div class="com-filtro">
+      <aside class="filtros" id="filtros">
+        <button class="filtros-topo" id="filtros-topo" type="button" aria-expanded="true"><b><span class="so-pc">Filtros</span><span class="so-cel">Filtrar e ordenar</span><em id="f-resumo"></em></b><span>▾</span></button>
+        <div class="filtros-corpo">
+          <div class="f-bloco"><h4>Ordenar por</h4><div id="f-ordem"></div></div>
+          <div class="f-bloco"><h4>Preço</h4><div id="f-preco"></div></div>
+          <div class="f-bloco" id="f-loja-bloco"><h4>Loja</h4><div id="f-loja"></div></div>
+          <div class="f-bloco f-desc"><div><b>Só com desconto real</b><small id="f-desc-n"></small></div>
+            <label class="chave"><input type="checkbox" id="f-desc"><span></span></label></div>
+          <button class="f-limpar" id="f-limpar" type="button">Limpar filtros</button>
+        </div>
+      </aside>
+      <div class="grade" id="grade-resultado">
+<a class="card" href="https://meli.la/1E9XsLu" target="_blank" rel="noopener sponsored"><h3>Geladeira Brastemp Frost Free Duplex 385 L Branca BRM46MB</h3></a>
+<a class="card" href="https://meli.la/1vhC2c1" target="_blank" rel="noopener sponsored"><h3>Geladeira Electrolux Frost Free Inverter 400 L Inox IF44S</h3></a>
+<a class="card" href="https://meli.la/1gTMXRG" target="_blank" rel="noopener sponsored"><h3>Geladeira Brastemp Frost Free Duplex 415 L Branca BRM52MB</h3></a>
+<a class="card" href="https://meli.la/17zwEBZ" target="_blank" rel="noopener sponsored"><h3>Geladeira Consul Frost Free Duplex 455 L Branca CRM53MB</h3></a>
+<a class="card" href="https://meli.la/2hdgc7W" target="_blank" rel="noopener sponsored"><h3>Geladeira Electrolux Frost Free 431 L Inox Bivolt (ES40S)</h3></a>
+<a class="card" href="https://meli.la/1BoS49K" target="_blank" rel="noopener sponsored"><h3>Geladeira LG Smart Frost Free Inverter Inverse 451 L Inox Look</h3></a>
+<a class="card" href="https://meli.la/2fD1u3g" target="_blank" rel="noopener sponsored"><h3>Geladeira Midea Frost Free Duplex Inverter 491 L Inox</h3></a>
+<a class="card" href="https://meli.la/2Cn5tCL" target="_blank" rel="noopener sponsored"><h3>Geladeira Midea Side by Side Inverter 442 L Inox</h3></a>
+<a class="card" href="https://meli.la/1QAxHRZ" target="_blank" rel="noopener sponsored"><h3>Freezer Horizontal Electrolux 95 L Inverter HB100 Bivolt</h3></a>
+<a class="card" href="https://meli.la/2GFwjWP" target="_blank" rel="noopener sponsored"><h3>Frigobar Philco PFG50P 47 L Preto</h3></a>
+<a class="card" href="https://meli.la/2Tk9sbd" target="_blank" rel="noopener sponsored"><h3>Frigobar HQ BC-52 52 L Branco</h3></a>
+<a class="card" href="https://meli.la/1sJ61gm" target="_blank" rel="noopener sponsored"><h3>Geladeira Electrolux Frost Free Inverter 380 L IF41 Branca</h3></a>
+<a class="card" href="https://meli.la/336NqA5" target="_blank" rel="noopener sponsored"><h3>Geladeira Brastemp Frost Free Duplex 385 L Inox BRM46MK</h3></a>
+<a class="card" href="https://meli.la/2epSNUJ" target="_blank" rel="noopener sponsored"><h3>Adega Brastemp 12 Garrafas Painel Touch BZC12BE</h3></a>
+<a class="card" href="https://www.amazon.com.br/dp/B0G3D1NH7S?tag=pcnamao-20" target="_blank" rel="noopener sponsored"><h3>Geladeira Midea Frost Free Duplex Inverter 394 L</h3></a>
+</div>
+    </div>
+    <p class="sobre" id="sobre">Aqui ficam as geladeiras e os freezers indicados no canal, junto com as maiores quedas de preço das lojas. Antes de comprar, meça a porta da cozinha e o vão onde ela vai ficar, confira a voltagem e olhe o consumo em kWh por mês na etiqueta: geladeira fica ligada o dia inteiro, e a inverter costuma gastar menos.</p>
+  </section>
+</main>
+
+<footer class="rodape box">
+  <img src="/img/jao-256.webp" alt="">
+  <p><b>Jão na sua Casa</b> · Os links são de afiliado: você paga o mesmo preço e ajuda o canal.<br>
+  Preços e estoque podem mudar a qualquer momento; confira na loja antes de comprar.</p>
+</footer>
+
+<div class="fundo-menu" id="fundo-menu"></div>
+<aside class="menu vidro" id="menu" aria-label="Menu" inert></aside>
+<button class="subir vidro" id="subir" type="button" aria-label="Voltar ao topo"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<script src="/icones.js?v=20261223g"></script>
+<script src="/produtos.js?v=20261223g"></script>
+<script src="/prioridade.js?v=20261223g"></script>
+<script src="/moto.js?v=20261221b"></script>
+<script src="/shopee.js?v=20261221b"></script>
+<script src="/paginas.js?v=20261223g"></script>
+<script src="/podio.js?v=20261223g"></script>
+<script src="/app.js?v=20261223g"></script>
+</body>
+</html>

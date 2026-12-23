@@ -43,6 +43,7 @@ def pega(mapa, por_busca=2):
 
 casa, moto = pega(CASA), pega(MOTO)
 js = ("// Gerado por ferramentas/gerar_shopee.py em " + time.strftime("%d/%m/%Y") + " (links de afiliado Shopee)\n"
+      "const SHOPEE_EM = \"" + time.strftime("%d/%m") + "\";\n"
       "const SHOPEE_CASA = " + json.dumps(casa, ensure_ascii=False, indent=0) + ";\n"
       "const SHOPEE_MOTO = " + json.dumps(moto, ensure_ascii=False, indent=0) + ";\n")
 open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "shopee.js"), "w", encoding="utf-8").write(js)
