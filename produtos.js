@@ -188,7 +188,8 @@ const PRODUTOS = [
   // Batedeira, churrasqueira, bebedouro
   { nome: "Batedeira Planetária Philco PBP90A 900 W", cat: "cozinha", preco: 278.91, de: 379.9, img: F + "881449-MLA100029987669_122025-O.webp", link: "https://meli.la/2iwnGPD", tag: "rec", obs: "Massa pesada por menos de R$ 300" },
   { nome: "Batedeira Planetária Britânia BBP900A", cat: "cozinha", preco: 269, de: 444.15, img: F + "937537-MLA114111696892_082026-O.webp", link: "https://meli.la/18GSuEc", tag: "oferta", obs: "" },
-  { nome: "Batedeira Planetária Mondial BP-03-B", cat: "cozinha", preco: 271.92, de: 489.9, img: F + "876522-MLA99990720373_112025-O.webp", link: "https://meli.la/1Sjkn9P", tag: "oferta", obs: "" },
+  { nome: "Batedeira Planetária Mondial BP-03-B", cat: "cozinha", preco: 255, de: 0, img: F + "876522-MLA99990720373_112025-O.webp", link: "https://meli.la/1Sjkn9P", tag: "rec", obs: "Boa pra bolo e chantilly" },
+  { nome: "Batedeira Planetária Philco PHP500 Turbo 500 W", cat: "cozinha", preco: 293.55, de: 309, img: F + "959222-MLA99415769656_112025-O.webp", link: "https://meli.la/2nJR8Tn", tag: "rec", obs: "Bolo e doce de casa" },
   { nome: "Batedeira Planetária Arno Bake Easy KM10", cat: "cozinha", preco: 510, de: 599, img: F + "634963-MLA89745058970_082025-O.webp", link: "https://meli.la/1mEBDma", tag: "rec", obs: "" },
   { nome: "Churrasqueira Elétrica INMA BBQ Prime", cat: "cozinha", preco: 112.63, de: 160.9, img: F + "732409-MLA99561713836_122025-O.webp", link: "https://meli.la/2mnpnyd", tag: "oferta", obs: "" },
   { nome: "Churrasqueira Elétrica Elgin 42CHU2001000", cat: "cozinha", preco: 116, de: 169.9, img: F + "630106-MLA116242903927_082026-O.webp", link: "https://meli.la/1hcakEf", tag: "rec", obs: "+50 mil vendidos" },
