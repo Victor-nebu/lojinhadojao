@@ -51,10 +51,12 @@ const PRODUTOS = [
   { nome: "Aspirador Vertical Sem Fio Electrolux Efficient ERG019 2 em 1", cat: "limpeza", preco: 612, de: 0, img: F + "841685-MLA99901202409_112025-O.webp", link: "https://meli.la/17wNFjv", tag: "rec", obs: "" },
   // Geladeira
   { nome: "Geladeira Brastemp Frost Free Duplex 385 L Branca BRM46MB", cat: "geladeira", preco: 2649, de: 3049, img: F + "830395-MLA104870269405_012026-O.webp", link: "https://meli.la/1E9XsLu", tag: "rec", obs: "+10 mil vendidos · nota 4,8" },
-  { nome: "Geladeira Electrolux Frost Free Inverter 400 L Inox IF44S", cat: "geladeira", preco: 3406.1, de: 0, img: F + "786569-MLA106288211504_022026-O.webp", link: "https://meli.la/1vhC2c1", tag: "rec", obs: "A melhor da lista do canal · 25,9 kWh/mês" },
+  { nome: "Geladeira Consul Frost Free Inverter Duplex 455 L Branca CRM56", cat: "geladeira", preco: 2886, de: 0, img: F + "755118-MLA94379321280_102025-O.webp", link: "https://meli.la/2GLHJMx", tag: "rec", obs: "Classe A · 26,9 kWh/mês · nota 4,8", em: "24/12" },
+  { nome: "Geladeira Electrolux Frost Free Inverter Inverse 490 L Branca IB51", cat: "geladeira", preco: 3403, de: 0, img: F + "852861-MLA97452020093_112025-O.webp", link: "https://meli.la/2tbMLyc", tag: "rec", obs: "Classe A · freezer embaixo · nota 4,8", em: "24/12" },
+  { nome: "Geladeira Brastemp Frost Free Inverter Duplex 512 L Branca BRM62", cat: "geladeira", preco: 3656, de: 0, img: F + "940707-MLA118254331193_092026-O.webp", link: "https://meli.la/1h8zR8j", tag: "rec", obs: "A maior da lista · bivolt · nota 4,8", em: "24/12" },
+  { nome: "Geladeira Electrolux Frost Free Inverter 400 L Branca IF44", cat: "geladeira", preco: 2879, de: 0, img: F + "877156-MLA107243179571_022026-O.webp", link: "https://meli.la/1Weu1hp", tag: "rec", obs: "Classe A · 25,9 kWh/mês · nota 4,8", em: "24/12" },
   { nome: "Geladeira Brastemp Frost Free Duplex 415 L Branca BRM52MB", cat: "geladeira", preco: 2899, de: 3349, img: F + "960830-MLA106047689844_022026-O.webp", link: "https://meli.la/1gTMXRG", tag: "oferta", obs: "Inverter · mais espaço que a BRM46" },
   { nome: "Geladeira Consul Frost Free Duplex 455 L Branca CRM53MB", cat: "geladeira", preco: 2999, de: 3499, img: F + "873031-MLA99430059608_112025-O.webp", link: "https://meli.la/17zwEBZ", tag: "oferta", obs: "Mais litros por real · nota 4,8" },
-  { nome: "Geladeira Electrolux Frost Free 431 L Inox Bivolt (ES40S)", cat: "geladeira", preco: 4824.78, de: 6879, img: F + "964067-MLA108363449011_032026-O.webp", link: "https://meli.la/2hdgc7W", tag: "oferta", obs: "Nota 4,9" },
   { nome: "Geladeira LG Smart Frost Free Inverter Inverse 451 L Inox Look", cat: "geladeira", preco: 3799, de: 5026.17, img: F + "962497-MLA99453195020_112025-O.webp", link: "https://meli.la/1BoS49K", tag: "oferta", obs: "Nota 4,9" },
   { nome: "Geladeira Midea Frost Free Duplex Inverter 491 L Inox", cat: "geladeira", preco: 3172.99, de: 5289, img: F + "813958-MLA99988194159_112025-O.webp", link: "https://meli.la/2fD1u3g", tag: "oferta", obs: "" },
   { nome: "Geladeira Midea Side by Side Inverter 442 L Inox", cat: "geladeira", preco: 4561.85, de: 0, img: F + "658005-MLA99970597925_112025-O.webp", link: "https://meli.la/2Cn5tCL", tag: "rec", obs: "Nota 4,8" },
@@ -77,14 +79,10 @@ const PRODUTOS = [
 
   // Ar e clima
   { nome: "Ar-condicionado Samsung WindFree AI Inverter 12.000 BTUs Frio", cat: "clima", preco: 2917.98, de: 3950.89, img: F + "848672-MLA99995662549_112025-O.webp", link: "https://meli.la/29B4Bsh", tag: "rec", obs: "+50 mil vendidos · nota 4,9" },
-  { nome: "Ar-condicionado Elgin Eco Inverter II Wi-Fi 12.000 BTUs", cat: "clima", preco: 2315.69, de: 2490, img: F + "622513-MLA99521778628_122025-O.webp", link: "https://meli.la/2V6ahgM", tag: "oferta", obs: "O mais barato dos bons" },
   { nome: "Ar-condicionado Samsung WindFree AI Pro Inverter 12.000 BTUs", cat: "clima", preco: 2549, de: 0, img: F + "793295-MLA119589322329_102026-O.webp", link: "https://meli.la/1DDsnix", tag: "rec", obs: "Nota 5,0" },
   { nome: "Climatizador Ventisol Clin 16 L 5 em 1", cat: "clima", preco: 549.9, de: 0, img: F + "843341-MLA99946710327_112025-O.webp", link: "https://meli.la/2NEyu3E", tag: "rec", obs: "+50 mil vendidos" },
-  { nome: "Climatizador WAP Air Fresh 4 em 1 Torre 127 V", cat: "clima", preco: 569, de: 689, img: F + "878415-MLA96100900769_102025-O.webp", link: "https://meli.la/1EgNM7R", tag: "oferta", obs: "Nota 4,8" },
   { nome: "Climatizador Midea AKAF2 com Controle Remoto", cat: "clima", preco: 588.73, de: 654.15, img: F + "671917-MLA99442019644_112025-O.webp", link: "https://meli.la/1ZFThET", tag: "oferta", obs: "" },
   { nome: "Ventilador de Coluna Ventisol Turbo 6 Pás 50 cm Preto", cat: "clima", preco: 285.9, de: 345, img: F + "943360-MLA100001035423_112025-O.webp", link: "https://meli.la/2YXE1mt", tag: "rec", obs: "+50 mil vendidos" },
-  { nome: "Ventilador de Coluna Turbo 6 Pás 50 cm Preto", cat: "clima", preco: 213.91, de: 287.9, img: F + "698391-MLA95694772172_102025-O.webp", link: "https://meli.la/2pzp9mb", tag: "rec", obs: "+50 mil vendidos" },
-  { nome: "Ventilador de Coluna Ventisol Turbo 6 Pás 40 cm", cat: "clima", preco: 249.9, de: 0, img: F + "953439-MLA99450372734_112025-O.webp", link: "https://meli.la/1yXHEJB", tag: "rec", obs: "" },
 
   // Vídeos publicados: ares-condicionados, climatizadores e Mega Turbo (23/12/2026)
   { nome: "Ar-condicionado Elgin Eco Inverter III 12.000 BTUs Frio", cat: "clima", preco: 2069.9, de: 2730, img: F + "948261-MLA107686656584_032026-O.webp", link: "https://meli.la/11p5S5a", tag: "rec", obs: "1º lugar do vídeo · nota 4,9" },
@@ -139,15 +137,11 @@ const PRODUTOS = [
   { nome: "Air Fryer Philco 5,5 L Redstone PAF55B", cat: "cozinha", preco: 398.64, de: 420, img: F + "653432-MLA85652345293_062025-O.webp", link: "https://meli.la/2kM9QyM", tag: "rec", obs: "A mais fácil de limpar · nota 4,9" },
   { nome: "Air Fryer Electrolux EAF50 6,5 L (linha Rita Lobo)", cat: "cozinha", preco: 570, de: 0, img: F + "854038-MLA99456614898_112025-O.webp", link: "https://meli.la/2FfRhCB", tag: "rec", obs: "Família pequena · nota 4,9" },
   { nome: "Air Fryer Oven Mondial AFON-12L 2000 W", cat: "cozinha", preco: 549.9, de: 649.9, img: F + "743281-MLA98398038226_112025-O.webp", link: "https://meli.la/2o7kT3b", tag: "rec", obs: "Para família grande · espere promoção · nota 4,9" },
-  { nome: "Air Fryer Mondial 4 L 1500 W AFN-40-B", cat: "cozinha", preco: 271.02, de: 716.9, img: F + "775407-MLA99776749612_122025-O.webp", link: "https://meli.la/26voAJN", tag: "rec", obs: "+250 mil vendidos · nota 4,9" },
-  { nome: "Air Fryer Oven Mondial 12 L AFON-12L-BG", cat: "cozinha", preco: 483.5, de: 899, img: F + "900387-MLA109507200694_042026-O.webp", link: "https://meli.la/2gs1Zcw", tag: "oferta", obs: "+100 mil vendidos" },
-  { nome: "Air Fryer Quad Fry 4,2 L 1400 W", cat: "cozinha", preco: 199, de: 299, img: F + "831652-MLA119453464213_102026-O.webp", link: "https://meli.la/1aw65Dt", tag: "oferta", obs: "A mais barata bem avaliada" },
   { nome: "Micro-ondas Electrolux 20 L Branco MTO30", cat: "cozinha", preco: 513.13, de: 599, img: F + "787358-MLA100187065347_122025-O.webp", link: "https://meli.la/1yZ4Xn7", tag: "rec", obs: "+100 mil vendidos · nota 4,9" },
   { nome: "Micro-ondas Mondial 1200 W MO-01-21-B", cat: "cozinha", preco: 590.93, de: 1000, img: F + "847688-MLA99505291798_112025-O.webp", link: "https://meli.la/1SqP2DB", tag: "oferta", obs: "" },
   { nome: "Micro-ondas Consul 32 L Menu Fácil Cinza Espelhado", cat: "cozinha", preco: 569.05, de: 749, img: F + "770408-MLA118809263756_102026-O.webp", link: "https://meli.la/2BDF2e4", tag: "rec", obs: "Nota 4,9" },
   { nome: "Forno Elétrico Philco 44 L Dupla Resistência PFE44P", cat: "cozinha", preco: 399, de: 420, img: F + "991354-MLA104760409207_012026-O.webp", link: "https://meli.la/2jNNdKZ", tag: "rec", obs: "+50 mil vendidos" },
   { nome: "Forno Elétrico Philco 50 L Dupla Resistência PFE52P", cat: "cozinha", preco: 443.84, de: 529, img: F + "992228-MLA99495565436_112025-O.webp", link: "https://meli.la/1mJPMi8", tag: "oferta", obs: "" },
-  { nome: "Forno Elétrico Britânia 44 L Dupla Resistência BFE44P 127 V", cat: "cozinha", preco: 399, de: 0, img: F + "692583-MLA100276103564_122025-O.webp", link: "https://meli.la/2fcCwmK", tag: "rec", obs: "" },
 
   // Limpeza
   // Vídeo 04: robô aspirador até R$ 1.000 (preços de 07/12/2026)
@@ -163,7 +157,6 @@ const PRODUTOS = [
   // Novos (04/12/2026)
   { nome: "Freezer Horizontal Electrolux 95 L Inverter HB100 Bivolt", cat: "geladeira", preco: 1299, de: 0, img: F + "898583-MLA110271497884_052026-O.webp", link: "https://meli.la/1QAxHRZ", tag: "rec", obs: "Inverter · gasta pouca energia" },
   { nome: "Frigobar Philco PFG50P 47 L Preto", cat: "geladeira", preco: 759.9, de: 999, img: F + "807319-MLA100072005065_122025-O.webp", link: "https://meli.la/2GFwjWP", tag: "oferta", obs: "Bom para quarto ou escritório" },
-  { nome: "Frigobar HQ BC-52 52 L Branco", cat: "geladeira", preco: 774.24, de: 0, img: F + "936198-MLA100647249933_122025-O.webp", link: "https://meli.la/2Tk9sbd", tag: "rec", obs: "" },
   { nome: "Robô Aspirador eufy X10 Pro 4 em 1 com Estação Autolimpante 8000 Pa", cat: "limpeza", preco: 4329, de: 7999, img: F + "625657-MLA112607550881_062026-O.webp", link: "https://meli.la/2PCH3M5", tag: "oferta", obs: "Aspira, passa pano e se limpa sozinho" },
   { nome: "Robô Aspirador e Passa Pano eufy C20 Autolimpante 7000 Pa", cat: "limpeza", preco: 3299, de: 5999, img: F + "650710-MLA107154824523_022026-O.webp", link: "https://meli.la/1c2ZcRB", tag: "oferta", obs: "Mapeamento a laser · ideal para pets" },
   { nome: "Aspirador de Pó Vertical Britânia BAS1295P 2 em 1 1250 W", cat: "limpeza", preco: 144.9, de: 234.29, img: F + "866250-MLA99535827666_122025-O.webp", link: "https://meli.la/2mu1Ftc", tag: "rec", obs: "Barato e resolve o dia a dia" },
@@ -177,25 +170,14 @@ const PRODUTOS = [
   { nome: "Máquina de Lavar Electrolux Efficient 12 kg LET12", cat: "lavar", preco: 1828.66, de: 2249, img: F + "852609-MLA116983782791_082026-O.webp", link: "https://meli.la/18wa79W", tag: "rec", obs: "Compacta e econômica" },
   { nome: "Lava e Seca LG VC4 14 kg Branca com IA", cat: "lavar", preco: 5199, de: 0, img: F + "615504-MLA99524335656_122025-O.webp", link: "https://meli.la/2CHDxdL", tag: "rec", obs: "Motor Direct Drive · para família grande" },
   { nome: "Geladeira Electrolux Frost Free Inverter 380 L IF41 Branca", cat: "geladeira", preco: 2399.89, de: 3399, img: F + "952475-MLA108569273143_032026-O.webp", link: "https://meli.la/1sJ61gm", tag: "oferta", obs: "Inverter · economiza luz" },
-  { nome: "Geladeira Brastemp Frost Free Duplex 385 L Inox BRM46MK", cat: "geladeira", preco: 2899, de: 3199, img: F + "649286-MLA104374120634_012026-O.webp", link: "https://meli.la/336NqA5", tag: "oferta", obs: "Versão inox da mais vendida" },
-  { nome: "Adega Brastemp 12 Garrafas Painel Touch BZC12BE", cat: "geladeira", preco: 901.55, de: 949, img: F + "788229-MLA99948839567_112025-O.webp", link: "https://meli.la/2epSNUJ", tag: "oferta", obs: "Painel touch" },
   { nome: "Ar-condicionado LG Dual Inverter Compact AI 9.000 BTUs Frio", cat: "clima", preco: 3072.38, de: 3705.3, img: F + "915000-MLA99433689578_112025-O.webp", link: "https://meli.la/29nvoCC", tag: "rec", obs: "Ideal para quarto" },
   { nome: "Ar-condicionado LG Dual Inverter Voice AI 9.000 BTUs Frio", cat: "clima", preco: 3072.38, de: 3705.3, img: F + "876426-MLA99435057476_112025-O.webp", link: "https://meli.la/1wgCLM9", tag: "oferta", obs: "Comando de voz" },
   { nome: "Ar-condicionado Portátil Hisense 12.000 BTUs Wi-Fi", cat: "clima", preco: 2169.99, de: 3599, img: F + "711674-MLA99585997938_122025-O.webp", link: "https://meli.la/1bb3Ry8", tag: "oferta", obs: "Sem obra · muda de cômodo" },
-  { nome: "Aquecedor Elétrico Kian 2 em 1 1800 W AQ100", cat: "clima", preco: 52.54, de: 179, img: F + "657629-MLA112943541875_062026-O.webp", link: "https://meli.la/12nkskQ", tag: "oferta", obs: "Aquece e ventila" },
-  { nome: "Aquecedor Termoventilador Kookin KNA1500 1500 W", cat: "clima", preco: 84.32, de: 119, img: F + "686146-MLA113035879827_062026-O.webp", link: "https://meli.la/1Mqm9Bf", tag: "rec", obs: "Desliga sozinho se tombar" },
-  { nome: "Desumidificador Komeco Antimofo KDP 250", cat: "clima", preco: 308.8, de: 395.9, img: F + "639891-MLA99454639540_112025-O.webp", link: "https://meli.la/1jeE7ET", tag: "rec", obs: "Acaba com o mofo do armário" },
-  { nome: "Liquidificador Philco PLQ14A 1300 W 2,7 L", cat: "cozinha", preco: 141.9, de: 214.14, img: F + "751052-MLA110007392285_042026-O.webp", link: "https://meli.la/2eVQeUr", tag: "rec", obs: "Potente e barato" },
   { nome: "Liquidificador Mondial Turbo Power 550 W L-99", cat: "cozinha", preco: 100.64, de: 172.9, img: F + "670795-MLA118280603132_102026-O.webp", link: "https://meli.la/1TkZpsV", tag: "oferta", obs: "Básico que resolve" },
-  { nome: "Panela Elétrica de Arroz Dako 4 L 10 Xícaras", cat: "cozinha", preco: 191.02, de: 278, img: F + "827947-MLA91559019150_092025-O.webp", link: "https://meli.la/1qWDAjz", tag: "oferta", obs: "Arroz soltinho sem vigiar" },
-  { nome: "Panela Elétrica de Arroz Mondial 700 W PE-42-10X", cat: "cozinha", preco: 230.53, de: 0, img: F + "696825-MLA99507479294_112025-O.webp", link: "https://meli.la/1fd6X6T", tag: "rec", obs: "10 xícaras" },
   { nome: "Cooktop de Indução Midea Even Pro 4 Bocas", cat: "cozinha", preco: 1088.45, de: 1899, img: F + "641064-MLA99395512516_112025-O.webp", link: "https://meli.la/2rfmbFf", tag: "oferta", obs: "Quase metade do preço" },
   { nome: "Fogão 4 Bocas Brastemp Mesa de Vidro BFO4VAE Preto", cat: "cozinha", preco: 1440.57, de: 1819, img: F + "942918-MLA99387089740_112025-O.webp", link: "https://meli.la/1uZCHbo", tag: "oferta", obs: "Mesa de vidro fácil de limpar" },
-  { nome: "Sanduicheira Elétrica Midea Inox", cat: "cozinha", preco: 199, de: 0, img: F + "713134-MLA116546196071_082026-O.webp", link: "https://meli.la/26ZMaoL", tag: "rec", obs: "Bonita e barata" },
   { nome: "Purificador de Água Consul Painel Touch 3 Temperaturas", cat: "cozinha", preco: 607.9, de: 639.9, img: F + "831065-MLA96425498190_102025-O.webp", link: "https://meli.la/2wDLr8F", tag: "rec", obs: "Água gelada, natural e fria" },
   { nome: "Purificador de Água Consul Gelada e Natural CPB34AS", cat: "cozinha", preco: 519, de: 729, img: F + "965144-MLA99988278209_112025-O.webp", link: "https://meli.la/1V57n6M", tag: "oferta", obs: "O purificador mais vendido" },
-  { nome: "Ferro de Passar a Vapor Electrolux Efficient ESI11", cat: "limpeza", preco: 109.9, de: 151.07, img: F + "926837-MLA99450924966_112025-O.webp", link: "https://meli.la/2co6Yis", tag: "rec", obs: "Vapor vertical" },
-  { nome: "Ferro de Passar a Vapor Oster Aeroceramic", cat: "limpeza", preco: 130, de: 319.99, img: F + "823046-MLA106225144092_022026-O.webp", link: "https://meli.la/2anXDPD", tag: "oferta", obs: "Base cerâmica desliza fácil" },
   // Amazon (04/12/2026) · as melhores ofertas
   // Batedeira, churrasqueira, bebedouro
   { nome: "Batedeira Planetária Philco PBP90A 900 W", cat: "cozinha", preco: 278.91, de: 379.9, img: F + "881449-MLA100029987669_122025-O.webp", link: "https://meli.la/2iwnGPD", tag: "rec", obs: "Massa pesada por menos de R$ 300" },

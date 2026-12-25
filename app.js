@@ -33,7 +33,9 @@ const MUNDOS = {
 // junta as lojas e tira repetidos: se o mesmo produto aparece em duas lojas, fica o mais barato
 const LOJAS = { ml: ["ml", "Mercado Livre"], amazon: ["amz", "Amazon"], shopee: ["shp", "Shopee"] };
 const VAZIAS = new Set("com para sem de da do das dos e em kit novo nova original oficial cor preto preta branco branca inox bivolt 110v 220v unidade ar condicionado split inverter btus btu frio quente wi fi geladeira refrigerador frost free duplex freezer lava seca maquina lavar louca loucas servicos kg air fryer oven fritadeira eletrica eletrico forno micro ondas aspirador po robo mop vertical ventilador coluna climatizador moto motociclista motoqueiro capacete aberto integral jaqueta capa chuva luva bota intercomunicador bluetooth bau bauleto suporte celular oleo lubrificante corrente relacao litros 4t".split(" "));
-const palavras = n => new Set(n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[^a-z0-9]+/).filter(w => (w.length > 1 || /[0-9]/.test(w)) && !VAZIAS.has(w)));
+const _pal = new Map();   // cada nome é quebrado em palavras uma vez só (a comparação passa por ele centenas de vezes)
+const palavras = n => _pal.get(n) || _pal.set(n, quebra(n)).get(n);
+const quebra = n => new Set(n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[^a-z0-9]+/).filter(w => (w.length > 1 || /[0-9]/.test(w)) && !VAZIAS.has(w)));
 const codigo = s => [...s].filter(w => /\d/.test(w) && /[a-z]/.test(w) && w.length >= 4);
 function mesmo(a, b) {
   if (a.cat !== b.cat) return false;
@@ -75,7 +77,7 @@ const endereco = id => pagina(id) ? `/${pagina(id).slug}/` : comeco() + (id ? "#
 const conferido = p => p.em || ({ ml: M === MUNDOS.casa && PRECO_EM, shopee: typeof SHOPEE_EM !== "undefined" && SHOPEE_EM }[lojaDe(p)]) || "";
 
 function card(p) {
-  const foto = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">` : `<span class="sem-foto">${ic(p.cat)}</span>`;
+  const foto = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy" decoding="async">` : `<span class="sem-foto">${ic(p.cat)}</span>`;
   return `<a class="card" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">
     ${off(p) ? `<span class="fita">${off(p)}% OFF</span>` : ""}
     <div class="foto">${foto}<span class="loja ${LOJAS[p.loja || "ml"][0]}">${LOJAS[p.loja || "ml"][1]}</span></div>
@@ -246,14 +248,21 @@ function monta(nome) {
   requestAnimationFrame(() => movePilula(false));
   $("#destaques").innerHTML = grade(destaques("todos"));
 
-  $("#secoes").innerHTML = cats.map(c => {
-    const l = doCat(c.id);
-    return `<section class="secao"><div class="secao-topo"><h2>${ic(c.id)}${nomeCat(c)} <small>${l.length} produtos</small></h2><a class="ver" href="${endereco(c.id)}" data-cat="${c.id}">Ver todos ${ic("seta")}</a></div>
-      <div class="grade">${grade(l)}</div>${l.length > 6 ? `<a class="ver-tudo" href="${endereco(c.id)}" data-cat="${c.id}">Ver os ${l.length} produtos ${ic("seta")}</a>` : ""}</section>`;
-  }).join("");
+  $("#secoes").innerHTML = "";
   mostraVistos();
   rota();
 }
+// seções da página inicial: só são montadas quando a página inicial aparece; no celular, só os 6 que ele mostra
+function montaSecoes() {
+  if ($("#secoes").firstChild) return;
+  const max = celular.matches ? 6 : 999;
+  $("#secoes").innerHTML = cats.map(c => {
+    const l = doCat(c.id);
+    return `<section class="secao"><div class="secao-topo"><h2>${ic(c.id)}${nomeCat(c)} <small>${l.length} produtos</small></h2><a class="ver" href="${endereco(c.id)}" data-cat="${c.id}">Ver todos ${ic("seta")}</a></div>
+      <div class="grade">${grade(l.slice(0, max))}</div>${l.length > 6 ? `<a class="ver-tudo" href="${endereco(c.id)}" data-cat="${c.id}">Ver os ${l.length} produtos ${ic("seta")}</a>` : ""}</section>`;
+  }).join("");
+}
+celular.addEventListener("change", () => { if (!$("#inicio").hidden) { $("#secoes").innerHTML = ""; montaSecoes(); } else $("#secoes").innerHTML = ""; });
 
 // filtros da lateral
 const FAIXAS = [["Qualquer preço", () => true], ["Até R$ 500", p => p.preco <= 500],
@@ -308,6 +317,7 @@ function abre(cat, termo) {
   document.querySelectorAll("#abas a,#menu nav a,#atalhos a").forEach(a => a.classList.toggle("on", !termo && a.dataset.cat === cat));
   const inicio = cat === "inicio" && !termo;
   $("#inicio").hidden = !inicio;
+  if (inicio) montaSecoes();
   $("#carrossel").hidden = !inicio;
   $("#resultado").hidden = inicio;
   document.title = (!termo && pagina(cat)?.titulo) || M.titulo;

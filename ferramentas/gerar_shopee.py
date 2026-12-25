@@ -1,5 +1,7 @@
 """Busca produtos na Shopee (API de afiliado) e escreve ../shopee.js. Rodar: python gerar_shopee.py"""
 import json, re, time, shopee_api as s
+# tirados do site em 24/12/2026 (genéricos, ou contra o que o vídeo recomenda): não voltam na atualização
+FORA = ("(TF7", "TURBO VENTO FORTE", "IDALI", "EPS-3091", "YOOSEE", "KIT CÂMERA DE SEGURANÇA LENTE DUPLA", "BIDOO")
 # cat: [(busca, palavra obrigatória no nome, preço mínimo)]
 CASA = {
  "geladeira": [("geladeira frost free", "geladeira", 1000), ("freezer horizontal", "freezer", 800)],
@@ -44,7 +46,7 @@ def pega(mapa, por_busca=2):
 casa, moto = pega(CASA), pega(MOTO)
 js = ("// Gerado por ferramentas/gerar_shopee.py em " + time.strftime("%d/%m/%Y") + " (links de afiliado Shopee)\n"
       "const SHOPEE_EM = \"" + time.strftime("%d/%m") + "\";\n"
-      "const SHOPEE_CASA = " + json.dumps(casa, ensure_ascii=False, indent=0) + ";\n"
+      "const SHOPEE_CASA = " + json.dumps([p for p in casa if not any(x in p["nome"].upper() for x in FORA)], ensure_ascii=False, indent=0) + ";\n"
       "const SHOPEE_MOTO = " + json.dumps(moto, ensure_ascii=False, indent=0) + ";\n")
 open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "shopee.js"), "w", encoding="utf-8").write(js)
 print("casa", len(casa), "moto", len(moto))

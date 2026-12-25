@@ -14,17 +14,6 @@ const SHOPEE_CASA = [
 },
 {
 "loja": "shopee",
-"nome": "Geladeira Electrolux Frost Free 432L Efficient AutoSense Duplex Branca (TF70)",
-"cat": "geladeira",
-"preco": 2899.0,
-"de": 0,
-"img": "https://cf.shopee.com.br/file/sg-11134201-825zy-mk1e98d1io7b63",
-"link": "https://s.shopee.com.br/Lpl1YOnnr",
-"tag": "oferta",
-"obs": "+1.657 vendidos · nota 4,9"
-},
-{
-"loja": "shopee",
 "nome": "Freezer e Conservador Horizontal HQ 155 Litros Preto HQ-155CFHL",
 "cat": "geladeira",
 "preco": 1411.96,
@@ -146,17 +135,6 @@ const SHOPEE_CASA = [
 },
 {
 "loja": "shopee",
-"nome": "Ventilador De Coluna De Chão Turbo Vento Forte 3 Velocidades 110v/220v",
-"cat": "clima",
-"preco": 176.99,
-"de": 196.66,
-"img": "https://cf.shopee.com.br/file/br-11134207-820ll-mrfzskh2eww7fa",
-"link": "https://s.shopee.com.br/80FC9rGh6C",
-"tag": "oferta",
-"obs": "+6.154 vendidos · nota 4,8"
-},
-{
-"loja": "shopee",
 "nome": "Climatizador Ventisol Cli0601 6 Litros Branco Cinza 60W",
 "cat": "clima",
 "preco": 305.25,
@@ -267,17 +245,6 @@ const SHOPEE_CASA = [
 },
 {
 "loja": "shopee",
-"nome": "Churrasqueira Elétrica De Mesa Grelha Removível Eps-3091",
-"cat": "cozinha",
-"preco": 139.9,
-"de": 0,
-"img": "https://cf.shopee.com.br/file/sg-11134201-824gu-mpe5e7x5ul8ue3",
-"link": "https://s.shopee.com.br/30qZ0GHMfL",
-"tag": "oferta",
-"obs": "+5.254 vendidos · nota 4,9"
-},
-{
-"loja": "shopee",
 "nome": "Purificador Electrolux Eletrônico Compacto Efficient Painel Mecânico Bivolt Cinza (PE15X)",
 "cat": "cozinha",
 "preco": 549.9,
@@ -297,28 +264,6 @@ const SHOPEE_CASA = [
 "link": "https://s.shopee.com.br/8VBSmzPVyJ",
 "tag": "oferta",
 "obs": "+2.437 vendidos · nota 4,9"
-},
-{
-"loja": "shopee",
-"nome": "Bebedouro Elétrico Bidoo Branco/Preto 10l E 20l Bivolt",
-"cat": "cozinha",
-"preco": 299.0,
-"de": 0,
-"img": "https://cf.shopee.com.br/file/br-11134207-820lw-mmtae438libl5c",
-"link": "https://s.shopee.com.br/AKd6yOZKFu",
-"tag": "oferta",
-"obs": "+255 vendidos · nota 4,9"
-},
-{
-"loja": "shopee",
-"nome": "Aspirador de Pó Para Casa Robô Inteligente Com Sensores Anti- queda IDALI LIFE",
-"cat": "limpeza",
-"preco": 599.99,
-"de": 999.98,
-"img": "https://cf.shopee.com.br/file/sg-11134201-7rdwh-lxr9gcah5u3jd7",
-"link": "https://s.shopee.com.br/4qIAQJSv6d",
-"tag": "oferta",
-"obs": "+1.298 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -374,28 +319,6 @@ const SHOPEE_CASA = [
 "link": "https://s.shopee.com.br/3LTPP5fZc5",
 "tag": "oferta",
 "obs": "+2.301 vendidos · nota 4,9"
-},
-{
-"loja": "shopee",
-"nome": "Câmera De Segurança a Prova de água Lente Dupla APP YOOSEE IP66 Camera IP WiFi 360",
-"cat": "casa",
-"preco": 134.99,
-"de": 299.98,
-"img": "https://cf.shopee.com.br/file/sg-11134201-825zz-ml1a03nzgzr600",
-"link": "https://s.shopee.com.br/9pgqNef6VO",
-"tag": "oferta",
-"obs": "+2.220 vendidos · nota 4,9"
-},
-{
-"loja": "shopee",
-"nome": "KIT Câmera De Segurança Lente Dupla IP66 Wi-Fi 360° Sensor Movimento Visão Noturna+MICROSD",
-"cat": "casa",
-"preco": 156.99,
-"de": 301.9,
-"img": "https://cf.shopee.com.br/file/sg-11134201-8226n-mhcd03fvgg0961",
-"link": "https://s.shopee.com.br/AAJgmGdppU",
-"tag": "oferta",
-"obs": "+1.591 vendidos · nota 4,8"
 },
 {
 "loja": "shopee",
