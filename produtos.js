@@ -85,7 +85,7 @@ const PRODUTOS = [
   { nome: "Ventilador de Coluna Ventisol Turbo 6 Pás 50 cm Preto", cat: "clima", preco: 285.9, de: 345, img: F + "943360-MLA100001035423_112025-O.webp", link: "https://meli.la/2YXE1mt", tag: "rec", obs: "+50 mil vendidos" },
 
   // Vídeos publicados: ares-condicionados, climatizadores e Mega Turbo (23/12/2026)
-  { nome: "Ar-condicionado Elgin Eco Inverter III 12.000 BTUs Frio", cat: "clima", preco: 2069.9, de: 2730, img: F + "948261-MLA107686656584_032026-O.webp", link: "https://meli.la/11p5S5a", tag: "rec", obs: "1º lugar do vídeo · nota 4,9" },
+  { nome: "Ar-condicionado Elgin Eco Inverter III 12.000 BTUs Frio Wi-Fi", cat: "clima", preco: 2309.9, de: 2999.9, img: F + "959476-MLA113416807343_062026-O.webp", link: "https://meli.la/2wg2gLa", tag: "rec", obs: "1º lugar do vídeo · +1.000 vendidos" },
   { nome: "Ar-condicionado Gree G-Side Auto Inverter 12.000 BTUs Frio", cat: "clima", preco: 2970, de: 0, img: F + "871721-MLA122260815624_122026-O.webp", link: "https://meli.la/23xwKtH", tag: "rec", obs: "2º lugar do vídeo · nota 4,9" },
   { nome: "Ar-condicionado Midea AI Ecomaster Inverter 12.000 BTUs Quente e Frio", cat: "clima", preco: 3049, de: 0, img: F + "909781-MLA99449098574_112025-O.webp", link: "https://meli.la/2ySU9Nf", tag: "rec", obs: "3º lugar do vídeo · nota 4,9" },
   { nome: "Ar-condicionado Midea AI Ecomaster Inverter 9.000 BTUs Frio", cat: "clima", preco: 2134, de: 0, img: F + "729324-MLA118352282962_102026-O.webp", link: "https://meli.la/2PGPvLb", tag: "rec", obs: "+5 mil vendidos · nota 4,9", em: "24/12" },
@@ -172,7 +172,7 @@ const PRODUTOS = [
   { nome: "Máquina de Lavar Electrolux Efficient 12 kg LET12", cat: "lavar", preco: 1828.66, de: 2249, img: F + "852609-MLA116983782791_082026-O.webp", link: "https://meli.la/18wa79W", tag: "rec", obs: "Compacta e econômica" },
   { nome: "Lava e Seca LG VC4 14 kg Branca com IA", cat: "lavar", preco: 5199, de: 0, img: F + "615504-MLA99524335656_122025-O.webp", link: "https://meli.la/2CHDxdL", tag: "rec", obs: "Motor Direct Drive · para família grande" },
   { nome: "Geladeira Electrolux Frost Free Inverter 380 L IF41 Branca", cat: "geladeira", preco: 2399.89, de: 3399, img: F + "952475-MLA108569273143_032026-O.webp", link: "https://meli.la/1sJ61gm", tag: "oferta", obs: "Inverter · economiza luz" },
-  { nome: "Ar-condicionado LG Dual Inverter Compact AI 9.000 BTUs Frio", cat: "clima", preco: 3072.38, de: 3705.3, img: F + "915000-MLA99433689578_112025-O.webp", link: "https://meli.la/29nvoCC", tag: "rec", obs: "Ideal para quarto" },
+  { nome: "Ar-condicionado LG Dual Inverter Compact AI 9.000 BTUs Frio", cat: "clima", preco: 2574, de: 0, img: F + "785526-MLA122877048913_122026-O.webp", link: "https://meli.la/1a8BYZf", tag: "rec", obs: "Ideal para quarto" },
   { nome: "Ar-condicionado LG Dual Inverter Voice AI 9.000 BTUs Frio", cat: "clima", preco: 3072.38, de: 3705.3, img: F + "876426-MLA99435057476_112025-O.webp", link: "https://meli.la/1wgCLM9", tag: "oferta", obs: "Comando de voz" },
   { nome: "Ar-condicionado Portátil Hisense 12.000 BTUs Wi-Fi", cat: "clima", preco: 2169.99, de: 3599, img: F + "711674-MLA99585997938_122025-O.webp", link: "https://meli.la/1bb3Ry8", tag: "oferta", obs: "Sem obra · muda de cômodo" },
   { nome: "Liquidificador Mondial Turbo Power 550 W L-99", cat: "cozinha", preco: 100.64, de: 172.9, img: F + "670795-MLA118280603132_102026-O.webp", link: "https://meli.la/1TkZpsV", tag: "oferta", obs: "Básico que resolve" },
