@@ -122,7 +122,6 @@ const PRODUTOS = [
   { nome: "Ar-condicionado Portátil Gallant 10.000 BTUs", cat: "clima", preco: 1999, de: 0, img: F + "647675-MLA99908701974_122025-O.webp", link: "https://meli.la/1drRZFm", tag: "rec", obs: "Quarto pequeno · o mais barato" },
   { nome: "Ar-condicionado Portátil Haier 12.000 BTUs", cat: "clima", preco: 2249, de: 0, img: F + "761893-MLA110083722078_042026-O.webp", link: "https://meli.la/19RmX2D", tag: "rec", obs: "Melhor custo-benefício" },
   { nome: "Ar-condicionado Portátil Springer Midea 12.000 BTUs", cat: "clima", preco: 3270.98, de: 0, img: F + "714444-MLA99508300712_112025-O.webp", link: "https://meli.la/2n1yHeP", tag: "rec", obs: "Assistência fácil" },
-  { nome: "Ar-condicionado Portátil EOS Inverter 14.000 BTUs", cat: "clima", preco: 4000.93, de: 0, img: F + "852440-MLA96895315648_112025-O.webp", link: "https://meli.la/1Y7QBiY", tag: "rec", obs: "Inverter · quente e frio" },
   // Cozinha
   // Vídeo 06: indução ou gás (preços de 07/12/2026)
   { nome: "Cooktop de Indução Britânia Portátil 1 Boca BCTE10A 127 V", cat: "cozinha", preco: 199.9, de: 299.9, img: F + "644175-MLA100007115903_122025-O.webp", link: "https://meli.la/1cptXHo", tag: "rec", obs: "Para testar a indução · nota 4,8" },
@@ -175,7 +174,7 @@ const PRODUTOS = [
   { nome: "Geladeira Electrolux Frost Free Inverter 380 L IF41 Branca", cat: "geladeira", preco: 2399.89, de: 3399, img: F + "952475-MLA108569273143_032026-O.webp", link: "https://meli.la/1sJ61gm", tag: "oferta", obs: "Inverter · economiza luz" },
   { nome: "Ar-condicionado LG Dual Inverter Compact AI 9.000 BTUs Frio", cat: "clima", preco: 2574, de: 0, img: F + "785526-MLA122877048913_122026-O.webp", link: "https://meli.la/1a8BYZf", tag: "rec", obs: "Ideal para quarto" },
   { nome: "Ar-condicionado LG Dual Inverter Voice AI 9.000 BTUs Frio", cat: "clima", preco: 3072.38, de: 3705.3, img: F + "876426-MLA99435057476_112025-O.webp", link: "https://meli.la/1wgCLM9", tag: "oferta", obs: "Comando de voz" },
-  { nome: "Ar-condicionado Portátil Hisense 12.000 BTUs Wi-Fi", cat: "clima", preco: 2169.99, de: 3599, img: F + "711674-MLA99585997938_122025-O.webp", link: "https://meli.la/1bb3Ry8", tag: "oferta", obs: "Sem obra · muda de cômodo" },
+  { nome: "Ar-condicionado Portátil Hisense 12.000 BTUs Wi-Fi", cat: "clima", preco: 3599, de: 0, img: F + "711674-MLA99585997938_122025-O.webp", link: "https://meli.la/1bb3Ry8", tag: "rec", obs: "Sem obra · muda de cômodo" },
   { nome: "Liquidificador Mondial Turbo Power 550 W L-99", cat: "cozinha", preco: 100.64, de: 172.9, img: F + "670795-MLA118280603132_102026-O.webp", link: "https://meli.la/1TkZpsV", tag: "oferta", obs: "Básico que resolve" },
   { nome: "Cooktop de Indução Midea Even Pro 4 Bocas", cat: "cozinha", preco: 1088.45, de: 1899, img: F + "641064-MLA99395512516_112025-O.webp", link: "https://meli.la/2rfmbFf", tag: "oferta", obs: "Quase metade do preço" },
   { nome: "Fogão 4 Bocas Brastemp Mesa de Vidro BFO4VAE Preto", cat: "cozinha", preco: 1440.57, de: 1819, img: F + "942918-MLA99387089740_112025-O.webp", link: "https://meli.la/1uZCHbo", tag: "oferta", obs: "Mesa de vidro fácil de limpar" },
