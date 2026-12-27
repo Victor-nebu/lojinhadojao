@@ -39,6 +39,8 @@ const quebra = n => new Set(n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,
 const codigo = s => [...s].filter(w => /\d/.test(w) && /[a-z]/.test(w) && w.length >= 4);
 function mesmo(a, b) {
   if (a.cat !== b.cat) return false;
+  // quente e frio não é o mesmo que só frio, e 127V não é o mesmo que 220V
+  if ([/quente/i, /\b(127|110) ?v\b/i].some(r => r.test(a.nome) !== r.test(b.nome)) && /ar[- ]condicionado/i.test(a.nome)) return false;
   const A = palavras(a.nome), B = palavras(b.nome);
   const num = S => [...S].filter(w => /\d/.test(w));
   const medida = w => /^\d+([.,]\d+)?(l|w|kg|cm|mm|btus?|v|pa|gb|ml)?$/.test(w) || /^\d+w\d+$/.test(w);
