@@ -148,11 +148,15 @@ const PRODUTOS = [
   // Limpeza
   // Vídeo 04: robô aspirador até R$ 1.000 (preços de 07/12/2026)
   { nome: "Robô Aspirador Ropo Laser Slim 7,6 cm 3000 Pa 2 em 1", cat: "limpeza", preco: 901, de: 1799, img: F + "637770-MLA101293872380_122025-O.webp", link: "https://meli.la/1TYNS3u", tag: "rec", obs: "Laser até R$ 1.000 · entra embaixo do sofá" },
-  { nome: "Robô Aspirador Philco PAS26P com Mop e Antiqueda", cat: "limpeza", preco: 599, de: 1099.9, img: F + "628863-MLA99488777070_112025-O.webp", link: "https://meli.la/2qrW44K", tag: "rec", obs: "Melhor custo-benefício · nota 4,8" },
+  { nome: "Robô Aspirador Philco PAS26P com Mop e Antiqueda", cat: "limpeza", preco: 660.25, de: 1099.9, img: F + "628863-MLA99488777070_112025-O.webp", link: "https://meli.la/2qrW44K", tag: "rec", obs: "Melhor custo-benefício · nota 4,8" },
   { nome: "Robô Aspirador Positivo PRA90 3 em 1 Wi-Fi", cat: "limpeza", preco: 272.8, de: 934.29, img: F + "908675-MLA122564004921_112026-O.webp", link: "https://meli.la/1G4UVYd", tag: "rec", obs: "Wi-Fi e Alexa · nota 4,7" },
   { nome: "Robô Aspirador Mondial Pratic Clean RB-12", cat: "limpeza", preco: 379.9, de: 599.9, img: F + "812925-MLA116436092723_082026-O.webp", link: "https://meli.la/11D9b59", tag: "rec", obs: "Para cômodo pequeno" },
   { nome: "Robô Aspirador Xiaomi S40C Branco", cat: "limpeza", preco: 945.25, de: 995, img: F + "795942-MLA117310426121_092026-O.webp", link: "https://meli.la/2sSo8t4", tag: "rec", obs: "+10 mil vendidos · nota 4,9" },
-  { nome: "Robô Aspirador Xiaomi S40 10.000 Pa", cat: "limpeza", preco: 1265, de: 0, img: F + "907544-MLA113626006882_072026-O.webp", link: "https://meli.la/1XjZA6r", tag: "rec", obs: "Nota 4,9" },
+  { nome: "Robô Aspirador Xiaomi S40 10.000 Pa", cat: "limpeza", preco: 1270, de: 0, img: F + "907544-MLA113626006882_072026-O.webp", link: "https://meli.la/1XjZA6r", tag: "rec", obs: "Nota 4,9" },
+  // Vídeo 136: FUJA desses 5 robôs (preços de 26/12/2026)
+  { nome: "Robô Aspirador Redroad R11 com Base que se Esvazia Sozinha", cat: "limpeza", preco: 1379.31, de: 1999, img: F + "632691-MLA113719283065_062026-O.webp", link: "https://meli.la/26TULZU", tag: "rec", obs: "Laser · base de 4 litros · nota 4,8" },
+  { nome: "Robô Aspirador Tapo RV20 Max Laser 5300 Pa 8,3 cm", cat: "limpeza", preco: 899, de: 0, img: F + "942900-MLA100043038779_122025-O.webp", link: "https://meli.la/2quKAdg", tag: "rec", obs: "O mais barato com laser do vídeo · nota 4,9" },
+  { nome: "Robô Aspirador Ekaza Zuno 3000 Pa Wi-Fi 7,5 cm", cat: "limpeza", preco: 789.99, de: 0, img: F + "891508-MLA97839854011_112025-O.webp", link: "https://meli.la/2VPrrrH", tag: "rec", obs: "Entra embaixo de móvel baixo · nota 4,8" },
   { nome: "Robô Aspirador Philco 3 em 1 PAS23 com Mop", cat: "limpeza", preco: 377.31, de: 539.79, img: F + "688438-MLA99935266235_112025-O.webp", link: "https://meli.la/2zR59nf", tag: "oferta", obs: "Aspira, varre e passa pano" },
   { nome: "Aspirador Vertical Sem Fio Oster Duo Clean 2 em 1", cat: "limpeza", preco: 639.9, de: 729.9, img: F + "664786-MLA99531167688_122025-O.webp", link: "https://meli.la/1JmWNS9", tag: "oferta", obs: "" },
   { nome: "Aspirador Vertical WAP Eco Rápido com LED", cat: "limpeza", preco: 539, de: 1120, img: F + "686228-MLA99478894450_112025-O.webp", link: "https://meli.la/29kzZSR", tag: "oferta", obs: "" },
