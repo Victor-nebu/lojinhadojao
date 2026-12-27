@@ -1,5 +1,5 @@
-// Gerado por ferramentas/gerar_shopee.py em 23/12/2026 (links de afiliado Shopee)
-const SHOPEE_EM = "23/12";
+// Gerado por ferramentas/gerar_shopee.py em 27/12/2026 (links de afiliado Shopee)
+const SHOPEE_EM = "27/12";
 const SHOPEE_CASA = [
 {
 "loja": "shopee",
@@ -8,31 +8,31 @@ const SHOPEE_CASA = [
 "preco": 3792.4,
 "de": 5417.71,
 "img": "https://cf.shopee.com.br/file/sg-11134201-7ratu-maslvg11iag339",
-"link": "https://s.shopee.com.br/W9BDrOASs",
+"link": "https://s.shopee.com.br/1W1rxLkvST",
 "tag": "oferta",
-"obs": "+713 vendidos · nota 4,9"
+"obs": "+573 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
-"nome": "Freezer e Conservador Horizontal HQ 155 Litros Preto HQ-155CFHL",
+"nome": "Freezer Horizontal 528 Litros Consul Branco - CHB53MB",
 "cat": "geladeira",
-"preco": 1411.96,
-"de": 1988.68,
-"img": "https://cf.shopee.com.br/file/sg-11134201-821e7-mgp7h06v0mbtf6",
-"link": "https://s.shopee.com.br/4VfJzEYS9I",
-"tag": "oferta",
-"obs": "+538 vendidos · nota 4,9"
-},
-{
-"loja": "shopee",
-"nome": "Freezer Horizontal 100L FlexBeer Inverter Bivolt Preto Midea",
-"cat": "geladeira",
-"preco": 1779.0,
+"preco": 3650.41,
 "de": 0,
-"img": "https://cf.shopee.com.br/file/sg-11134201-8258w-muw6old1oy6afd",
-"link": "https://s.shopee.com.br/8fUswuVjKm",
+"img": "https://cf.shopee.com.br/file/sg-11134201-82592-mv0s6uezvt3737",
+"link": "https://s.shopee.com.br/1BP1XWCq5D",
 "tag": "oferta",
-"obs": "+412 vendidos · nota 4,9"
+"obs": "+727 vendidos · nota 4,9"
+},
+{
+"loja": "shopee",
+"nome": "Freezer Horizontal Consul 307 Litros Branco - CHA31MB",
+"cat": "geladeira",
+"preco": 2178.91,
+"de": 0,
+"img": "https://cf.shopee.com.br/file/sg-11134201-825bc-mv0s6sx3hvcxdc",
+"link": "https://s.shopee.com.br/1D49NHHS0",
+"tag": "oferta",
+"obs": "+1.120 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -41,9 +41,9 @@ const SHOPEE_CASA = [
 "preco": 3151.09,
 "de": 4703.12,
 "img": "https://cf.shopee.com.br/file/sg-11134201-7rdwt-m0962ly7mhgne8",
-"link": "https://s.shopee.com.br/40j3OMMMGH",
+"link": "https://s.shopee.com.br/8fV2TKAQ1Y",
 "tag": "oferta",
-"obs": "+554 vendidos · nota 4,9"
+"obs": "+504 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -52,9 +52,9 @@ const SHOPEE_CASA = [
 "preco": 3151.09,
 "de": 3842.79,
 "img": "https://cf.shopee.com.br/file/sg-11134201-7rdvu-mc6pso9t0r1411",
-"link": "https://s.shopee.com.br/40j3ON3wVM",
+"link": "https://s.shopee.com.br/4B2d74R0c4",
 "tag": "oferta",
-"obs": "+205 vendidos · nota 4,9"
+"obs": "+181 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -63,9 +63,9 @@ const SHOPEE_CASA = [
 "preco": 1949.0,
 "de": 2009.28,
 "img": "https://cf.shopee.com.br/file/sg-11134201-7rfgx-m9yiuyct4ugc5e",
-"link": "https://s.shopee.com.br/5LEQyqPLHb",
+"link": "https://s.shopee.com.br/8KsC61ixof",
 "tag": "oferta",
-"obs": "+2.167 vendidos · nota 5,0"
+"obs": "+1.847 vendidos · nota 5,0"
 },
 {
 "loja": "shopee",
@@ -74,9 +74,9 @@ const SHOPEE_CASA = [
 "preco": 1749.0,
 "de": 1803.09,
 "img": "https://cf.shopee.com.br/file/sg-11134201-82586-mramwu05cm4se2",
-"link": "https://s.shopee.com.br/4B2Tai2V59",
+"link": "https://s.shopee.com.br/W9KkOuwyK",
 "tag": "oferta",
-"obs": "+1.634 vendidos · nota 4,9"
+"obs": "+1.184 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -85,9 +85,9 @@ const SHOPEE_CASA = [
 "preco": 1799.0,
 "de": 0,
 "img": "https://cf.shopee.com.br/file/sg-11134201-7rfez-m9yithoc85spf1",
-"link": "https://s.shopee.com.br/907jLdIpmW",
+"link": "https://s.shopee.com.br/5qAr6DwNYP",
 "tag": "oferta",
-"obs": "+664 vendidos · nota 4,9"
+"obs": "+391 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -96,9 +96,9 @@ const SHOPEE_CASA = [
 "preco": 3399.0,
 "de": 0,
 "img": "https://cf.shopee.com.br/file/sg-11134201-81zw0-mimr9hm3m3uvd7",
-"link": "https://s.shopee.com.br/6fjoZLRiWA",
+"link": "https://s.shopee.com.br/6AnhUpv6sZ",
 "tag": "oferta",
-"obs": "+615 vendidos · nota 4,9"
+"obs": "+419 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -107,20 +107,20 @@ const SHOPEE_CASA = [
 "preco": 2229.0,
 "de": 2297.94,
 "img": "https://cf.shopee.com.br/file/sg-11134201-8259x-mqqno9d7uhor74",
-"link": "https://s.shopee.com.br/7VIvYu1OUY",
+"link": "https://s.shopee.com.br/7AgEghQ1o7",
 "tag": "oferta",
-"obs": "+1.968 vendidos · nota 4,9"
+"obs": "+1.578 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
-"nome": "Ar Condicionado Split 12000 BTUs LG S3NQ12JAQAC - Frio, Dual Inverter, Compact",
+"nome": "Ar Condicionado Split Hi Wall Inverter Philco 9000 BTU/h Frio PAC9FC – 220 Volts",
 "cat": "clima",
-"preco": 2599.0,
-"de": 2735.79,
-"img": "https://cf.shopee.com.br/file/sg-11134201-825b3-mrabbu01oxdx7a",
-"link": "https://s.shopee.com.br/gSeDftqrj",
+"preco": 2168.0,
+"de": 0,
+"img": "https://cf.shopee.com.br/file/sg-11134201-8258s-mwuhy551lkin3a",
+"link": "https://s.shopee.com.br/60UHIYUTAu",
 "tag": "oferta",
-"obs": "+1.311 vendidos · nota 4,9"
+"obs": "+451 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -129,31 +129,31 @@ const SHOPEE_CASA = [
 "preco": 139.99,
 "de": 199.99,
 "img": "https://cf.shopee.com.br/file/br-11134207-820lg-mralqrfevhfp9f",
-"link": "https://s.shopee.com.br/9fNQ8vALiQ",
+"link": "https://s.shopee.com.br/7AgEgkKPu8",
 "tag": "oferta",
-"obs": "+15.554 vendidos · nota 4,9"
+"obs": "+10.209 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
 "nome": "Climatizador Ventisol Cli0601 6 Litros Branco Cinza 60W",
 "cat": "clima",
-"preco": 305.25,
-"de": 500.41,
+"preco": 357.79,
+"de": 496.93,
 "img": "https://cf.shopee.com.br/file/br-11134207-81ztc-mj06c2m8m58j9d",
-"link": "https://s.shopee.com.br/6q3ElljuRj",
+"link": "https://s.shopee.com.br/9V49T752s7",
 "tag": "oferta",
-"obs": "+6.409 vendidos · nota 4,8"
+"obs": "+6.134 vendidos · nota 4,8"
 },
 {
 "loja": "shopee",
 "nome": "Climatizador Ar Ventisol Portátil Turbo Evaporativo 16 Litros 5 em 1 Umidificador CLIN16PR",
 "cat": "clima",
-"preco": 479.99,
-"de": 799.98,
+"preco": 499.99,
+"de": 806.44,
 "img": "https://cf.shopee.com.br/file/br-11134207-81z1k-mim06zyx9ji900",
-"link": "https://s.shopee.com.br/3VmmndwbD8",
+"link": "https://s.shopee.com.br/A00Q4238rG",
 "tag": "oferta",
-"obs": "+2.299 vendidos · nota 4,9"
+"obs": "+2.047 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -162,9 +162,9 @@ const SHOPEE_CASA = [
 "preco": 209.9,
 "de": 249.88,
 "img": "https://cf.shopee.com.br/file/sg-11134201-8258f-mudi8zi45c034a",
-"link": "https://s.shopee.com.br/7fcLnHFSj4",
+"link": "https://s.shopee.com.br/9fNZfR8TX1",
 "tag": "oferta",
-"obs": "+16.881 vendidos · nota 4,9"
+"obs": "+15.560 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -173,9 +173,9 @@ const SHOPEE_CASA = [
 "preco": 217.9,
 "de": 220.1,
 "img": "https://cf.shopee.com.br/file/sg-11134201-82598-msvuazmvauioc6",
-"link": "https://s.shopee.com.br/7Ag5CMHMk3",
+"link": "https://s.shopee.com.br/AKdGSf5wBD",
 "tag": "oferta",
-"obs": "+2.719 vendidos · nota 4,9"
+"obs": "+2.589 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -184,9 +184,9 @@ const SHOPEE_CASA = [
 "preco": 499.0,
 "de": 0,
 "img": "https://cf.shopee.com.br/file/sg-11134201-81zv2-mimr97xprbi923",
-"link": "https://s.shopee.com.br/7KzVOhbqxy",
+"link": "https://s.shopee.com.br/20y8XNS7ki",
 "tag": "oferta",
-"obs": "+2.649 vendidos · nota 4,9"
+"obs": "+2.062 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -195,9 +195,9 @@ const SHOPEE_CASA = [
 "preco": 499.9,
 "de": 581.28,
 "img": "https://cf.shopee.com.br/file/sg-11134201-825a3-mudikhix6j9i3d",
-"link": "https://s.shopee.com.br/30qWEjsLlA",
+"link": "https://s.shopee.com.br/2LayvzQr4o",
 "tag": "oferta",
-"obs": "+4.454 vendidos · nota 4,9"
+"obs": "+4.149 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -206,31 +206,31 @@ const SHOPEE_CASA = [
 "preco": 454.99,
 "de": 0,
 "img": "https://cf.shopee.com.br/file/sg-11134201-8258l-mtppv13vjcaud6",
-"link": "https://s.shopee.com.br/gSbSTRMgH",
+"link": "https://s.shopee.com.br/1BP1Xsz9Fa",
 "tag": "oferta",
-"obs": "+371 vendidos · nota 5,0"
+"obs": "+204 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
 "nome": "Forno Elétrico Bancada Nardelli 60L C/ Espeto Giratório Smart60",
 "cat": "cozinha",
-"preco": 499.98,
-"de": 892.82,
+"preco": 489.99,
+"de": 907.39,
 "img": "https://cf.shopee.com.br/file/br-11134207-820lg-mt56vnrkdzb997",
-"link": "https://s.shopee.com.br/4fykDq7CCF",
+"link": "https://s.shopee.com.br/6q3OIIqqMm",
 "tag": "oferta",
-"obs": "+313 vendidos · nota 4,8"
+"obs": "+244 vendidos · nota 4,8"
 },
 {
 "loja": "shopee",
 "nome": "Batedeira Planetária Mondial Preto e Inox 700W",
 "cat": "cozinha",
-"preco": 315.68,
+"preco": 369.9,
 "de": 0,
 "img": "https://cf.shopee.com.br/file/sg-11134201-8258f-mtpq1k7agikh1f",
-"link": "https://s.shopee.com.br/30qWEnZGy4",
+"link": "https://s.shopee.com.br/4LM3Jklshl",
 "tag": "oferta",
-"obs": "+1.963 vendidos · nota 4,9"
+"obs": "+1.673 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -239,9 +239,31 @@ const SHOPEE_CASA = [
 "preco": 329.9,
 "de": 0,
 "img": "https://cf.shopee.com.br/file/sg-11134201-8258g-mtpq1ld0qubs8a",
-"link": "https://s.shopee.com.br/3B9wR6Ydd7",
+"link": "https://s.shopee.com.br/4B2d7RmW2k",
 "tag": "oferta",
-"obs": "+875 vendidos · nota 4,9"
+"obs": "+745 vendidos · nota 4,9"
+},
+{
+"loja": "shopee",
+"nome": "Churrasqueira Elétrica Portátil Sem Fumaça Gourmet Inox 1800W 2000w INMA Grelha Caminhonei",
+"cat": "cozinha",
+"preco": 112.99,
+"de": 230.59,
+"img": "https://cf.shopee.com.br/file/br-11134207-81z1k-mf2tp5e3ki6cbe",
+"link": "https://s.shopee.com.br/BWUM8vmv3",
+"tag": "oferta",
+"obs": "+533 vendidos · nota 4,9"
+},
+{
+"loja": "shopee",
+"nome": "Churrasqueira Elétrica Portátil em Alumínio Craqueado Top Grill 2 Gourmet Com Pés Bivolt 1",
+"cat": "cozinha",
+"preco": 121.0,
+"de": 302.5,
+"img": "https://cf.shopee.com.br/file/br-11134207-7r98o-m5vtqepxi3bkcb",
+"link": "https://s.shopee.com.br/30qfjMKc1E",
+"tag": "oferta",
+"obs": "+404 vendidos · nota 4,8"
 },
 {
 "loja": "shopee",
@@ -250,9 +272,9 @@ const SHOPEE_CASA = [
 "preco": 549.9,
 "de": 0,
 "img": "https://cf.shopee.com.br/file/sg-11134201-81zvb-mimr9eldtude7e",
-"link": "https://s.shopee.com.br/8Ks2agQ9JG",
+"link": "https://s.shopee.com.br/7AgEh33wTc",
 "tag": "oferta",
-"obs": "+1.736 vendidos · nota 4,9"
+"obs": "+1.325 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -261,42 +283,42 @@ const SHOPEE_CASA = [
 "preco": 529.9,
 "de": 0,
 "img": "https://cf.shopee.com.br/file/sg-11134201-7rdy2-md0wy85aizty49",
-"link": "https://s.shopee.com.br/8VBSmzPVyJ",
+"link": "https://s.shopee.com.br/70MoUk4Zob",
 "tag": "oferta",
-"obs": "+2.437 vendidos · nota 4,9"
+"obs": "+2.116 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
-"nome": "Robô Aspirador Xiaomi H50 10000Pa Mapeamento Inteligente Sucção Ultra Potente Bivolt",
-"cat": "limpeza",
-"preco": 2849.0,
-"de": 4012.68,
-"img": "https://cf.shopee.com.br/file/br-11134207-820lk-mr7tyy1xi96ve6",
-"link": "https://s.shopee.com.br/9V3zyu25YJ",
+"nome": "Bebedouro Philco 10L e 20L Natural e Gelada Bivolt PBE14",
+"cat": "cozinha",
+"preco": 319.9,
+"de": 371.98,
+"img": "https://cf.shopee.com.br/file/sg-11134201-8259i-mudidfcbv8jo72",
+"link": "https://s.shopee.com.br/AUwgfCPyfu",
 "tag": "oferta",
-"obs": "+218 vendidos · nota 5,0"
+"obs": "+2.429 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
-"nome": "Aspirador de Pó Vertical 2 em 1 Mondial Turbo Cycle Preto e Laranja 1100W AP-35",
+"nome": "Aspirador de Pó Vertical Philco Ciclone 2 em 1 1400W PAS1550C",
 "cat": "limpeza",
-"preco": 228.0,
-"de": 271.43,
-"img": "https://cf.shopee.com.br/file/sg-11134201-81zvo-mimr4hkgwe803d",
-"link": "https://s.shopee.com.br/2gDfqMw11U",
+"preco": 216.9,
+"de": 249.31,
+"img": "https://cf.shopee.com.br/file/sg-11134201-82584-mudicweqm0w0ac",
+"link": "https://s.shopee.com.br/7fcVI2rDee",
 "tag": "oferta",
-"obs": "+210 vendidos · nota 4,9"
+"obs": "+7.035 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
-"nome": "Aspirador de Pó Vertical 2 em 1 Mondial Turbo Cycle Vermelho e Preto 1100W AP-36",
+"nome": "Aspirador de Pó Vertical WAP High Speed Plus 1350W",
 "cat": "limpeza",
-"preco": 269.9,
-"de": 0,
-"img": "https://cf.shopee.com.br/file/sg-11134201-81zva-mimr4h5spgjre9",
-"link": "https://s.shopee.com.br/5LER1HLXhc",
+"preco": 164.9,
+"de": 191.74,
+"img": "https://cf.shopee.com.br/file/sg-11134201-23010-m2q3xp2q7rmvcb",
+"link": "https://s.shopee.com.br/5LEaVl06OI",
 "tag": "oferta",
-"obs": "+782 vendidos · nota 4,9"
+"obs": "+491 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -305,9 +327,9 @@ const SHOPEE_CASA = [
 "preco": 379.9,
 "de": 431.7,
 "img": "https://cf.shopee.com.br/file/br-11134207-820lq-mmw5qst3zjeqe2",
-"link": "https://s.shopee.com.br/30qZ0TgqHz",
+"link": "https://s.shopee.com.br/9V49TRAIrf",
 "tag": "oferta",
-"obs": "+3.891 vendidos · nota 4,9"
+"obs": "+2.986 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -316,20 +338,31 @@ const SHOPEE_CASA = [
 "preco": 329.9,
 "de": 374.89,
 "img": "https://cf.shopee.com.br/file/br-11134207-7r98o-lw4hc3kvakja2d",
-"link": "https://s.shopee.com.br/3LTPP5fZc5",
+"link": "https://s.shopee.com.br/9ARJ4pBZXd",
 "tag": "oferta",
-"obs": "+2.301 vendidos · nota 4,9"
+"obs": "+2.191 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
 "nome": "Chuveiro Elétrico Lorenzetti Bella Ducha 4 Temperaturas 127v ou 220v",
 "cat": "casa",
-"preco": 97.9,
-"de": 296.67,
+"preco": 300.0,
+"de": 0,
 "img": "https://cf.shopee.com.br/file/sg-11134201-8262v-mmg5ubpnmxvna2",
-"link": "https://s.shopee.com.br/115UcuqAJn",
+"link": "https://s.shopee.com.br/5qAr6nUZKd",
 "tag": "oferta",
-"obs": "+581 vendidos · nota 4,9"
+"obs": "+478 vendidos · nota 4,9"
+},
+{
+"loja": "shopee",
+"nome": "Chuveiro Ducha Loren Shower Ultra Eletrônico 7500W 220V Ducha Elétrica Lorenzetti",
+"cat": "casa",
+"preco": 162.9,
+"de": 181.0,
+"img": "https://cf.shopee.com.br/file/br-11134207-820m8-mpnmtffx7ocg3a",
+"link": "https://s.shopee.com.br/6AnhVPTIej",
+"tag": "oferta",
+"obs": "+326 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -338,9 +371,9 @@ const SHOPEE_CASA = [
 "preco": 2599.0,
 "de": 3512.16,
 "img": "https://cf.shopee.com.br/file/br-11134207-820m7-mvn92fvyy6mafa",
-"link": "https://s.shopee.com.br/4LLtpgNgpy",
+"link": "https://s.shopee.com.br/3BA5vwltaq",
 "tag": "oferta",
-"obs": "+42 vendidos · nota 5,0"
+"obs": "+33 vendidos · nota 5,0"
 },
 {
 "loja": "shopee",
@@ -349,33 +382,33 @@ const SHOPEE_CASA = [
 "preco": 3399.0,
 "de": 3906.9,
 "img": "https://cf.shopee.com.br/file/br-11134207-81z1k-mg5e80ipys5gb5",
-"link": "https://s.shopee.com.br/4VfK1zN3V1",
+"link": "https://s.shopee.com.br/30qfjdmWvp",
 "tag": "oferta",
-"obs": "+40 vendidos · nota 4,9"
+"obs": "+36 vendidos · nota 4,9"
 }
 ];
 const SHOPEE_MOTO = [
 {
 "loja": "shopee",
-"nome": "Capacete Moto Masculino E Feminino Fechado MX2 Storm Fosco Mixs",
+"nome": "Capacete Fechado Automático Pro Tork Sport Moto 788",
 "cat": "capacete",
-"preco": 177.91,
-"de": 254.16,
-"img": "https://cf.shopee.com.br/file/br-11134207-81z1k-meeomoddiz9fbb",
-"link": "https://s.shopee.com.br/5Av3ahJOJk",
+"preco": 157.78,
+"de": 235.49,
+"img": "https://cf.shopee.com.br/file/br-11134207-7qukw-liadflno4dj320",
+"link": "https://s.shopee.com.br/8poSgO3vhn",
 "tag": "oferta",
-"obs": "+1.075 vendidos · nota 4,7"
+"obs": "+1.299 vendidos · nota 4,8"
 },
 {
 "loja": "shopee",
-"nome": "Capacete de Moto Pro Tork New Atomic Solid Fosco",
+"nome": "Capacete De Moto Pro Tork New Liberty 4",
 "cat": "capacete",
-"preco": 224.61,
-"de": 261.17,
-"img": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfa21pmu0c913f",
-"link": "https://s.shopee.com.br/4LLwbAMZ0f",
+"preco": 140.67,
+"de": 219.8,
+"img": "https://cf.shopee.com.br/file/br-11134207-7r98o-mcqefgf56cqpc1",
+"link": "https://s.shopee.com.br/9V49Tc1OLz",
 "tag": "oferta",
-"obs": "+1.430 vendidos · nota 4,8"
+"obs": "+1.450 vendidos · nota 4,8"
 },
 {
 "loja": "shopee",
@@ -384,9 +417,31 @@ const SHOPEE_MOTO = [
 "preco": 128.8,
 "de": 184.0,
 "img": "https://cf.shopee.com.br/file/sg-11134201-825ac-mthue6yfnr43a6",
-"link": "https://s.shopee.com.br/7fcOZJegGd",
+"link": "https://s.shopee.com.br/2VuP8nZYhN",
 "tag": "oferta",
-"obs": "+543 vendidos · nota 4,8"
+"obs": "+399 vendidos · nota 4,8"
+},
+{
+"loja": "shopee",
+"nome": "Jaqueta Corta Vento Masculina Estilo Motociclista Com capuz Ziper e Bolso Otima Qualidade",
+"cat": "jaqueta",
+"preco": 99.9,
+"de": 0,
+"img": "https://cf.shopee.com.br/file/br-11134207-820lu-mq6hcc4wn9j7d8",
+"link": "https://s.shopee.com.br/20y8XsbSiI",
+"tag": "oferta",
+"obs": "+90 vendidos · nota 4,8"
+},
+{
+"loja": "shopee",
+"nome": "Capa Cobrir Moto Couro Protetora Térmica Impermeável Forrada Proteção Contra Riscos Sol Ch",
+"cat": "jaqueta",
+"preco": 59.9,
+"de": 89.4,
+"img": "https://cf.shopee.com.br/file/br-11134207-820l6-mpv02d70eby9ec",
+"link": "https://s.shopee.com.br/9pgzsKApTQ",
+"tag": "oferta",
+"obs": "+512 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -395,31 +450,9 @@ const SHOPEE_MOTO = [
 "preco": 128.8,
 "de": 184.0,
 "img": "https://cf.shopee.com.br/file/sg-11134201-8258a-mu8pxrfk41dufe",
-"link": "https://s.shopee.com.br/2qX8oQx54j",
+"link": "https://s.shopee.com.br/2qXFXStDJP",
 "tag": "oferta",
-"obs": "+766 vendidos · nota 4,7"
-},
-{
-"loja": "shopee",
-"nome": "Conjunto Capa Chuva PVC Moto Impermeável Com Gola Completo Motoqueiro Adulto",
-"cat": "jaqueta",
-"preco": 79.99,
-"de": 121.2,
-"img": "https://cf.shopee.com.br/file/br-11134207-820l6-mvoovcy4v7k03b",
-"link": "https://s.shopee.com.br/5qAhcdqFVG",
-"tag": "oferta",
-"obs": "+2.844 vendidos · nota 4,9"
-},
-{
-"loja": "shopee",
-"nome": "Capa Cobrir Moto Couro Proteção Contra Sol Chuva Granizo Riscos Poeira P M G 100% Forrada ",
-"cat": "jaqueta",
-"preco": 51.99,
-"de": 120.91,
-"img": "https://cf.shopee.com.br/file/br-11134207-7r98r-lm90r5oedpnvf2",
-"link": "https://s.shopee.com.br/4qIAQnu3X6",
-"tag": "oferta",
-"obs": "+979 vendidos · nota 4,6"
+"obs": "+638 vendidos · nota 4,7"
 },
 {
 "loja": "shopee",
@@ -428,9 +461,9 @@ const SHOPEE_MOTO = [
 "preco": 37.99,
 "de": 80.83,
 "img": "https://cf.shopee.com.br/file/sg-11134201-825b3-mtximc99k5xm10",
-"link": "https://s.shopee.com.br/3LTPPRsp49",
+"link": "https://s.shopee.com.br/7KzetkK0lS",
 "tag": "oferta",
-"obs": "+472 vendidos · nota 4,9"
+"obs": "+420 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -439,9 +472,9 @@ const SHOPEE_MOTO = [
 "preco": 89.25,
 "de": 95.97,
 "img": "https://cf.shopee.com.br/file/br-11134207-81ztc-mki8l5rulh4y5b",
-"link": "https://s.shopee.com.br/8fUszu9Wvd",
+"link": "https://s.shopee.com.br/2qXFXTsKRn",
 "tag": "oferta",
-"obs": "+131 vendidos · nota 4,9"
+"obs": "+129 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -450,9 +483,9 @@ const SHOPEE_MOTO = [
 "preco": 169.89,
 "de": 257.41,
 "img": "https://cf.shopee.com.br/file/sg-11134201-7rccc-lt2dq44xs03jf0",
-"link": "https://s.shopee.com.br/8fUszwqidN",
+"link": "https://s.shopee.com.br/2LaywZyEBi",
 "tag": "oferta",
-"obs": "+89 vendidos · nota 4,8"
+"obs": "+71 vendidos · nota 4,8"
 },
 {
 "loja": "shopee",
@@ -461,31 +494,31 @@ const SHOPEE_MOTO = [
 "preco": 164.5,
 "de": 350.0,
 "img": "https://cf.shopee.com.br/file/br-11134207-820ld-mrg5p7mliarp37",
-"link": "https://s.shopee.com.br/3g6D2lRHe3",
+"link": "https://s.shopee.com.br/8AYltItcUi",
 "tag": "oferta",
-"obs": "+238 vendidos · nota 4,9"
+"obs": "+253 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
-"nome": "EJEAS V6 Pro + Type-c 2 Pack Fone De Ouvido Com Intercomunicador Para Motocicleta Bluetoot",
+"nome": "Intercomunicador Capacete De Moto Bluetooth Com Fone e Microfone V6 Plus",
 "cat": "acessorios",
-"preco": 319.0,
-"de": 664.58,
-"img": "https://cf.shopee.com.br/file/cl-11134201-23030-1ilnorclaiov01",
-"link": "https://s.shopee.com.br/3g6D2miXzc",
+"preco": 117.99,
+"de": 210.7,
+"img": "https://cf.shopee.com.br/file/sg-11134201-820on-mo11gf8j7090b0",
+"link": "https://s.shopee.com.br/2LaywcxUuw",
 "tag": "oferta",
-"obs": "+74 vendidos · nota 4,9"
+"obs": "+996 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
-"nome": "JZAQ A25 Fone para Capacete de Moto Bluetooth 5.4 à Prova d'Água IP67 Compartilhar Música ",
+"nome": "Kit 2 Intercomunicador Capacete De Moto Bluetooth Com Fone e Microfone V6 Plus",
 "cat": "acessorios",
-"preco": 137.5,
-"de": 250.0,
-"img": "https://cf.shopee.com.br/file/br-11134207-820mc-mvlel4dakxds88",
-"link": "https://s.shopee.com.br/3VmmqTjBKd",
+"preco": 269.99,
+"de": 397.04,
+"img": "https://cf.shopee.com.br/file/sg-11134201-824hi-mphys8byicy6eb",
+"link": "https://s.shopee.com.br/1W1rx60fbp",
 "tag": "oferta",
-"obs": "+49 vendidos · nota 4,9"
+"obs": "+38 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -494,9 +527,9 @@ const SHOPEE_MOTO = [
 "preco": 274.82,
 "de": 327.17,
 "img": "https://cf.shopee.com.br/file/br-11134207-820ly-mx143j0b785f9b",
-"link": "https://s.shopee.com.br/9KkZnE0AVR",
+"link": "https://s.shopee.com.br/2LaywfICt4",
 "tag": "oferta",
-"obs": "+854 vendidos · nota 4,9"
+"obs": "+528 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -505,9 +538,9 @@ const SHOPEE_MOTO = [
 "preco": 349.9,
 "de": 388.78,
 "img": "https://cf.shopee.com.br/file/br-11134207-820m0-mx13fv0vp1q969",
-"link": "https://s.shopee.com.br/3LTPPLHa0g",
+"link": "https://s.shopee.com.br/2VuP8yHZY7",
 "tag": "oferta",
-"obs": "+781 vendidos · nota 4,8"
+"obs": "+428 vendidos · nota 4,8"
 },
 {
 "loja": "shopee",
@@ -516,9 +549,9 @@ const SHOPEE_MOTO = [
 "preco": 34.79,
 "de": 69.58,
 "img": "https://cf.shopee.com.br/file/br-11134201-7r98o-m1ioorbbsm3532",
-"link": "https://s.shopee.com.br/6q3Ha4aAZ1",
+"link": "https://s.shopee.com.br/9KkjHYdYFb",
 "tag": "oferta",
-"obs": "+2.850 vendidos · nota 4,6"
+"obs": "+2.413 vendidos · nota 4,6"
 },
 {
 "loja": "shopee",
@@ -527,9 +560,9 @@ const SHOPEE_MOTO = [
 "preco": 26.45,
 "de": 58.78,
 "img": "https://cf.shopee.com.br/file/sg-11134201-824gx-me96rz6ry1ol31",
-"link": "https://s.shopee.com.br/5frKBvebvs",
+"link": "https://s.shopee.com.br/8VBcI1giwW",
 "tag": "oferta",
-"obs": "+3.730 vendidos · nota 4,7"
+"obs": "+4.242 vendidos · nota 4,7"
 },
 {
 "loja": "shopee",
@@ -538,9 +571,9 @@ const SHOPEE_MOTO = [
 "preco": 30.3,
 "de": 31.89,
 "img": "https://cf.shopee.com.br/file/sg-11134201-825a9-mqdugtaogf0s4b",
-"link": "https://s.shopee.com.br/6AnY1URJzd",
+"link": "https://s.shopee.com.br/5AvAJw6HnS",
 "tag": "oferta",
-"obs": "+482 vendidos · nota 4,9"
+"obs": "+417 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -549,9 +582,20 @@ const SHOPEE_MOTO = [
 "preco": 41.99,
 "de": 0,
 "img": "https://cf.shopee.com.br/file/br-11134207-7r98o-lm637ifc8e9j90",
-"link": "https://s.shopee.com.br/6VQOQ6Q3Jj",
+"link": "https://s.shopee.com.br/BWUMkPJwW",
 "tag": "oferta",
-"obs": "+80 vendidos · nota 4,9"
+"obs": "+83 vendidos · nota 4,9"
+},
+{
+"loja": "shopee",
+"nome": "Kit Relação tração Transmissão completa moto Bros 160 2015 a 2023 Xre190 2016 a 2026 Com R",
+"cat": "manutencao",
+"preco": 240.0,
+"de": 260.87,
+"img": "https://cf.shopee.com.br/file/br-11134207-820lz-murr4zab7pj757",
+"link": "https://s.shopee.com.br/1W1rxFsA6R",
+"tag": "oferta",
+"obs": "+59 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -560,20 +604,9 @@ const SHOPEE_MOTO = [
 "preco": 119.9,
 "de": 0,
 "img": "https://cf.shopee.com.br/file/sg-11134201-82580-mqpl4ailyltu95",
-"link": "https://s.shopee.com.br/50badMe9sZ",
+"link": "https://s.shopee.com.br/115bMKu47M",
 "tag": "oferta",
-"obs": "+53 vendidos · nota 5,0"
-},
-{
-"loja": "shopee",
-"nome": "Kit Relação transmissão completa moto Fan 160 Titan 160 Cargo 160 Com Retentor Did Origina",
-"cat": "manutencao",
-"preco": 230.0,
-"de": 244.68,
-"img": "https://cf.shopee.com.br/file/br-11134207-820md-murr4zab4webd4",
-"link": "https://s.shopee.com.br/4B2TdphKZQ",
-"tag": "oferta",
-"obs": "+43 vendidos · nota 5,0"
+"obs": "+59 vendidos · nota 5,0"
 },
 {
 "loja": "shopee",
@@ -582,9 +615,9 @@ const SHOPEE_MOTO = [
 "preco": 21.36,
 "de": 0,
 "img": "https://cf.shopee.com.br/file/sg-11134201-820op-mnvu9oziyfb8e3",
-"link": "https://s.shopee.com.br/1CugDimYv",
+"link": "https://s.shopee.com.br/115bMNJF83",
 "tag": "oferta",
-"obs": "+794 vendidos · nota 4,9"
+"obs": "+807 vendidos · nota 4,9"
 },
 {
 "loja": "shopee",
@@ -593,8 +626,8 @@ const SHOPEE_MOTO = [
 "preco": 22.9,
 "de": 24.89,
 "img": "https://cf.shopee.com.br/file/sg-11134201-8258e-mwhzdukpzle613",
-"link": "https://s.shopee.com.br/W9BH8gsY2",
+"link": "https://s.shopee.com.br/1W1rxIHL7A",
 "tag": "oferta",
-"obs": "+580 vendidos · nota 4,9"
+"obs": "+540 vendidos · nota 4,9"
 }
 ];
