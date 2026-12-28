@@ -95,6 +95,7 @@ const PRODUTOS = [
   { nome: "Ar-condicionado Elgin Eco Star Inverter 12.000 BTUs Frio 127V", cat: "clima", preco: 4064.19, de: 0, img: F + "662733-MLB116547624442_092026-O.webp", link: "https://meli.la/1awdg9W", tag: "rec", obs: "Para casa 127V" },
   { nome: "Ar-condicionado Daikin Full Inverter 12.000 BTUs Frio", cat: "clima", preco: 3878.54, de: 0, img: F + "984051-MLA118417438080_102026-O.webp", link: "https://meli.la/2fyBar2", tag: "rec", obs: "+1000 vendidos · nota 4,9" },
   { nome: "Ar-condicionado Portátil Haier 10.000 BTUs", cat: "clima", preco: 2019, de: 0, img: F + "617452-MLA115096300220_082026-O.webp", link: "https://meli.la/32WWirV", tag: "rec", obs: "+500 vendidos · nota 4,9" },
+  { nome: "Ar-condicionado Midea AI AirVolution Inverter 12.000 BTUs Frio", cat: "clima", preco: 2624, de: 0, img: F + "603534-MLA109738347844_042026-O.webp", link: "https://meli.la/194J4PE", tag: "rec", obs: "415 kWh por ano" },
   { nome: "Ar-condicionado Midea AI Ecomaster Inverter 12.000 BTUs Frio", cat: "clima", preco: 2758, de: 0, img: F + "662762-MLB120150983242_112026-O.webp", link: "https://meli.la/1hmk78i", tag: "rec", obs: "+100 vendidos · nota 4,9" },
   { nome: "Ar-condicionado Hisense Hi-Efficiency Inverter 9.000 BTUs Frio", cat: "clima", preco: 2324, de: 0, img: F + "921271-MLA115322050675_072026-O.webp", link: "https://meli.la/1ksSTpY", tag: "rec", obs: "+1000 vendidos · nota 4,8" },
   { nome: "Ar-condicionado Hisense Hi-Efficiency Inverter 12.000 BTUs Frio", cat: "clima", preco: 2549, de: 0, img: F + "971084-MLA112458464029_052026-O.webp", link: "https://meli.la/2c752TF", tag: "rec", obs: "+1000 vendidos · nota 4,9" },
@@ -120,6 +121,9 @@ const PRODUTOS = [
   { nome: "Ventilador de Teto Ventisol Fênix Inverter Bivolt", cat: "clima", preco: 309, de: 0, img: F + "835996-MLA89574937848_082025-O.webp", link: "https://meli.la/14BFJES", tag: "rec", obs: "Controle remoto · gasta pouca luz" },
   { nome: "Ventilador de Teto Arno Ultimate VX13 Bivolt", cat: "clima", preco: 669, de: 1399, img: F + "988669-MLA95637478534_102025-O.webp", link: "https://meli.la/2HQoUxU", tag: "oferta", obs: "Sala e quarto grande · 6 velocidades" },
   { nome: "Ventilador de Teto Tron Búzios Max LED 3 Pás", cat: "clima", preco: 349.19, de: 568.79, img: F + "968244-MLA80229397485_102024-O.webp", link: "https://meli.la/2UtpMS8", tag: "rec", obs: "Silencioso · com luminária" },
+  // Vídeo 138: mais vendidos do Mercado Livre (28/12/2026)
+  { nome: "Ventilador de Teto Ventisol Aires Inverter 1,05 m", cat: "clima", preco: 261.75, de: 349, img: F + "802445-MLA95698063166_102025-O.webp", link: "https://meli.la/33ioaqW", tag: "rec", obs: "1º lugar do vídeo · +100 mil vendidos" },
+  { nome: "Ventilador de Mesa Arno X-Treme 7 40 cm VE70", cat: "clima", preco: 299.77, de: 0, img: F + "720983-MLA100059069891_122025-O.webp", link: "https://meli.la/2axBtDB", tag: "rec", obs: "O mais forte de mesa do vídeo" },
   // Ar de janela e portátil
   { nome: "Ar-condicionado de Janela Midea 10.000 BTUs QCL108BB", cat: "clima", preco: 2422, de: 0, img: F + "675878-MLA122197229324_122026-O.webp", link: "https://meli.la/2jA2E9Q", tag: "rec", obs: "" },
   { nome: "Ar-condicionado de Janela Consul 7.500 BTUs CCB07GB", cat: "clima", preco: 2002, de: 0, img: F + "696022-MLA116088469869_082026-O.webp", link: "https://meli.la/1VzhSC3", tag: "rec", obs: "+500 vendidos · nota 4,9" },
