@@ -84,7 +84,7 @@ const PRODUTOS = [
   { nome: "Ventilador de Coluna Ventisol Turbo 6 Pás 50 cm Preto", cat: "clima", preco: 346.9, de: 0, img: F + "943360-MLA100001035423_112025-O.webp", link: "https://meli.la/2YXE1mt", tag: "rec", obs: "+50 mil vendidos" },
 
   // Vídeos publicados: ares-condicionados, climatizadores e Mega Turbo (23/12/2026)
-  { nome: "Ar-condicionado Elgin Eco Inverter III 12.000 BTUs Frio Wi-Fi", cat: "clima", preco: 2309.9, de: 2999.9, img: F + "959476-MLA113416807343_062026-O.webp", link: "https://meli.la/2wg2gLa", tag: "rec", obs: "1º lugar do vídeo · +1.000 vendidos" },
+  { nome: "Ar-condicionado Elgin Eco Inverter III 12.000 BTUs Frio Wi-Fi", cat: "clima", preco: 2577.29, de: 2707, img: F + "699729-MLB119359991071_102026-O.webp", link: "https://meli.la/2TUfPGa", tag: "rec", obs: "1º lugar do vídeo · +1.000 vendidos", em: "29/12" },
   { nome: "Ar-condicionado Gree G-Side Auto Inverter 12.000 BTUs Frio", cat: "clima", preco: 3399, de: 3529, img: F + "657591-MLA112458460255_052026-O.webp", link: "https://meli.la/1YRS9Hp", tag: "rec", obs: "2º lugar do vídeo · nota 4,9", em: "29/12" },
   { nome: "Ar-condicionado Midea AI Ecomaster Inverter 12.000 BTUs Quente e Frio", cat: "clima", preco: 3509, de: 0, img: F + "909781-MLA99449098574_112025-O.webp", link: "https://meli.la/2ySU9Nf", tag: "rec", obs: "3º lugar do vídeo · nota 4,9" },
   { nome: "Ar-condicionado Midea AI Ecomaster Inverter 9.000 BTUs Frio", cat: "clima", preco: 2134, de: 0, img: F + "729324-MLA118352282962_102026-O.webp", link: "https://meli.la/2PGPvLb", tag: "rec", obs: "+5 mil vendidos · nota 4,9" },
