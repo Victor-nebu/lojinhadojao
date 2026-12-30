@@ -31,7 +31,6 @@ const MOTO_PRODUTOS = [
   { loja: "amazon", nome: "Jaqueta de Couro Ecológico Motociclista Forrada", cat: "jaqueta", preco: 246.9, de: 399.9, img: AZ("61sGvFx8j8L"), link: AZL("B0GSCG2VXR"), tag: "oferta", obs: "Para o inverno · nota 4,7" },
 
   // Luvas e botas
-  { nome: "Luva Tática Balisc com Proteção Rígida e Touch", cat: "luva", preco: 24.3, de: 36.9, img: F + "910121-MLA114720042041_072026-O.webp", link: "https://meli.la/1Diajob", tag: "oferta", obs: "usa o celular sem tirar" },
   { nome: "Luva Motoqueiro Impermeável com Proteção", cat: "luva", preco: 30.87, de: 59.87, img: F + "728896-MLA111794317638_062026-O.webp", link: "https://meli.la/1NN1SZ1", tag: "oferta", obs: "Para dias de chuva" },
   { nome: "Luva Motoqueiro Meio Dedo Reforçada com Touch", cat: "luva", preco: 20.9, de: 36.9, img: F + "730496-MLB117380345160_102026-O.webp", link: "https://meli.la/2rSzAnQ", tag: "oferta", obs: "Para o calor" },
   { loja: "amazon", nome: "Luva X11 Blackout Preta", cat: "luva", preco: 84.55, de: 129.9, img: AZ("61xlZIvyydL"), link: AZL("B09XJF2JYX"), tag: "rec", obs: "Marca de confiança · nota 4,6" },
@@ -48,7 +47,7 @@ const MOTO_PRODUTOS = [
 
   // Manutenção
   { nome: "Óleo Motul 5100 4T 10W40 Semissintético 4 L", cat: "manutencao", preco: 310.64, de: 459, img: F + "982346-MLA99439267820_112025-O.webp", link: "https://meli.la/14p483u", tag: "rec", obs: "Kit de 4 litros" },
-  { nome: "Lubrificante de Corrente para Moto (par)", cat: "manutencao", preco: 35.74, de: 0, img: F + "726299-MLA115275276279_072026-O.webp", link: "https://meli.la/2Km5GW2", tag: "rec", obs: "+1000 vendidos · nota 4,8" },
+  { nome: "Lubrificante de Corrente para Moto (par)", cat: "manutencao", preco: 21.99, de: 49.9, img: F + "798850-MLB116319520783_082026-O.webp", link: "https://meli.la/31pHgtK", tag: "oferta", obs: "+500 vendidos · nota 4,9" },
   { nome: "Compressor de Ar Portátil 150 PSI Digital Recarregável", cat: "manutencao", preco: 93.91, de: 299, img: F + "734766-MLA121995990351_112026-O.webp", link: "https://meli.la/2dmuTtW", tag: "oferta", obs: "calibra em qualquer lugar" },
   { nome: "Mini Compressor Calibrador Portátil Recarregável", cat: "manutencao", preco: 69.99, de: 199.98, img: F + "673819-MLA112851730885_062026-O.webp", link: "https://meli.la/2dYWHDP", tag: "oferta", obs: "Cabe no baú" },
   { loja: "amazon", nome: "Kit para Lavar Moto: Cera, Shampoo e Desengraxante", cat: "manutencao", preco: 116.92, de: 169.92, img: AZ("71tyjeF59SL"), link: AZL("B0GXLJSJNP"), tag: "rec", obs: "Nota 4,8" },

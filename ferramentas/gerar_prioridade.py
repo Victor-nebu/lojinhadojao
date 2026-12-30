@@ -11,9 +11,9 @@ ARQ = os.path.join(RAIZ, "prioridade.js")
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "m": "http://search.yahoo.com/mrss/"}
 # link da descrição -> link do MESMO modelo que já está no site
 IGUAIS = {"1czJwGM": "2PkrqKx", "1TziX1U": "1TkZpsV", "2o52kN7": "2sSo8t4", "2gqFyL3": "1sJ61gm", "1FxTeo3": "1BoS49K",
-         "11p5S5a": "2wg2gLa", "1YRS9Hp": "23xwKtH", "2FztCtD": "2ySU9Nf", "27ZtEsU": "2m96NMF", "1PsnMRZ": "1Sssvvo",
+         "11p5S5a": "2wg2gLa", "1YRS9Hp": "1YRS9Hp", "2FztCtD": "2ySU9Nf", "27ZtEsU": "2m96NMF", "1PsnMRZ": "1Sssvvo",
          "1GBStYW": "158vic6", "2imyEfo": "2MisnsM", "2At1ZJd": "2UUxKVA", "1te8TkE": "2UUxKVA",
-         "2NEyu3E": "12bkx9s", "1oNy1ye": "1hmk78i", "2n1yHeP": "2cJSWJK", "1ZFThET": "1eEPmk6", "1vhC2c1": "1Weu1hp"}
+         "2NEyu3E": "2NEyu3E", "1oNy1ye": "1hmk78i", "2n1yHeP": "2e1DgRP", "1ZFThET": "1eEPmk6", "1vhC2c1": "1Weu1hp"}
 # palavra no título do vídeo -> começo do nome dos produtos (vale a que aparece primeiro no título)
 TIPOS = {"ar-condicionado portátil": "ar-condicionado portátil", "ar-condicionado": "ar-condicionado", "geladeira": "geladeira",
          "ventilador": "ventilador", "climatizador": "climatizador", "liquidificador": "liquidificador", "robô aspirador": "robô aspirador",
