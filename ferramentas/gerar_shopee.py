@@ -1,7 +1,7 @@
 """Busca produtos na Shopee (API de afiliado) e escreve ../shopee.js. Rodar: python gerar_shopee.py"""
 import json, re, time, shopee_api as s
 # tirados do site em 24/12/2026 (genéricos, ou contra o que o vídeo recomenda): não voltam na atualização
-FORA_NOMES = ("(TF7", "TURBO VENTO FORTE", "IDALI", "EPS-3091", "YOOSEE", "KIT CÂMERA DE SEGURANÇA LENTE DUPLA", "BIDOO")
+FORA_NOMES = ("(TF7", "TURBO VENTO FORTE", "IDALI", "EPS-3091", "YOOSEE", "LENTE DUPLA", "BIDOO")
 # cat: [(busca, palavra obrigatória no nome, preço mínimo)]
 CASA = {
  "geladeira": [("geladeira frost free", "geladeira", 1000), ("freezer horizontal", "freezer", 800)],
@@ -37,7 +37,7 @@ def pega(mapa, por_busca=2):
                 de = round(preco / (1 - r / 100), 2) if 0 < r < 90 else 0
                 vend = n["sales"]
                 out.append({"loja": "shopee", "nome": re.sub(r"\s+", " ", n["productName"])[:90], "cat": cat,
-                    "preco": preco, "de": de, "img": n["imageUrl"], "link": n["offerLink"], "tag": "oferta",
+                    "preco": preco, "de": de, "img": n["imageUrl"], "link": s.rastreado(n), "tag": "oferta",
                     "obs": f"+{vend:,} vendidos · nota {float(n['ratingStar']):.1f}".replace(",", ".").replace(".0 ", " ").replace("nota 4.", "nota 4,").replace("nota 5.", "nota 5,")})
             print(cat, termo, len(nodes), "->", len(ok[:por_busca]))
             time.sleep(1)

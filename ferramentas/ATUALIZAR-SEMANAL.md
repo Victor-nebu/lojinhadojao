@@ -9,7 +9,10 @@
    - MAIS RÁPIDO (23/12/2026): em www.mercadolivre.com.br/ajuda, abrir o próprio link meli.la de cada produto num iframe, 2 por vez, e ler o 1º `.poly-card` (preço, antigo e foto). ~30 produtos em 30 s, sem busca. Página vazia = link morto. `new Function`/eval não roda ali: ler produtos.js com regex.
    - O preço da busca às vezes é menor que o da página: na dúvida vale o da página.
 3. **Shopee:** `python -u ferramentas/gerar_shopee.py` em segundo plano (demora mais de 5 min).
-4. **Amazon:** não adicionar produtos novos (decisão do dono, 21/12/2026). Os que já estão ficam como estão: não abrir a Amazon, não mexer no preço nem remover.
+4. **Amazon:** fora da parte de casa desde 31/12/2026 (o Claude não abre a Amazon, decisão do dono). Não recolocar.
+   - **Mercado Livre bloqueia** quem abre página demais: em 31/12/2026 cerca de 330 aberturas em 25 min derrubaram o acesso. No máximo umas 40 por vez, uma de cada vez, com pausa; se vier "Hubo un error", parar.
+   - **Rastreio:** links do site usam a etiqueta "site" (ML) e o sub-ID "site" (Shopee, já automático no gerar_shopee.py). O que falta está em `ferramentas/pendente-ml.json`.
+   - **8 em foco:** `MAIS_VENDIDOS` em produtos.js, conforme as vendas do painel de afiliados.
 5. **Produtos novos:** todo produto citado nos vídeos editados na semana tem que estar em `produtos.js` (casa) ou `moto.js`.
 6. Sem desconto (`de: 0`) não usar tag "oferta"; não escrever "% OFF" no obs (fica velho).
 7. Atualizar a data no topo de `produtos.js`/`moto.js`, subir o `?v=` em `index.html` e `moto/index.html`.

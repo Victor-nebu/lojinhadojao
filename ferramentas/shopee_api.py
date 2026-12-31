@@ -13,10 +13,17 @@ def busca(palavra, n=40):
     out = []
     for pag in range(1, n // 10 + 1):
         for tent in range(6):
-            r = gql('query{productOfferV2(keyword:"%s",sortType:2,page:%d,limit:10){nodes{itemId productName priceMin priceDiscountRate sales ratingStar imageUrl offerLink shopName}}}' % (palavra, pag))
+            r = gql('query{productOfferV2(keyword:"%s",sortType:2,page:%d,limit:10){nodes{itemId productLink productName priceMin priceDiscountRate sales ratingStar imageUrl offerLink shopName}}}' % (palavra, pag))
             if not r.get("errors"):
                 out += r["data"]["productOfferV2"]["nodes"]; break
             time.sleep(1.5 + tent)
     return out
+def rastreado(n):
+    """Link de afiliado com o sub-ID "site": no painel da Shopee dá para ver o que veio do site."""
+    for tent in range(5):
+        r = gql('mutation{generateShortLink(input:{originUrl:"%s",subIds:["site"]}){shortLink}}' % n["productLink"])
+        if not r.get("errors"): return r["data"]["generateShortLink"]["shortLink"]
+        time.sleep(1.5 + tent)
+    print("SEM RASTREIO", n["productName"][:50]); return n["offerLink"]
 if __name__ == "__main__":
     for x in busca("air fryer", 5): print(x)

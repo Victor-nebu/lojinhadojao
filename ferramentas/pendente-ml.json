@@ -1,0 +1,28 @@
+{
+  "leia": "Faltou em 31/12/2026 porque o Mercado Livre bloqueou o acesso. Abrir POUCAS páginas por vez. Links: mercadolivre.com.br/afiliados/linkbuilder aceita vários endereços juntos; escolher a etiqueta 'site' (já criada) e deixar a va20261112170859055 para os vídeos.",
+  "1_novos_18_e_24_mil": [
+    {"nome": "Ar-condicionado Philco Inverter 18.000 BTUs Frio", "mlb": "MLB51863841", "preco": 3187.5, "de": 3750, "img": "778515-MLA99940510711_112025"},
+    {"nome": "Ar-condicionado Samsung WindFree AI Pro Inverter 18.000 BTUs Frio", "mlb": "MLB80695400", "preco": 3419, "de": 3549, "img": "893374-MLA119774093251_102026"},
+    {"nome": "Ar-condicionado Gree G-Top Auto Inverter 18.000 BTUs Frio", "mlb": "MLB35805585", "preco": 3459, "de": 4599, "img": "630282-MLA99447176786_112025"},
+    {"nome": "Ar-condicionado Samsung WindFree Inverter 18.000 BTUs Frio", "mlb": "MLB61427635", "preco": 3519, "de": 3649, "img": "753644-MLA99451198906_112025"},
+    {"nome": "Ar-condicionado Elgin Eco Inverter II 18.000 BTUs Quente e Frio", "mlb": "MLB43992537", "preco": 3819, "de": 0, "img": "791190-MLA99993163245_112025"},
+    {"nome": "Ar-condicionado LG Dual Inverter 18.000 BTUs Frio", "mlb": "MLB79478273", "preco": 4089.9, "de": 4219.9, "img": "923839-MLA117804644859_092026"},
+    {"nome": "Ar-condicionado Midea AI Ecomaster Inverter 18.000 BTUs Frio", "mlb": "MLB53283843", "preco": 4422, "de": 0, "img": "600836-MLA99450552862_112025"},
+    {"nome": "Ar-condicionado Agratto Liv Top Inverter 24.000 BTUs Quente e Frio", "mlb": "MLB34032748", "preco": 3529.99, "de": 5399, "img": "888927-MLA99924432881_112025"},
+    {"nome": "Ar-condicionado TCL Inverter 24.000 BTUs Frio", "mlb": "MLB42044378", "preco": 4588, "de": 0, "img": "717994-MLA99448805024_112025"},
+    {"nome": "Ar-condicionado Samsung Inverter 24.000 BTUs Frio", "mlb": "MLB53286090", "preco": 4768.32, "de": 0, "img": "747056-MLA114716576631_072026"},
+    {"nome": "Ar-condicionado Elgin Eco Inverter II 24.000 BTUs Quente e Frio", "mlb": "MLB47633343", "preco": 4829, "de": 0, "img": "787621-MLA99988281947_112025"},
+    {"nome": "Ar-condicionado Midea AI Ecomaster Inverter 24.000 BTUs Frio", "mlb": "MLB53045972", "preco": 5144.94, "de": 0, "img": "645652-MLA99523387698_122025"},
+    {"nome": "Ar-condicionado LG Dual Inverter AI Voice 24.000 BTUs", "mlb": "MLB73970372", "preco": 5847, "de": 0, "img": "675909-MLA112265921438_062026"}
+  ],
+  "2_tirados_por_link_morto": [
+    {"nome": "Ar-condicionado Hisense Inverter 9.000 BTUs Frio", "velho": "1ksSTpY", "mlb": "MLB70641134", "preco": 2151.45, "de": 2253.9, "img": "874615-MLA112540043901_052026"},
+    {"nome": "Ventilador Arno Turbo Force 2 em 1 40 cm VF42", "velho": "2MLxRg9", "mlb": "MLB46509124", "preco": 359, "de": 392.9, "img": "919585-MLA99531157672_122025"},
+    {"nome": "Ar-condicionado Portátil Hisense 12.000 BTUs Wi-Fi", "velho": "1bb3Ry8", "mlb": "MLB30379969", "preco": 2863, "de": 2993, "img": ""}
+  ],
+  "3_mais_baratos_no_mesmo_modelo": [
+    {"site": "1atW9Mr", "mlb": "MLB52609611", "preco": 2506, "obs": "Midea Ecomaster 9 mil quente e frio"},
+    {"site": "1eEPmk6", "mlb": "MLB19768081", "preco": 552.21, "obs": "Climatizador Midea AKAF2; hoje no site a 1.299"}
+  ],
+  "4_etiqueta_site": "Gerar de novo TODOS os meli.la de produtos.js (e moto.js) com a etiqueta 'site' e trocar também em podio.js, MAIS_VENDIDOS e IGUAIS/prioridade.js. Moto: 2j94euf (cadeado) está morto."
+}

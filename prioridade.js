@@ -23,5 +23,5 @@ const PRIORIDADE = [
 {"id": "NmYbDJAQ_I0", "views": 181, "titulo": "Ar-Condicionado LG Dual Inverter VALE A PENA? Quanto Gasta", "tipo": "ar-condicionado", "links": ["https://meli.la/2m96NMF"]},
 {"id": "INIagZLbNk0", "views": 145, "titulo": "NÃO COMPRE Batedeira Sem Ver Isso! (O Erro que QUEIMA o Motor)", "tipo": "batedeira", "links": ["https://meli.la/1Sjkn9P", "https://meli.la/2nJR8Tn", "https://meli.la/18GSuEc", "https://meli.la/1mEBDma"]},
 {"id": "Lsbhhs93Ybo", "views": 84, "titulo": "Liquidificador BARATO queima? Os 5 que valem a pena até 300", "tipo": "liquidificador", "links": ["https://meli.la/12oLpfG", "https://meli.la/33VCNSM", "https://meli.la/2PkrqKx", "https://meli.la/31LK8Rw", "https://meli.la/1TkZpsV"]},
-{"id": "D9MqR-3Dtko", "views": 19, "titulo": "FUJA Desses 5 Ar-Condicionados BARATOS em 2027! (e os 5 que Valem a Pena)", "tipo": "ar-condicionado", "links": ["https://meli.la/1UJowq6", "https://meli.la/1ksSTpY", "https://meli.la/1T34iG4", "https://meli.la/1Sssvvo", "https://meli.la/2PGPvLb", "https://meli.la/1wgCLM9"]}
+{"id": "D9MqR-3Dtko", "views": 19, "titulo": "FUJA Desses 5 Ar-Condicionados BARATOS em 2027! (e os 5 que Valem a Pena)", "tipo": "ar-condicionado", "links": ["https://meli.la/1UJowq6", "https://meli.la/1ksSTpY", "https://meli.la/1Sssvvo", "https://meli.la/2PGPvLb", "https://meli.la/1wgCLM9"]}
 ];

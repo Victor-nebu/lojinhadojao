@@ -97,7 +97,9 @@ const doCat = id => PRODS.filter(p => p.cat === id).sort((a, b) => off(b) - off(
 // Promoções de hoje: primeiro o que apareceu nos vídeos mais vistos do canal (prioridade.js).
 // São sempre 4: 2 do vídeo campeão, 1 do segundo mais visto e 1 que reveza entre os vídeos seguintes.
 // Só entra o que está com desconto de verdade; os produtos também revezam a cada dia.
+// Na Casa, quem abre o site são os campeões de venda do canal (MAIS_VENDIDOS, em produtos.js).
 function deHoje() {
+  if (M === MUNDOS.casa) return MAIS_VENDIDOS.map(k => PRODUTOS.find(p => p.link.endsWith("/" + k))).filter(Boolean);
   const d = new Date(), dia = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   const vale = p => off(p) >= 5 && p.preco >= M.minimo && p.tag !== "nao";
   const res = [], usados = new Set(), emVideo = new Set(M.videos.flatMap(v => v.links));
@@ -243,7 +245,7 @@ function monta(nome) {
   const h = deHoje();
   $("#hoje").hidden = !h.length;
   $("#grade-hoje").innerHTML = grade(h);
-  $("#hoje-data").textContent = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+  if (M === MUNDOS.moto) $("#hoje-data").textContent = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
 
   $("#dest-filtro").innerHTML = `<span class="tinta"></span><button data-f="todos" class="on">Todos</button>` + cats.map(c => `<button data-f="${c.id}">${nomeCat(c)}</button>`).join("");
   $("#dest-filtro").classList.add("desliza");
@@ -330,7 +332,7 @@ function abre(cat, termo) {
     if (termo) {
       lista = procura(termo);
       titulo = lista.length ? `${ic("busca")}"${esc(termo)}" <small>${lista.length} produto${lista.length === 1 ? "" : "s"}</small>`
-        : `${ic("busca")}Nada para "${esc(termo)}" <small>veja as promoções de hoje</small>`;
+        : `${ic("busca")}Nada para "${esc(termo)}" <small>veja ${M === MUNDOS.casa ? "os mais vendidos" : "as promoções de hoje"}</small>`;
       if (!lista.length) lista = deHoje();
     } else {
       const c = M.cats.find(x => x.id === cat);
