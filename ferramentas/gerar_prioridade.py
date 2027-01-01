@@ -14,6 +14,8 @@ IGUAIS = {"1czJwGM": "2PkrqKx", "1TziX1U": "1TkZpsV", "2o52kN7": "2sSo8t4", "2gq
          "11p5S5a": "2TUfPGa", "1YRS9Hp": "1YRS9Hp", "2FztCtD": "2ySU9Nf", "27ZtEsU": "2m96NMF", "1PsnMRZ": "1Sssvvo",
          "1GBStYW": "158vic6", "2imyEfo": "2MisnsM", "2At1ZJd": "2UUxKVA", "1te8TkE": "2UUxKVA",
          "2NEyu3E": "2NEyu3E", "1oNy1ye": "1hmk78i", "2n1yHeP": "2e1DgRP", "1ZFThET": "1eEPmk6", "1vhC2c1": "1Weu1hp"}
+# link do vídeo -> link do site com a etiqueta "site"
+SITE = json.load(open(os.path.join(RAIZ, "ferramentas", "links-site.json"), encoding="utf-8"))
 # palavra no título do vídeo -> começo do nome dos produtos (vale a que aparece primeiro no título)
 TIPOS = {"ar-condicionado portátil": "ar-condicionado portátil", "ar-condicionado": "ar-condicionado", "geladeira": "geladeira",
          "ventilador": "ventilador", "climatizador": "climatizador", "liquidificador": "liquidificador", "robô aspirador": "robô aspirador",
@@ -30,7 +32,7 @@ xml = urllib.request.urlopen(f"https://www.youtube.com/feeds/videos.xml?channel_
 for e in ET.fromstring(xml).findall("a:entry", NS):
     g = e.find("m:group", NS)
     titulo, desc = e.find("a:title", NS).text, g.find("m:description", NS).text or ""
-    links = list(dict.fromkeys("https://meli.la/" + IGUAIS.get(k, k) for k in re.findall(r"https://meli\.la/(\w+)", desc)))
+    links = list(dict.fromkeys("https://meli.la/" + SITE.get(IGUAIS.get(k, k), IGUAIS.get(k, k)) for k in re.findall(r"https://meli\.la/(\w+)", desc)))
     fora = [l for l in links if f'"{l}"' not in site]
     achados = sorted((titulo.lower().index(p), -len(p), t) for p, t in TIPOS.items() if p in titulo.lower())
     vid, views = e.find("yt:videoId", NS).text, int(g.find("m:community/m:statistics", NS).get("views"))
