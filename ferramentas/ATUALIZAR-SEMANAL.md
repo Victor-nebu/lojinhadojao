@@ -13,6 +13,7 @@
    - **Mercado Livre bloqueia** quem abre página demais: em 31/12/2026 cerca de 330 aberturas em 25 min derrubaram o acesso. No máximo umas 40 por vez, uma de cada vez, com pausa; se vier "Hubo un error", parar.
    - **Rastreio:** links do site usam a etiqueta "site" (ML) e o sub-ID "site" (Shopee, já automático no gerar_shopee.py). O que falta está em `ferramentas/pendente-ml.json`. Produto novo: gerar o link em /afiliados/linkbuilder com a etiqueta `site` e acrescentar o par (link do vídeo -> link do site) em `links-site.json`.
    - **8 em foco:** `MAIS_VENDIDOS` em produtos.js, conforme as vendas do painel de afiliados.
+   - **Ordem de Ar e clima:** reler `/mais-vendidos/MLB1646` (ar) e `/mais-vendidos/MLB5726` (ventilador) e atualizar `RANKING`/`VENDIDOS` em produtos.js. Pedido do dono: mais vendidos em cima (canal primeiro, depois Mercado Livre), um de cada tamanho; preço e desconto só no filtro.
 5. **Produtos novos:** todo produto citado nos vídeos editados na semana tem que estar em `produtos.js` (casa) ou `moto.js`.
 6. Sem desconto (`de: 0`) não usar tag "oferta"; não escrever "% OFF" no obs (fica velho).
 7. Atualizar a data no topo de `produtos.js`/`moto.js`, subir o `?v=` em `index.html` e `moto/index.html`.

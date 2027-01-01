@@ -93,7 +93,23 @@ function card(p) {
   </a>`;
 }
 const grade = l => l.length ? l.map(card).join("") : `<p style="color:var(--sub)">Nenhum produto aqui ainda.</p>`;
-const doCat = id => PRODS.filter(p => p.cat === id).sort((a, b) => off(b) - off(a));
+// Categoria com VENDIDOS (produtos.js): abre pelos mais vendidos, um de cada grupo por vez, para todo tamanho aparecer em cima.
+// O 1º nome que combinar define o grupo; a ordem das linhas é a ordem na tela.
+const GRUPOS = { clima: [[/^ar.condicionado .*(portátil|janela)/i, 6], [/^ar.condicionado.*\b12\.?000/i, 0], [/^ar.condicionado.*\b9\.?000/i, 1],
+  [/^ar.condicionado.*\b18\.?000/i, 2], [/^ar.condicionado.*\b24\.?000/i, 3], [/^ventilador/i, 4], [/^climatizador/i, 5], [/./, 7]] };
+// 1º os campeões do canal (MAIS_VENDIDOS), 2º o ranking do Mercado Livre, 3º o total de vendidos do anúncio
+const doCanal = p => { const i = MAIS_VENDIDOS.indexOf(p.link.split("/").pop()); return i < 0 ? 0 : 2e7 - i; };
+const vendidos = p => doCanal(p) || VENDIDOS[p.link.split("/").pop()] || +(/\+([\d.]+) vendidos/.exec(p.obs) || [0, "0"])[1].replace(/\./g, "");
+function porVendas(l, grupos) {
+  const g = [];
+  l.forEach(p => { const n = grupos.find(([re]) => re.test(p.nome))[1]; (g[n] = g[n] || []).push(p); });
+  return g.flatMap((x, n) => x.sort((a, b) => vendidos(b) - vendidos(a) || off(b) - off(a)).map((p, i) => [i, n, p]))
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+}
+const doCat = id => {
+  const l = PRODS.filter(p => p.cat === id);
+  return GRUPOS[id] && M === MUNDOS.casa ? porVendas(l, GRUPOS[id]) : l.sort((a, b) => off(b) - off(a));
+};
 // Promoções de hoje: primeiro o que apareceu nos vídeos mais vistos do canal (prioridade.js).
 // São sempre 4: 2 do vídeo campeão, 1 do segundo mais visto e 1 que reveza entre os vídeos seguintes.
 // Só entra o que está com desconto de verdade; os produtos também revezam a cada dia.
@@ -272,7 +288,7 @@ celular.addEventListener("change", () => { if (!$("#inicio").hidden) { $("#secoe
 const FAIXAS = [["Qualquer preço", () => true], ["Até R$ 500", p => p.preco <= 500],
   ["R$ 500 a R$ 1.000", p => p.preco > 500 && p.preco <= 1000], ["Acima de R$ 1.000", p => p.preco > 1000]];
 const ORDENS = [["Maior desconto", (a, b) => off(b) - off(a)], ["Menor preço", (a, b) => a.preco - b.preco], ["Maior preço", (a, b) => b.preco - a.preco]];
-let base = [], faixa = 0, ordem = -1, loja = "";   // ordem -1 = a que veio da busca ou da categoria
+let base = [], porVenda = false, faixa = 0, ordem = -1, loja = "";   // ordem -1 = a que veio da busca ou da categoria
 const lojaDe = p => p.loja || "ml";
 const opcao = (attr, v, on, nome, n = "") => `<button class="f-op ${on ? "on" : ""}" data-${attr}="${v}" type="button"><i></i>${nome}<span>${n}</span></button>`;
 function filtra() {
@@ -280,7 +296,7 @@ function filtra() {
   const lojas = Object.keys(LOJAS).filter(k => base.some(p => lojaDe(p) === k));
   $("#f-loja-bloco").hidden = lojas.length < 2;
   $("#f-loja").innerHTML = opcao("loja", "", !loja, "Todas", l1.length) + lojas.map(k => opcao("loja", k, loja === k, LOJAS[k][1], l1.filter(p => lojaDe(p) === k).length)).join("");
-  $("#f-ordem").innerHTML = ORDENS.map(([n], i) => opcao("ordem", i, i === ordem, n)).join("");
+  $("#f-ordem").innerHTML = (porVenda ? opcao("ordem", -1, ordem < 0, "Mais vendidos") : "") + ORDENS.map(([n], i) => opcao("ordem", i, i === ordem, n)).join("");
   $("#f-preco").innerHTML = FAIXAS.map(([n, f], i) =>
     `<button class="f-op ${i === faixa ? "on" : ""}" data-fx="${i}" type="button"><i></i>${n}<span>${l0.filter(f).length}</span></button>`).join("");
   const nd = base.filter(off).length;
@@ -340,7 +356,7 @@ function abre(cat, termo) {
       titulo = `${ic(c.id)}${nomeCat(c)} <small>${lista.length} produtos</small>`;
     }
     $("#resultado-titulo").innerHTML = titulo;
-    base = lista; faixa = 0; ordem = -1; loja = ""; $("#f-desc").checked = false;
+    base = lista; porVenda = !termo && M === MUNDOS.casa && !!GRUPOS[cat]; faixa = 0; ordem = -1; loja = ""; $("#f-desc").checked = false;
     document.querySelector(".f-desc").hidden = cat === "ofertas" && !termo;
     filtra(); fechaFiltros(celular.matches);
   }
